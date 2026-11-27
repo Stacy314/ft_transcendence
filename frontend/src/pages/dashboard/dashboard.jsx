@@ -9,7 +9,13 @@ import Button from '../../components/ui/Button.jsx';
 import Panel from '../../components/ui/Panel.jsx';
 import PanelTitle from '../../components/ui/PanelTitle.jsx';
 import { GOTCHIS } from '../../constants/gotchis';
-import { usePet } from '../../hooks/usePet';
+import {usePet,
+  useFeedPet,
+  usePlayWithPet,
+  useCleanPet,
+} from '../../hooks/usePet';
+import { useCooldown } from '../../hooks/useCooldown';
+import { getApiError } from '../../services/api';
 import { usePetActionAnimation } from '../../hooks/usePetActionAnimation';
 import './style.css';
 
@@ -71,6 +77,21 @@ export default function Dashboard() {
 
 function DashboardContent({ gotchi }) {
   const { activeAction, playAction, finishAction } = usePetActionAnimation();
+  const feed = useFeedPet();
+  const play = usePlayWithPet();
+  const clean = useCleanPet();
+  const mutations = { feed, play, clean };
+  const actions = Object.values(mutations);
+  const isPending = actions.some((mutation) => mutation.isPending);
+  const rejected = actions.find((mutation) => mutation.isError);
+
+  function performAction(type) {
+    if (isPending) return;
+    actions
+      .filter((mutation) => mutation.isError)
+      .forEach((mutation) => mutation.reset());
+    mutations[type].mutate(undefined, { onSuccess: () => playAction(type) });
+  }
 
   return (
     <main className={PAGE_CLASSES} aria-labelledby="dashboard-gotchi-name">
@@ -94,8 +115,11 @@ function DashboardContent({ gotchi }) {
         <GotchiStats gotchi={gotchi} />
         <GotchiCareActions
           activeActionType={activeAction?.type}
-          onPlayAction={playAction}
+          onPlayAction={performAction}
+          isPending={isPending}
+          readyAt={gotchi.ready_at}
         />
+        {rejected && <p role="alert">{getApiError(rejected.error).message}</p>}
       </Panel>
     </main>
   );
@@ -173,8 +197,36 @@ function StatBar({ label, value, color }) {
   );
 }
 
-// Care buttons currently trigger visual effects only. Stats come from the pet query.
-function GotchiCareActions({ activeActionType, onPlayAction }) {
+function CareButton({
+  type,
+  label,
+  highlighted,
+  isPending,
+  readyAt,
+  onPlayAction,
+}) {
+  const remaining = useCooldown(readyAt);
+  return (
+    <Button
+      variant="round"
+      className="dashboard-care-button"
+      aria-controls={SCENE_ID}
+      data-highlighted={highlighted || undefined}
+      disabled={isPending || remaining > 0}
+      onClick={() => onPlayAction(type)}
+    >
+      {label}
+      {remaining > 0 && <span className="block">{remaining}s</span>}
+    </Button>
+  );
+}
+
+function GotchiCareActions({
+  activeActionType,
+  onPlayAction,
+  isPending,
+  readyAt,
+}) {
   // Announce which care action is playing through a live region.
   const announcement = CARE_ACTIONS.find(
     (action) => action.type === activeActionType,
@@ -183,16 +235,15 @@ function GotchiCareActions({ activeActionType, onPlayAction }) {
   return (
     <div className="flex justify-center gap-[clamp(1rem,5vw,2rem)] pb-1">
       {CARE_ACTIONS.map(({ type, label }) => (
-        <Button
-          variant="round"
-          className="dashboard-care-button"
+        <CareButton
           key={type}
-          aria-controls={SCENE_ID}
-          data-highlighted={activeActionType === type || undefined}
-          onClick={() => onPlayAction(type)}
-        >
-          {label}
-        </Button>
+          type={type}
+          label={label}
+          highlighted={activeActionType === type}
+          isPending={isPending}
+          readyAt={readyAt?.[type]}
+          onPlayAction={onPlayAction}
+        />
       ))}
       <p className="sr-only" role="status" aria-atomic="true">
         {announcement || ''}
