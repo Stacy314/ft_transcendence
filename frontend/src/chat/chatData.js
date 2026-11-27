@@ -1,0 +1,37 @@
+import cat from '../assets/Cat1.png';
+
+let sequence = 0;
+
+export function privateThread(user) {
+  return {
+    id: 'dm-' + user.id,
+    type: 'private',
+    peerId: user.id,
+    label: user.username,
+    messages: [],
+  };
+}
+
+export function loadChat(account) {
+  const me = {
+    id: 'self',
+    username: account.username,
+    avatar: cat,
+    online: true,
+  };
+  return {
+    users: { self: me },
+    threads: [{ id: 'global', type: 'channel', label: 'Global', messages: [] }],
+  };
+}
+
+export function outgoingMessage(threadId, text) {
+  return {
+    id: crypto.randomUUID?.() ?? String(++sequence),
+    threadId,
+    senderId: 'self',
+    text,
+    time: Date.now(),
+    unread: false,
+  };
+}

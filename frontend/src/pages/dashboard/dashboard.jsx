@@ -1,4 +1,6 @@
 import { Navigate } from 'react-router-dom';
+import ChatSidebar from '../../chat/ChatSidebar';
+import { useCurrentUser } from '../../hooks/useMe';
 import cozyRoom from '../../assets/gotchi-cozy-room.png';
 import CatSprite from '../../components/CatSprite.jsx';
 import PetActionEffect from '../../components/PetActionEffect.jsx';
@@ -28,6 +30,7 @@ const CARE_ACTIONS = [
 ];
 
 export default function Dashboard() {
+  const { user } = useCurrentUser();
   const {
     data: gotchi,
     isPending,
@@ -58,7 +61,12 @@ export default function Dashboard() {
   if (!gotchi) return <Navigate to="/gotchi-selection" replace />;
 
   // Reset local animation state if a different Gotchi replaces this one.
-  return <DashboardContent key={gotchi.id} gotchi={gotchi} />;
+  return (
+    <div className="dashboard-workspace">
+      <DashboardContent key={gotchi.id} gotchi={gotchi} />
+      {user && <ChatSidebar key={user.id} account={user} />}
+    </div>
+  );
 }
 
 function DashboardContent({ gotchi }) {
