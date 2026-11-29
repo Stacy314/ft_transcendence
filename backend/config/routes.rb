@@ -6,7 +6,11 @@ Rails.application.routes.draw do
     delete "auth/logout", to: "sessions#destroy"
     get "auth/me", to: "sessions#show"
     patch "profile", to: "profiles#update"
-    resource :pet, only: %i[show create]
+    resource :pet, only: %i[show create] do
+      patch :feed
+      patch :play
+      patch :clean
+    end
     resources :pets, only: :create
   end
 
