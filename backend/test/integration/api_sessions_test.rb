@@ -9,7 +9,7 @@ class ApiSessionsTest < ActionDispatch::IntegrationTest
     }, as: :json
 
     assert_response :unauthorized
-    assert_equal ["Invalid username or password"], response.parsed_body["errors"]
+    assert_equal({ "base" => ["Invalid username or password"] }, response.parsed_body["errors"])
     assert_logged_out
   end
 
@@ -19,7 +19,7 @@ class ApiSessionsTest < ActionDispatch::IntegrationTest
     }, as: :json
 
     assert_response :unauthorized
-    assert_equal ["Invalid username or password"], response.parsed_body["errors"]
+    assert_equal({ "base" => ["Invalid username or password"] }, response.parsed_body["errors"])
     assert_logged_out
   end
 

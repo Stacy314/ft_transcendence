@@ -12,6 +12,7 @@ class ApiProfilesTest < ActionDispatch::IntegrationTest
     patch "/api/profile", params: { user: { name: "Changed" } }, as: :json
 
     assert_response :unauthorized
+    assert_equal({ "errors" => { "base" => ["Not authenticated"] } }, response.parsed_body)
     assert_equal "Original", @user.reload.name
   end
 

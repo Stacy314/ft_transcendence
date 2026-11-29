@@ -9,10 +9,12 @@ class ApiPetsTest < ActionDispatch::IntegrationTest
   test "pet endpoints require a session" do
     get "/api/pet"
     assert_response :unauthorized
+    assert_equal({ "errors" => { "base" => ["Not authenticated"] } }, response.parsed_body)
     assert_no_difference "Pet.count" do
       post "/api/pet", params: { pet: { name: "Mochi", species: "cat-1", owner_id: @owner.id } }
     end
     assert_response :unauthorized
+    assert_equal({ "errors" => { "base" => ["Not authenticated"] } }, response.parsed_body)
   end
 
   test "creation assigns the session owner and ignores client supplied ownership and stats" do
@@ -67,6 +69,7 @@ class ApiPetsTest < ActionDispatch::IntegrationTest
       post "/api/pet", params: { pet: { name: "Another", species: "cat-2" } }
     end
     assert_response :conflict
+    assert_equal({ "errors" => { "base" => ["You already have a Gotchi."] } }, response.parsed_body)
   end
 
   test "reading the pet reports the decay without writing it" do
@@ -97,6 +100,7 @@ class ApiPetsTest < ActionDispatch::IntegrationTest
 
     patch "/api/pet/feed"
     assert_response :too_many_requests
+    assert_equal ["On cooldown."], response.parsed_body.dig("errors", "base")
     assert_operator response.parsed_body["retry_after"], :>, 0
     assert_equal 90, pet.reload.hunger
   end

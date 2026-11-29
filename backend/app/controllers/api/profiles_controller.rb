@@ -13,7 +13,7 @@ module Api
     private
 
     def require_user
-      render json: { error: "Not authenticated" }, status: :unauthorized unless current_user
+      render json: { errors: { base: ["Not authenticated"] } }, status: :unauthorized unless current_user
     end
 
     def profile_params
