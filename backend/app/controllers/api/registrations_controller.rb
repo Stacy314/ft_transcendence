@@ -1,5 +1,5 @@
 module Api
-  class RegistrationsController < ApplicationController
+  class RegistrationsController < BaseController
     def create
       user = User.new(registration_params)
 

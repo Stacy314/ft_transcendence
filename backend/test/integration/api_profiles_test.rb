@@ -88,6 +88,9 @@ class ApiProfilesTest < ActionDispatch::IntegrationTest
     sign_in
     patch "/api/profile", params: {}, as: :json
     assert_response :bad_request
+    assert_equal "application/json", response.media_type
+    assert_kind_of Array, response.parsed_body.dig("errors", "base")
+    assert_match(/user/, response.parsed_body.dig("errors", "base").first)
   end
 
   test "profile update requires a valid CSRF token" do
@@ -97,6 +100,9 @@ class ApiProfilesTest < ActionDispatch::IntegrationTest
 
     patch "/api/profile", params: { user: { name: "Rejected" } }, as: :json
     assert_response :unprocessable_entity
+    assert_equal "application/json", response.media_type
+    assert_equal ["Invalid CSRF token"], response.parsed_body.dig("errors", "base")
+    assert_equal "invalid_csrf_token", response.parsed_body["code"]
     assert_equal "Original", @user.reload.name
 
     get "/api/csrf", as: :json

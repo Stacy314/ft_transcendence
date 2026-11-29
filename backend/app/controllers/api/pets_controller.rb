@@ -1,5 +1,5 @@
 module Api
-  class PetsController < ApplicationController
+  class PetsController < BaseController
     before_action :require_user
 
     def show

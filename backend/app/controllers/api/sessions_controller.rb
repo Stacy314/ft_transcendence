@@ -1,6 +1,6 @@
 
 module Api
-  class SessionsController < ApplicationController
+  class SessionsController < BaseController
     def create
       user = User.find_by(username: session_params[:username])
 

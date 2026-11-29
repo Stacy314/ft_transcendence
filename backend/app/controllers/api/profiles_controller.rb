@@ -1,5 +1,5 @@
 module Api
-  class ProfilesController < ApplicationController
+  class ProfilesController < BaseController
     before_action :require_user
 
     def update

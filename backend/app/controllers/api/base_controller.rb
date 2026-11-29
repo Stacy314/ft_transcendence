@@ -1,11 +1,19 @@
 module Api
-  class BaseController < ActionController::API
+  class BaseController < ApplicationController
+    # Rails searches handlers in reverse order: keep the fallback first.
+    rescue_from StandardError, with: :render_internal_error
     rescue_from ActiveRecord::RecordNotFound, with: :render_not_found
     rescue_from ActiveRecord::RecordInvalid, with: :render_unprocessable
     rescue_from ActionController::ParameterMissing, with: :render_bad_request
-    rescue_from StandardError, with: :render_internal_error
+    rescue_from ActionController::InvalidAuthenticityToken, with: :render_invalid_csrf
+    rescue_from ActionDispatch::Http::Parameters::ParseError, with: :render_bad_request
 
     private
+
+    def render_invalid_csrf(_exception)
+      render json: { errors: { base: ["Invalid CSRF token"] }, code: "invalid_csrf_token" },
+             status: :unprocessable_entity
+    end
 
     def render_not_found(exception)
       render json: { errors: { base: [exception.message] } }, status: :not_found
