@@ -95,8 +95,8 @@ class ApiPetsConcurrencyTest < ActionDispatch::IntegrationTest
 
   def signed_in_session
     session = open_session
-    session.post "/api/session", params: { username: @owner.username, password: "secure-password" }
-    assert_equal 201, session.response.status
+    session.post "/api/auth/login", params: { session: { username: @owner.username, password: "secure-password" } }
+    assert_equal 200, session.response.status
     session
   end
 end
