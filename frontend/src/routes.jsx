@@ -8,6 +8,7 @@ import Dashboard from './pages/dashboard/dashboard.jsx';
 import GotchiSelection from './pages/gotchi_selection/gotchi_selection.jsx';
 import ForgotPassword from './pages/forgot_password/forgot_password.jsx';
 import Profile from './pages/profile/profile.jsx';
+import OtherUsersProfile from './pages/other_users_profile/other_users_profile.jsx'
 import PrivacyPolicy from './pages/privacy_policy/privacy_policy.jsx';
 import TermsOfService from './pages/terms_of_service/terms_of_service.jsx';
 

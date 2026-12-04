@@ -149,7 +149,7 @@ export default function Profile() {
             <Card>
                 <div className="flex md:flex-row flex-col gap-6 md-flex-row">
                     <section className="flex flex-col items-center gap-3 rounded-xl bg-surface-tinted p-6 md:w-1/3">
-                                            <div className="relative">
+                        <div className="relative">
                             <Avatar
                             src={user.avatar}
                             alt="Your profile picture"
