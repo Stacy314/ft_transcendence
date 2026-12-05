@@ -6,6 +6,9 @@ export default function HeaderFooter() {
     <div className="site-layout">
       <header className="site-header">
         <Link to="/">Logo</Link>
+        <nav aria-label="Main navigation">
+          <Link to="/friends">Friends</Link>
+        </nav>
       </header>
 
       <div className="site-content">
