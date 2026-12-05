@@ -10,6 +10,10 @@ module Api
 
     private
 
+    def require_user
+      render json: { errors: { base: ["Not authenticated"] } }, status: :unauthorized unless current_user
+    end
+
     def render_invalid_csrf(_exception)
       render json: { errors: { base: ["Invalid CSRF token"] }, code: "invalid_csrf_token" },
              status: :unprocessable_entity

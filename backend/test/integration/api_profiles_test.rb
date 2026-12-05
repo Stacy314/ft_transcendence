@@ -25,12 +25,14 @@ class ApiProfilesTest < ActionDispatch::IntegrationTest
     assert_response :ok
     expected = { "id" => @user.id, "username" => "updated_user",
                  "email" => "updated@example.com", "name" => "Updated" }
-    assert_equal expected, response.parsed_body["user"]
+    # user_json also carries avatar_url, which is an endpoint, not a column.
+    payload = expected.merge("avatar_url" => "/api/users/#{@user.id}/avatar")
+    assert_equal payload, response.parsed_body["user"]
     assert_equal expected, @user.reload.attributes.slice(*expected.keys)
 
     get "/api/auth/me", as: :json
     assert_response :ok
-    assert_equal expected, response.parsed_body["user"]
+    assert_equal payload, response.parsed_body["user"]
   end
 
   test "partial updates preserve omitted fields" do
@@ -78,7 +80,7 @@ class ApiProfilesTest < ActionDispatch::IntegrationTest
 
     assert_response :ok
     assert_equal @user.id, response.parsed_body.dig("user", "id")
-    assert_equal %w[email id name username], response.parsed_body.fetch("user").keys.sort
+    assert_equal %w[avatar_url email id name username], response.parsed_body.fetch("user").keys.sort
     assert_equal "Mine", @user.reload.name
     assert_equal digest, @user.password_digest
     assert_equal other_attributes, @other.reload.attributes

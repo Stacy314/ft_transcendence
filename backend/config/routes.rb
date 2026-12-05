@@ -5,7 +5,10 @@ Rails.application.routes.draw do
     post "auth/login", to: "sessions#create"
     delete "auth/logout", to: "sessions#destroy"
     get "auth/me", to: "sessions#show"
+    get "profile", to: "profiles#show"
     patch "profile", to: "profiles#update"
+    delete "profile/avatar", to: "profiles#destroy_avatar"
+    get "users/:id/avatar", to: "avatars#show", as: :user_avatar
     resource :pet, only: %i[show create] do
       patch :feed
       patch :play

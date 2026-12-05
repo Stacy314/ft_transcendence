@@ -16,5 +16,6 @@ class ApplicationController < ActionController::Base
 
   def user_json(user)
     user.as_json(only: %i[id username email name])
+        .merge("avatar_url" => user.avatar_url)
   end
 end
