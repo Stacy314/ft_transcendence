@@ -11,6 +11,7 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema[8.1].define(version: 2026_12_03_102900) do
+  # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "active_storage_attachments", force: :cascade do |t|
@@ -54,6 +55,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_102900) do
     t.integer "level", default: 1, null: false
     t.string "state", default: "idle", null: false
     t.datetime "last_updated_at"
+    t.datetime "last_fed_at"
+    t.datetime "last_played_at"
+    t.datetime "last_cleaned_at"
     t.index ["owner_id"], name: "index_pets_on_owner_id"
   end
 

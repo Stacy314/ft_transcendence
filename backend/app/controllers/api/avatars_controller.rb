@@ -1,5 +1,5 @@
 module Api
-  class AvatarsController < ApplicationController
+  class AvatarsController < BaseController
     before_action :require_user
 
     # Kept under /api so the single dev proxy rule reaches it

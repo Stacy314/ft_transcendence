@@ -1,18 +1,18 @@
 require "test_helper"
 
-class ApiProfileTest < ActionDispatch::IntegrationTest
+# Profile reads and avatar handling. Updates of username/email/name are
+# covered by ApiProfilesTest; what is unique here is telephone, the join
+# date and everything about the attachment.
+class ApiProfileAvatarsTest < ActionDispatch::IntegrationTest
   PASSWORD = "secure-password"
 
-  test "profile endpoints require authentication" do
+  test "the endpoints added for avatars require authentication" do
     user = create_user(username: "anon_probe")
 
-    get "/api/profile"
+    get "/api/profile", as: :json
     assert_response :unauthorized
 
-    patch "/api/profile", params: { user: { name: "Nobody" } }
-    assert_response :unauthorized
-
-    delete "/api/profile/avatar"
+    delete "/api/profile/avatar", as: :json
     assert_response :unauthorized
 
     get "/api/users/#{user.id}/avatar"
@@ -23,7 +23,7 @@ class ApiProfileTest < ActionDispatch::IntegrationTest
     user = create_user(username: "shower", name: "Show Er", telephone: "123-456")
     sign_in(user)
 
-    get "/api/profile"
+    get "/api/profile", as: :json
     assert_response :success
 
     profile = response.parsed_body["user"]
@@ -31,6 +31,7 @@ class ApiProfileTest < ActionDispatch::IntegrationTest
     assert_equal "shower", profile["username"]
     assert_equal "Show Er", profile["name"]
     assert_equal "123-456", profile["telephone"]
+    assert profile["created_at"].present?
     assert_equal "/api/users/#{user.id}/avatar", profile["avatar_url"]
 
     get profile["avatar_url"]
@@ -38,28 +39,16 @@ class ApiProfileTest < ActionDispatch::IntegrationTest
     assert_equal "image/svg+xml", response.media_type
   end
 
-  test "update changes name, telephone and username" do
-    user = create_user(username: "renamer")
+  test "update changes the telephone number" do
+    user = create_user(username: "dialer", telephone: "111-111")
     sign_in(user)
 
-    patch "/api/profile", params: { user: { name: "New Name", telephone: "555-000", username: "renamed" } }
+    patch "/api/profile", params: { user: { telephone: "555-000" } }, as: :json
     assert_response :success
+    assert_equal "555-000", user.reload.telephone
 
-    profile = response.parsed_body["user"]
-    assert_equal "New Name", profile["name"]
-    assert_equal "555-000", profile["telephone"]
-    assert_equal "renamed", profile["username"]
-    assert_equal "renamed", user.reload.username
-  end
-
-  test "update rejects an invalid username and keeps the old one" do
-    user = create_user(username: "keeper")
-    sign_in(user)
-
-    patch "/api/profile", params: { user: { username: "no spaces" } }
-    assert_response :unprocessable_entity
-    assert response.parsed_body.dig("errors", "username").present?
-    assert_equal "keeper", user.reload.username
+    get "/api/profile", as: :json
+    assert_equal "555-000", response.parsed_body.dig("user", "telephone")
   end
 
   test "uploading an avatar attaches it and serves it back" do
@@ -81,7 +70,7 @@ class ApiProfileTest < ActionDispatch::IntegrationTest
     sign_in(user)
 
     # Text file sent with an image content type: the declared type is a lie,
-    # and Active Storage identifies the real one from the bytes.
+    # and the real one is identified from the bytes.
     patch "/api/profile", params: { user: { avatar: fixture_file_upload("not_an_image.txt", "image/png") } }
     assert_response :unprocessable_entity
     assert response.parsed_body.dig("errors", "avatar").present?
@@ -116,7 +105,7 @@ class ApiProfileTest < ActionDispatch::IntegrationTest
     patch "/api/profile", params: { user: { avatar: fixture_file_upload("avatar.png", "image/png") } }
     assert_response :success
 
-    delete "/api/profile/avatar"
+    delete "/api/profile/avatar", as: :json
     assert_response :success
     assert_not user.reload.avatar.attached?
 
@@ -153,7 +142,7 @@ class ApiProfileTest < ActionDispatch::IntegrationTest
   end
 
   def sign_in(user)
-    post "/api/session", params: { username: user.username, password: PASSWORD }
-    assert_response :created
+    post "/api/auth/login", params: { session: { username: user.username, password: PASSWORD } }, as: :json
+    assert_response :ok
   end
 end

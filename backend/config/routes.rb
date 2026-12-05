@@ -1,12 +1,19 @@
 Rails.application.routes.draw do
-  namespace :api do
+  namespace :api, defaults: { format: :json } do
     get "csrf", to: "csrf#show"
-    post "registration", to: "registrations#create"
-    resource :session, only: %i[create destroy show]
-    resource :profile, only: %i[show update]
+    post "auth/signup", to: "registrations#create"
+    post "auth/login", to: "sessions#create"
+    delete "auth/logout", to: "sessions#destroy"
+    get "auth/me", to: "sessions#show"
+    get "profile", to: "profiles#show"
+    patch "profile", to: "profiles#update"
     delete "profile/avatar", to: "profiles#destroy_avatar"
     get "users/:id/avatar", to: "avatars#show", as: :user_avatar
-    resource :pet, only: %i[show create]
+    resource :pet, only: %i[show create] do
+      patch :feed
+      patch :play
+      patch :clean
+    end
   end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
