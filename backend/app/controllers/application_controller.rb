@@ -14,7 +14,12 @@ class ApplicationController < ActionController::Base
     @current_user ||= User.find_by(id: session[:user_id])
   end
 
+  def require_user
+    render json: { error: "Not authenticated" }, status: :unauthorized unless current_user
+  end
+
   def user_json(user)
     user.as_json(only: %i[id username email name])
+        .merge("avatar_url" => user.avatar_url)
   end
 end

@@ -3,6 +3,9 @@ Rails.application.routes.draw do
     get "csrf", to: "csrf#show"
     post "registration", to: "registrations#create"
     resource :session, only: %i[create destroy show]
+    resource :profile, only: %i[show update]
+    delete "profile/avatar", to: "profiles#destroy_avatar"
+    get "users/:id/avatar", to: "avatars#show", as: :user_avatar
     resource :pet, only: %i[show create]
   end
 
