@@ -10,7 +10,7 @@ export default function AuthProvider({ children }) {
 
   useEffect(() => {
     let active = true;
-    apiRequest('/session')
+    apiRequest('/auth/me')
       .then((data) => {
         if (active) setUser(data.user);
       })
@@ -26,15 +26,15 @@ export default function AuthProvider({ children }) {
   }, [attempt]);
 
   async function login(credentials) {
-    const data = await apiRequest('/session', {
+    const data = await apiRequest('/auth/login', {
       method: 'POST',
-      body: credentials,
+      body: { session: credentials },
     });
     setUser(data.user);
   }
 
   async function register(credentials) {
-    const data = await apiRequest('/registration', {
+    const data = await apiRequest('/auth/signup', {
       method: 'POST',
       body: { user: credentials },
     });
@@ -42,7 +42,7 @@ export default function AuthProvider({ children }) {
   }
 
   async function logout() {
-    await apiRequest('/session', { method: 'DELETE' });
+    await apiRequest('/auth/logout', { method: 'DELETE' });
     setUser(null);
   }
 

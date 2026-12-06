@@ -50,7 +50,7 @@ api.interceptors.request.use(async (config) => {
 
 // ---------- 401 handling ----------
 export const PUBLIC_PATHS = ['/', '/login', '/signup', '/privacy', '/terms'];
-const AUTH_ENDPOINTS = ['/session', '/registration', '/csrf'];
+const AUTH_ENDPOINTS = ['/auth/login', '/auth/signup', '/auth/logout', '/auth/me', '/csrf'];
 
 // Defaults to a full page redirect. AuthBootstrap replaces it with a router
 // navigation to /login and records the previous location.
@@ -64,13 +64,13 @@ export function setUnauthorizedHandler(handler) {
   onUnauthorized = handler;
 }
 
-// A 422 is either a validation error ({ errors: ... }) or a rejected CSRF
-// token (anything else). Only the second one is worth retrying.
+// Retry explicit CSRF errors, plus legacy responses without structured errors.
 function isCsrfFailure(error) {
   const data = error.response?.data;
   return (
     error.response?.status === 422 &&
-    !(data && typeof data === 'object' && 'errors' in data)
+    (data?.code === 'invalid_csrf_token' ||
+      !(data && typeof data === 'object' && 'errors' in data))
   );
 }
 
@@ -89,7 +89,7 @@ api.interceptors.response.use(
     }
 
     // On the auth endpoints a 401 is an expected answer, not an expired
-    // session: GET /session = "nobody is logged in", POST /session =
+    // session: GET /auth/me = "nobody is logged in", POST /auth/login =
     // "wrong username or password". The caller handles those itself.
     const isAuthEndpoint = AUTH_ENDPOINTS.includes(config?.url);
 
