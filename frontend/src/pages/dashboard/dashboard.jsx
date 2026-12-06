@@ -9,7 +9,8 @@ import Button from '../../components/ui/Button.jsx';
 import Panel from '../../components/ui/Panel.jsx';
 import PanelTitle from '../../components/ui/PanelTitle.jsx';
 import { GOTCHIS } from '../../constants/gotchis';
-import {usePet,
+import {
+  usePet,
   useFeedPet,
   usePlayWithPet,
   useCleanPet,
@@ -82,6 +83,7 @@ function DashboardContent({ gotchi }) {
   const clean = useCleanPet();
   const mutations = { feed, play, clean };
   const actions = Object.values(mutations);
+  // Each action returns a full pet snapshot, so keep care requests sequential.
   const isPending = actions.some((mutation) => mutation.isPending);
   const rejected = actions.find((mutation) => mutation.isError);
 
@@ -90,6 +92,7 @@ function DashboardContent({ gotchi }) {
     actions
       .filter((mutation) => mutation.isError)
       .forEach((mutation) => mutation.reset());
+    // Play the effect only once the server confirms that the action succeeded.
     mutations[type].mutate(undefined, { onSuccess: () => playAction(type) });
   }
 
@@ -205,6 +208,7 @@ function CareButton({
   readyAt,
   onPlayAction,
 }) {
+  // The server supplies the cooldown; the button displays it using a local deadline.
   const remaining = useCooldown(readyAt);
   return (
     <Button

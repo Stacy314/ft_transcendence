@@ -16,6 +16,7 @@ export default function ChatThread({
   const follow = useRef(true);
   const [below, setBelow] = useState(false);
 
+  // Restore the last scroll offset before paint. First visits start at the newest message.
   useLayoutEffect(() => {
     if (!open) return;
     const el = list.current;
@@ -31,6 +32,7 @@ export default function ChatThread({
   useLayoutEffect(() => {
     if (!open) return;
     const el = list.current;
+    // Follow new messages only while the reader stays near the end of the thread.
     if (follow.current) el.scrollTop = el.scrollHeight;
     positions.current.set(thread.id, el.scrollTop);
     const unread = [...el.querySelectorAll('[data-unread]')];
@@ -47,12 +49,14 @@ export default function ChatThread({
       },
       { threshold: [0, 0.001] },
     );
+    // An inactive browser tab should keep its unread counts until it becomes visible again.
     function readVisible() {
       if (!document.hidden && seen.size) {
         markRead(thread.id, new Set(seen));
         seen.clear();
       }
     }
+    // Offer a jump to the latest message when unread entries sit below the visible history.
     function updateJump() {
       const edge = el.getBoundingClientRect().bottom;
       setBelow(

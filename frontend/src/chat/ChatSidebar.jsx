@@ -12,6 +12,7 @@ function Icon({ name, size = 16 }) {
     </svg>
   );
 }
+
 function Count({ n }) {
   return n > 0 ? (
     <span className="chat-count" aria-label={n + ' unread'}>
@@ -19,6 +20,7 @@ function Count({ n }) {
     </span>
   ) : null;
 }
+
 function Status({ online }) {
   return (
     <span className="chat-status" data-online={online}>
@@ -26,6 +28,7 @@ function Status({ online }) {
     </span>
   );
 }
+
 function Person({ user, selected, n, onClick }) {
   return (
     <button className="chat-person" onClick={onClick} aria-pressed={selected}>
@@ -42,12 +45,15 @@ function ConversationPicker({ chat, counts }) {
   const [query, setQuery] = useState('');
   const toggle = useRef(null);
   const channels = chat.threads.filter((t) => t.type === 'channel');
+  // Filter the local username list as the user types and exclude the signed-in account.
   const results = Object.values(chat.users).filter(
     (u) =>
       u.id !== 'self' &&
       u.username.toLowerCase().includes(query.trim().toLowerCase()),
   );
+
   const channelUnread = channels.reduce((n, t) => n + counts[t.id], 0);
+  // Return keyboard focus to the search button after closing the results.
   function closeSearch() {
     search(false);
     setQuery('');
@@ -135,6 +141,7 @@ function ConversationPicker({ chat, counts }) {
 
 export default function ChatSidebar({ account }) {
   const chat = useChat(account);
+  // Keep the sidebar preference per account on shared browsers.
   const storageKey = 'gotchi.chat.open.' + account.id;
   const [open, setOpen] = useState(() => {
     try {
@@ -147,11 +154,13 @@ export default function ChatSidebar({ account }) {
   });
   const fold = useRef(null);
   const launcher = useRef(null);
+  // Move focus between the header control and launcher only after a deliberate toggle.
   const restoreFocus = useRef(false);
   useEffect(() => {
     if (restoreFocus.current)
       (open ? fold : launcher).current?.focus({ preventScroll: true });
   }, [open]);
+  // Both controls share the same preference; drafts and threads live in the chat hook.
   function toggle() {
     restoreFocus.current = true;
     try {
@@ -164,8 +173,10 @@ export default function ChatSidebar({ account }) {
   const counts = Object.fromEntries(
     chat.threads.map((t) => [t.id, t.messages.filter((m) => m.unread).length]),
   );
+  // The collapsed launcher shows the combined unread count across conversations.
   const totalUnread = Object.values(counts).reduce((sum, n) => sum + n, 0);
   const peer = chat.users[chat.active.peerId];
+  // The desktop layout reserves sidebar space only while data-open is true.
   return (
     <div className="chat-dock" data-open={open}>
       <button

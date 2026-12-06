@@ -1,6 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCurrentUser } from './useMe';
-import { createPet, getPet, feedPet, playWithPet, cleanPet } from '../services/pets';
+import {
+  createPet,
+  getPet,
+  feedPet,
+  playWithPet,
+  cleanPet,
+} from '../services/pets';
 
 // Rails resolves /pet from the session cookie, so the frontend cache key includes the owner ID.
 const petKey = (userId) => ['pet', userId];
@@ -41,16 +47,23 @@ function usePetAction(action, mutationFn) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn,
-    onSuccess: pet => queryClient.setQueryData(petKey(user?.id), pet),
-    onError: error => {
+    // Update the shared pet query so the dashboard shows the new stats and cooldowns.
+    onSuccess: (pet) => queryClient.setQueryData(petKey(user?.id), pet),
+    onError: (error) => {
       // A 429 means our countdown ran ahead: re-disable the button from retry_after.
       if (error.response?.status !== 429) return;
       const retryAfter = error.response.data?.retry_after;
       if (!retryAfter) return;
 
-      queryClient.setQueryData(petKey(user?.id), pet =>
+      queryClient.setQueryData(petKey(user?.id), (pet) =>
         pet
-          ? { ...pet, ready_at: { ...pet.ready_at, [action]: Date.now() + retryAfter * 1000 } }
+          ? {
+              ...pet,
+              ready_at: {
+                ...pet.ready_at,
+                [action]: Date.now() + retryAfter * 1000,
+              },
+            }
           : pet,
       );
     },

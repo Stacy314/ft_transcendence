@@ -2,6 +2,7 @@ import cat from '../assets/Cat1.png';
 
 let sequence = 0;
 
+// Derive the conversation ID from the peer so repeated searches open the same DM.
 export function privateThread(user) {
   return {
     id: 'dm-' + user.id,
@@ -12,6 +13,7 @@ export function privateThread(user) {
   };
 }
 
+// Start with the signed-in account and an empty Global channel until a chat service is connected.
 export function loadChat(account) {
   const me = {
     id: 'self',
@@ -25,6 +27,7 @@ export function loadChat(account) {
   };
 }
 
+// Local messages start as read because the signed-in user sent them.
 export function outgoingMessage(threadId, text) {
   return {
     id: crypto.randomUUID?.() ?? String(++sequence),
