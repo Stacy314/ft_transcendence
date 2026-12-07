@@ -8,6 +8,7 @@ import Dashboard from './pages/dashboard/dashboard.jsx';
 import GotchiSelection from './pages/gotchi_selection/gotchi_selection.jsx';
 import ForgotPassword from './pages/forgot_password/forgot_password.jsx';
 import Profile from './pages/profile/profile.jsx';
+import OtherUserProfile from './pages/profile/other_user_profile.jsx';
 import PrivacyPolicy from './pages/privacy_policy/privacy_policy.jsx';
 import TermsOfService from './pages/terms_of_service/terms_of_service.jsx';
 
@@ -43,6 +44,7 @@ export default function AppRoutes() {
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/gotchi-selection" element={<GotchiSelection />} />
               <Route path="/profile" element={<Profile />} />
+              <Route path="/users/:userId" element={<OtherUserProfile />} />
             </Route>
             <Route path="*" element={<NotFound />} />
           </Route>
