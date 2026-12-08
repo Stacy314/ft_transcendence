@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Button from '../components/ui/Button';
 import ChatThread from './ChatThread';
 import { useChat } from './useChat';
+// Keep the sprite as a separate file so each icon can reference its symbol by name.
 import icons from './chat-icons.svg?no-inline';
 import './chat.css';
 
@@ -13,10 +14,10 @@ function Icon({ name, size = 16 }) {
   );
 }
 
-function Count({ n }) {
-  return n > 0 ? (
-    <span className="chat-count" aria-label={n + ' unread'}>
-      {n}
+function UnreadCount({ unreadCount }) {
+  return unreadCount > 0 ? (
+    <span className="chat-count" aria-label={unreadCount + ' unread'}>
+      {unreadCount}
     </span>
   ) : null;
 }
@@ -29,48 +30,53 @@ function Status({ online }) {
   );
 }
 
-function Person({ user, selected, n, onClick }) {
+function Person({ user, selected, unreadCount, onClick }) {
+  // Search results and private conversations share this row. Only a conversation
+  // has a selected state and an unread count.
   return (
     <button className="chat-person" onClick={onClick} aria-pressed={selected}>
       <img src={user.avatar} alt="" />
       <b>{user.username}</b>
       <Status online={user.online} />
-      <Count n={n} />
+      <UnreadCount unreadCount={unreadCount} />
     </button>
   );
 }
 
-function ConversationPicker({ chat, counts }) {
-  const [searching, search] = useState(false);
+function UserSearch({ users, onOpenPrivate }) {
+  const [isSearchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const toggle = useRef(null);
-  const channels = chat.threads.filter((t) => t.type === 'channel');
-  // Filter the local username list as the user types and exclude the signed-in account.
-  const results = Object.values(chat.users).filter(
-    (u) =>
-      u.id !== 'self' &&
-      u.username.toLowerCase().includes(query.trim().toLowerCase()),
+  const searchButtonRef = useRef(null);
+
+  // An empty search lists everyone available for a private conversation.
+  // The signed-in account has the local user ID 'self'.
+  const matchingUsers = Object.values(users).filter(
+    (user) =>
+      user.id !== 'self' &&
+      user.username.toLowerCase().includes(query.trim().toLowerCase()),
   );
 
-  const channelUnread = channels.reduce((n, t) => n + counts[t.id], 0);
-  // Return keyboard focus to the search button after closing the results.
+  // Closing the search removes its input. Return focus to the button so
+  // keyboard users can continue from the same place in the sidebar.
   function closeSearch() {
-    search(false);
+    setSearchOpen(false);
     setQuery('');
-    toggle.current?.focus();
+    searchButtonRef.current?.focus();
   }
+
   return (
-    <div className="chat-picker">
+    <>
       <button
-        ref={toggle}
+        ref={searchButtonRef}
         className="chat-search-toggle"
-        aria-expanded={searching}
-        onClick={() => (searching ? closeSearch() : search(true))}
+        aria-expanded={isSearchOpen}
+        onClick={() => (isSearchOpen ? closeSearch() : setSearchOpen(true))}
       >
         <Icon name="search" />
         Find a user
       </button>
-      {searching && (
+
+      {isSearchOpen && (
         <div className="chat-search">
           <input
             autoFocus
@@ -78,71 +84,88 @@ function ConversationPicker({ chat, counts }) {
             value={query}
             aria-label="Search by username"
             placeholder="Search by username"
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') closeSearch();
+            onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') closeSearch();
             }}
           />
-          {results.map((u) => (
+
+          {matchingUsers.map((user) => (
             <Person
-              key={u.id}
-              user={u}
+              key={user.id}
+              user={user}
               onClick={() => {
-                chat.openPrivate(u);
+                onOpenPrivate(user);
                 closeSearch();
               }}
             />
           ))}
-          {!results.length && <p role="status">No users found.</p>}
+          {!matchingUsers.length && <p role="status">No users found.</p>}
         </div>
       )}
-      <div className="chat-directory">
-        <label htmlFor="chat-channel">
-          Channels <Count n={channelUnread} />
-        </label>
-        <div
-          className={
-            'chat-channel ' + (chat.active.type === 'channel' ? 'selected' : '')
-          }
+    </>
+  );
+}
+
+function ConversationDirectory({ chat, unreadCountsByThread }) {
+  const channels = chat.threads.filter((thread) => thread.type === 'channel');
+
+  const channelUnread = channels.reduce(
+    (total, thread) => total + unreadCountsByThread[thread.id],
+    0,
+  );
+
+  return (
+    <div className="chat-directory">
+      <label htmlFor="chat-channel">
+        Channels <UnreadCount unreadCount={channelUnread} />
+      </label>
+      <div
+        className={
+          'chat-channel ' + (chat.active.type === 'channel' ? 'selected' : '')
+        }
+      >
+        <Icon name="globe" />
+        {/* A private conversation leaves the channel picker on its placeholder. */}
+        <select
+          id="chat-channel"
+          value={chat.active.type === 'channel' ? chat.active.id : ''}
+          onChange={(event) => chat.select(event.target.value)}
         >
-          <Icon name="globe" />
-          <select
-            id="chat-channel"
-            value={chat.active.type === 'channel' ? chat.active.id : ''}
-            onChange={(e) => chat.select(e.target.value)}
-          >
-            <option value="" disabled>
-              Choose a channel
+          <option value="" disabled>
+            Choose a channel
+          </option>
+          {channels.map((thread) => (
+            <option key={thread.id} value={thread.id}>
+              {thread.label}
+              {unreadCountsByThread[thread.id]
+                ? ' (' + unreadCountsByThread[thread.id] + ' unread)'
+                : ''}
             </option>
-            {channels.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.label}
-                {counts[t.id] ? ' (' + counts[t.id] + ' unread)' : ''}
-              </option>
-            ))}
-          </select>
-        </div>
-        <h3>Private Messages</h3>
-        {chat.threads
-          .filter((t) => t.type === 'private')
-          .map((t) => (
-            <Person
-              key={t.id}
-              user={chat.users[t.peerId]}
-              n={counts[t.id]}
-              selected={t.id === chat.active.id}
-              onClick={() => chat.select(t.id)}
-            />
           ))}
+        </select>
       </div>
+
+      <h3>Private Messages</h3>
+      {chat.threads
+        .filter((thread) => thread.type === 'private')
+        .map((thread) => (
+          <Person
+            key={thread.id}
+            user={chat.users[thread.peerId]}
+            unreadCount={unreadCountsByThread[thread.id]}
+            selected={thread.id === chat.active.id}
+            onClick={() => chat.select(thread.id)}
+          />
+        ))}
     </div>
   );
 }
 
-export default function ChatSidebar({ account }) {
-  const chat = useChat(account);
-  // Keep the sidebar preference per account on shared browsers.
-  const storageKey = 'gotchi.chat.open.' + account.id;
+function useSidebarVisibility(accountId) {
+  // Each account remembers its own choice when several people share a browser.
+  const storageKey = 'gotchi.chat.open.' + accountId;
+
   const [open, setOpen] = useState(() => {
     try {
       const saved = localStorage.getItem(storageKey);
@@ -150,37 +173,107 @@ export default function ChatSidebar({ account }) {
     } catch {
       // Storage can be unavailable in private browsing.
     }
+
+    // With no saved choice, start open on desktop and collapsed on smaller screens.
     return window.matchMedia('(min-width: 900px)').matches;
   });
-  const fold = useRef(null);
-  const launcher = useRef(null);
-  // Move focus between the header control and launcher only after a deliberate toggle.
+
+  const collapseButtonRef = useRef(null);
+  const openButtonRef = useRef(null);
+
+  // Keep the page's initial focus. After a toggle, React first reveals the
+  // other button, then the effect moves focus to it without scrolling the page.
   const restoreFocus = useRef(false);
+
   useEffect(() => {
     if (restoreFocus.current)
-      (open ? fold : launcher).current?.focus({ preventScroll: true });
+      (open ? collapseButtonRef : openButtonRef).current?.focus({
+        preventScroll: true,
+      });
   }, [open]);
-  // Both controls share the same preference; drafts and threads live in the chat hook.
+
+  // Apply the toggle even if the browser cannot save it for the next visit.
   function toggle() {
     restoreFocus.current = true;
     try {
       localStorage.setItem(storageKey, String(!open));
     } catch {
-      // The in-memory preference still works.
+      // React state still records the choice for this visit.
     }
     setOpen(!open);
   }
-  const counts = Object.fromEntries(
-    chat.threads.map((t) => [t.id, t.messages.filter((m) => m.unread).length]),
+
+  return { open, toggle, openButtonRef, collapseButtonRef };
+}
+
+function getUnreadCounts(threads) {
+  // Derive badges from the message flags so marking a message as read also
+  // updates its conversation badge and the total on the closed chat button.
+  const unreadCountsByThread = Object.fromEntries(
+    threads.map((thread) => [
+      thread.id,
+      thread.messages.filter((message) => message.unread).length,
+    ]),
   );
-  // The collapsed launcher shows the combined unread count across conversations.
-  const totalUnread = Object.values(counts).reduce((sum, n) => sum + n, 0);
+
+  const totalUnread = Object.values(unreadCountsByThread).reduce(
+    (sum, unreadCount) => sum + unreadCount,
+    0,
+  );
+
+  return { unreadCountsByThread, totalUnread };
+}
+
+function MessageComposer({ threadLabel, draftText, onDraftChange, onSend }) {
+  // useChat keeps a draft for each thread. Switching conversations restores
+  // that thread's unfinished text in the same input.
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSend();
+      }}
+    >
+      <textarea
+        rows={1}
+        value={draftText}
+        aria-label={'Message ' + threadLabel}
+        placeholder={'Message ' + threadLabel + '…'}
+        onChange={(event) => onDraftChange(event.target.value)}
+        onKeyDown={(event) => {
+          // Shift+Enter inserts a line break. An input method may also use
+          // Enter to confirm a character while the user is still composing.
+          if (
+            event.key === 'Enter' &&
+            !event.shiftKey &&
+            !event.nativeEvent.isComposing
+          ) {
+            event.preventDefault();
+            onSend();
+          }
+        }}
+      />
+
+      <Button type="submit" disabled={!draftText.trim()}>
+        <Icon name="plane" size={14} />
+        Send
+      </Button>
+    </form>
+  );
+}
+
+export default function ChatSidebar({ account }) {
+  const chat = useChat(account);
+  const { open, toggle, openButtonRef, collapseButtonRef } =
+    useSidebarVisibility(account.id);
+  const { unreadCountsByThread, totalUnread } = getUnreadCounts(chat.threads);
   const peer = chat.users[chat.active.peerId];
+
   // The desktop layout reserves sidebar space only while data-open is true.
   return (
     <div className="chat-dock" data-open={open}>
       <button
-        ref={launcher}
+        ref={openButtonRef}
         hidden={open}
         className="chat-launcher"
         aria-label={'Open chat, ' + totalUnread + ' unread'}
@@ -189,8 +282,11 @@ export default function ChatSidebar({ account }) {
         onClick={toggle}
       >
         <Icon name="chat" size={26} />
-        <Count n={totalUnread} />
+        <UnreadCount unreadCount={totalUnread} />
       </button>
+
+      {/* Keep the panel mounted when collapsed. The inert attribute keeps its
+          hidden controls out of the keyboard tab order. */}
       <aside
         id="gotchi-chat"
         aria-label="Chat"
@@ -201,7 +297,7 @@ export default function ChatSidebar({ account }) {
           <Icon name="chat" size={24} />
           <h2>Chat</h2>
           <button
-            ref={fold}
+            ref={collapseButtonRef}
             aria-label="Collapse chat"
             aria-expanded={open}
             onClick={toggle}
@@ -209,13 +305,23 @@ export default function ChatSidebar({ account }) {
             <Icon name="arrow" size={13} />
           </button>
         </header>
-        <ConversationPicker chat={chat} counts={counts} />
+
+        <div className="chat-picker">
+          <UserSearch users={chat.users} onOpenPrivate={chat.openPrivate} />
+          <ConversationDirectory
+            chat={chat}
+            unreadCountsByThread={unreadCountsByThread}
+          />
+        </div>
+
         <h3 className="chat-title">
           {peer ? <img src={peer.avatar} alt="" /> : <Icon name="globe" />}
           {peer ? '@' : ''}
           {chat.active.label}
           {peer && <Status online={peer.online} />}
         </h3>
+        {/* Switching threads gives the message list fresh scroll observers.
+            The hook keeps each thread's scroll position for the return visit. */}
         <ChatThread
           open={open}
           key={chat.active.id}
@@ -224,34 +330,13 @@ export default function ChatSidebar({ account }) {
           markRead={chat.markRead}
           positions={chat.positions}
         />
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            chat.send();
-          }}
-        >
-          <textarea
-            rows={1}
-            value={chat.value}
-            aria-label={'Message ' + chat.active.label}
-            placeholder={'Message ' + chat.active.label + '…'}
-            onChange={(e) => chat.draft(e.target.value)}
-            onKeyDown={(e) => {
-              if (
-                e.key === 'Enter' &&
-                !e.shiftKey &&
-                !e.nativeEvent.isComposing
-              ) {
-                e.preventDefault();
-                chat.send();
-              }
-            }}
-          />
-          <Button type="submit" disabled={!chat.value.trim()}>
-            <Icon name="plane" size={14} />
-            Send
-          </Button>
-        </form>
+
+        <MessageComposer
+          threadLabel={chat.active.label}
+          draftText={chat.value}
+          onDraftChange={chat.draft}
+          onSend={chat.send}
+        />
       </aside>
     </div>
   );

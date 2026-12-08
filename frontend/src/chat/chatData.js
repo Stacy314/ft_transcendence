@@ -1,8 +1,8 @@
 import cat from '../assets/Cat1.png';
 
-let sequence = 0;
+let localMessageSequence = 0;
 
-// Derive the conversation ID from the peer so repeated searches open the same DM.
+// Derive the conversation ID from the peer so repeated searches open the same private conversation.
 export function privateThread(user) {
   return {
     id: 'dm-' + user.id,
@@ -15,14 +15,16 @@ export function privateThread(user) {
 
 // Start with the signed-in account and an empty Global channel until a chat service is connected.
 export function loadChat(account) {
-  const me = {
+
+  const currentUser = {
     id: 'self',
     username: account.username,
     avatar: cat,
     online: true,
   };
+
   return {
-    users: { self: me },
+    users: { self: currentUser },
     threads: [{ id: 'global', type: 'channel', label: 'Global', messages: [] }],
   };
 }
@@ -30,7 +32,7 @@ export function loadChat(account) {
 // Local messages start as read because the signed-in user sent them.
 export function outgoingMessage(threadId, text) {
   return {
-    id: crypto.randomUUID?.() ?? String(++sequence),
+    id: crypto.randomUUID?.() ?? String(++localMessageSequence),
     threadId,
     senderId: 'self',
     text,

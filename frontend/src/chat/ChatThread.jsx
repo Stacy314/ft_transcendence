@@ -1,9 +1,145 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 
-const clock = new Intl.DateTimeFormat(undefined, {
+const messageTimeFormatter = new Intl.DateTimeFormat(undefined, {
   hour: '2-digit',
   minute: '2-digit',
 });
+
+function isScrolledToBottom(messageList) {
+  const distanceFromBottom =
+    messageList.scrollHeight - messageList.clientHeight - messageList.scrollTop;
+  // Scroll offsets can be fractional. Allow a small gap when deciding whether to follow new messages.
+  return distanceFromBottom < 3;
+}
+
+function useThreadScroll(open, thread, positions) {
+  const messageListRef = useRef(null);
+  const isNearBottom = useRef(true);
+
+  // Restore the last scroll offset before paint. First visits start at the newest message.
+  useLayoutEffect(() => {
+    if (!open) return;
+
+    const messageList = messageListRef.current;
+    messageList.scrollTop =
+      positions.current.get(thread.id) ?? messageList.scrollHeight;
+    isNearBottom.current = isScrolledToBottom(messageList);
+
+    const resizeObserver = new ResizeObserver(() => {
+      if (isNearBottom.current)
+        messageList.scrollTop = messageList.scrollHeight;
+    });
+    resizeObserver.observe(messageList);
+
+    return () => resizeObserver.disconnect();
+  }, [open, thread.id, positions]);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+
+    const messageList = messageListRef.current;
+
+    // Follow new messages only while the reader stays near the end of the thread.
+    if (isNearBottom.current) messageList.scrollTop = messageList.scrollHeight;
+    positions.current.set(thread.id, messageList.scrollTop);
+  }, [open, thread, positions]);
+
+  function rememberScrollPosition(event) {
+    if (!open) return;
+    const messageList = event.currentTarget;
+    positions.current.set(thread.id, messageList.scrollTop);
+    isNearBottom.current = isScrolledToBottom(messageList);
+  }
+
+  function scrollToLatestMessage() {
+    const messageList = messageListRef.current;
+    messageList.scrollTop = messageList.scrollHeight;
+  }
+
+  return { messageListRef, rememberScrollPosition, scrollToLatestMessage };
+}
+
+function useUnreadMessages(open, thread, messageListRef, markRead) {
+  const [hasUnreadBelow, setHasUnreadBelow] = useState(false);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+
+    const messageList = messageListRef.current;
+    const unreadElements = [...messageList.querySelectorAll('[data-unread]')];
+    const visibleMessageIds = new Set();
+
+    // Each callback reports only elements whose visibility changed. Keep the
+    // other visible message IDs until the tab can mark them as read.
+    // The viewport root also accounts for an inline mobile chat being below the fold.
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio > 0)
+            visibleMessageIds.add(entry.target.dataset.unread);
+          else visibleMessageIds.delete(entry.target.dataset.unread);
+        }
+
+        markVisibleMessagesRead();
+      },
+      { threshold: [0, 0.001] },
+    );
+
+    // An inactive browser tab should keep its unread counts until it becomes visible again.
+    function markVisibleMessagesRead() {
+      if (!document.hidden && visibleMessageIds.size) {
+        // The state update may run after this callback clears the original set.
+        markRead(thread.id, new Set(visibleMessageIds));
+        visibleMessageIds.clear();
+      }
+    }
+
+    // Offer a jump to the latest message when unread entries sit below the visible history.
+    function updateJumpButton() {
+      const listBottom = messageList.getBoundingClientRect().bottom;
+      setHasUnreadBelow(
+        unreadElements.some(
+          (messageElement) =>
+            messageElement.getBoundingClientRect().top >= listBottom - 1,
+        ),
+      );
+    }
+
+    unreadElements.forEach((messageElement) =>
+      visibilityObserver.observe(messageElement),
+    );
+    updateJumpButton();
+
+    messageList.addEventListener('scroll', updateJumpButton);
+    document.addEventListener('visibilitychange', markVisibleMessagesRead);
+
+    return () => {
+      visibilityObserver.disconnect();
+      messageList.removeEventListener('scroll', updateJumpButton);
+      document.removeEventListener('visibilitychange', markVisibleMessagesRead);
+    };
+  }, [open, thread, messageListRef, markRead]);
+
+  return hasUnreadBelow;
+}
+
+function ChatMessage({ message, sender }) {
+  return (
+    <article
+      data-unread={message.unread ? message.id : undefined}
+      className={message.senderId === 'self' ? 'chat-own' : ''}
+    >
+      <img src={sender.avatar} alt="" />
+      <div>
+        <strong>{sender.username}</strong>{' '}
+        <time dateTime={new Date(message.time).toISOString()}>
+          {messageTimeFormatter.format(message.time)}
+        </time>
+        <p>{message.text}</p>
+      </div>
+    </article>
+  );
+}
 
 export default function ChatThread({
   open,
@@ -12,82 +148,24 @@ export default function ChatThread({
   positions,
   markRead,
 }) {
-  const list = useRef(null);
-  const follow = useRef(true);
-  const [below, setBelow] = useState(false);
-
-  // Restore the last scroll offset before paint. First visits start at the newest message.
-  useLayoutEffect(() => {
-    if (!open) return;
-    const el = list.current;
-    el.scrollTop = positions.current.get(thread.id) ?? el.scrollHeight;
-    follow.current = el.scrollHeight - el.clientHeight - el.scrollTop < 3;
-    const resize = new ResizeObserver(() => {
-      if (follow.current) el.scrollTop = el.scrollHeight;
-    });
-    resize.observe(el);
-    return () => resize.disconnect();
-  }, [open, thread.id, positions]);
-
-  useLayoutEffect(() => {
-    if (!open) return;
-    const el = list.current;
-    // Follow new messages only while the reader stays near the end of the thread.
-    if (follow.current) el.scrollTop = el.scrollHeight;
-    positions.current.set(thread.id, el.scrollTop);
-    const unread = [...el.querySelectorAll('[data-unread]')];
-    const seen = new Set();
-    // The viewport root also accounts for an inline mobile chat being below the fold.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio > 0)
-            seen.add(entry.target.dataset.unread);
-          else seen.delete(entry.target.dataset.unread);
-        }
-        readVisible();
-      },
-      { threshold: [0, 0.001] },
-    );
-    // An inactive browser tab should keep its unread counts until it becomes visible again.
-    function readVisible() {
-      if (!document.hidden && seen.size) {
-        markRead(thread.id, new Set(seen));
-        seen.clear();
-      }
-    }
-    // Offer a jump to the latest message when unread entries sit below the visible history.
-    function updateJump() {
-      const edge = el.getBoundingClientRect().bottom;
-      setBelow(
-        unread.some((node) => node.getBoundingClientRect().top >= edge - 1),
-      );
-    }
-    unread.forEach((n) => observer.observe(n));
-    updateJump();
-    el.addEventListener('scroll', updateJump);
-    document.addEventListener('visibilitychange', readVisible);
-    return () => {
-      observer.disconnect();
-      el.removeEventListener('scroll', updateJump);
-      document.removeEventListener('visibilitychange', readVisible);
-    };
-  }, [open, thread, positions, markRead]);
+  const { messageListRef, rememberScrollPosition, scrollToLatestMessage } =
+    useThreadScroll(open, thread, positions);
+  const hasUnreadBelow = useUnreadMessages(
+    open,
+    thread,
+    messageListRef,
+    markRead,
+  );
 
   return (
     <div className="chat-history">
       <div
         className="chat-log"
-        ref={list}
+        ref={messageListRef}
         role="region"
         aria-label={thread.label + ' messages'}
         tabIndex={0}
-        onScroll={() => {
-          if (!open) return;
-          const el = list.current;
-          positions.current.set(thread.id, el.scrollTop);
-          follow.current = el.scrollHeight - el.clientHeight - el.scrollTop < 3;
-        }}
+        onScroll={rememberScrollPosition}
       >
         {!thread.messages.length && (
           <p>
@@ -96,31 +174,19 @@ export default function ChatThread({
               : 'Start your conversation with ' + thread.label + '.'}
           </p>
         )}
-        {thread.messages.map((m) => (
-          <article
-            key={m.id}
-            data-unread={m.unread ? m.id : undefined}
-            className={m.senderId === 'self' ? 'chat-own' : ''}
-          >
-            <img src={users[m.senderId].avatar} alt="" />
-            <div>
-              <strong>{users[m.senderId].username}</strong>{' '}
-              <time dateTime={new Date(m.time).toISOString()}>
-                {clock.format(m.time)}
-              </time>
-              <p>{m.text}</p>
-            </div>
-          </article>
+
+        {thread.messages.map((message) => (
+          <ChatMessage
+            key={message.id}
+            message={message}
+            sender={users[message.senderId]}
+          />
         ))}
       </div>
-      {below && (
-        <button
-          className="chat-jump"
-          onClick={() => {
-            list.current.scrollTop = list.current.scrollHeight;
-          }}
-        >
-          Neue Nachrichten ↓
+
+      {hasUnreadBelow && (
+        <button className="chat-jump" onClick={scrollToLatestMessage}>
+          New messages ↓
         </button>
       )}
     </div>
