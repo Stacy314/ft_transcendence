@@ -12,9 +12,16 @@
 .site-header {
   width: 100%;
   display: flex;
+  align-items: center;
+  gap: 1.5rem;
   justify-content: flex-start;
   background-color: #e1b671;
   padding: 1rem 2rem;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1rem;
 }
 
 .site-content {
