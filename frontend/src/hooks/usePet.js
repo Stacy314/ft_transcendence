@@ -9,7 +9,7 @@ import {
 } from '../services/pets';
 
 // Rails resolves /pet from the session cookie, so the frontend cache key includes the owner ID.
-const petKey = (userId) => ['pet', userId];
+const petKey = userId => ['pet', userId];
 
 export function usePet() {
   const { user } = useCurrentUser();
@@ -25,14 +25,14 @@ export function useCreatePet() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: createPet,
-    onSuccess: async (pet) => {
+    onSuccess: async pet => {
       const queryKey = petKey(pet.owner_id);
       // An older read may still report that no Gotchi exists.
       await queryClient.cancelQueries({ queryKey, exact: true });
       // Both pet screens can read the created pet immediately from the shared cache.
       queryClient.setQueryData(queryKey, pet);
     },
-    onError: (error) => {
+    onError: error => {
       // Another tab may have completed selection in the meantime.
       if (error.response?.status === 409) {
         return queryClient.invalidateQueries({ queryKey: petKey(user?.id) });
@@ -48,14 +48,14 @@ function usePetAction(action, mutationFn) {
   return useMutation({
     mutationFn,
     // Update the shared pet query so the dashboard shows the new stats and cooldowns.
-    onSuccess: (pet) => queryClient.setQueryData(petKey(user?.id), pet),
-    onError: (error) => {
+    onSuccess: pet => queryClient.setQueryData(petKey(user?.id), pet),
+    onError: error => {
       // A 429 means our countdown ran ahead: re-disable the button from retry_after.
       if (error.response?.status !== 429) return;
       const retryAfter = error.response.data?.retry_after;
       if (!retryAfter) return;
 
-      queryClient.setQueryData(petKey(user?.id), (pet) =>
+      queryClient.setQueryData(petKey(user?.id), pet =>
         pet
           ? {
               ...pet,
