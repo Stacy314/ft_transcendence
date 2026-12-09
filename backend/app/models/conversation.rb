@@ -24,7 +24,8 @@ class Conversation < ApplicationRecord
   end
 
   def chat_json
-    { id: id, type: kind, participant_ids: [first_user_id, second_user_id].compact }
+    { id: id, type: kind, participant_ids: [first_user_id, second_user_id].compact,
+      participants: [first_user, second_user].compact.map { |user| user.as_json(only: %i[id username]) } }
   end
 
   private

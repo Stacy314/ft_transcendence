@@ -10,8 +10,34 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_20_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_180000) do
+  # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "conversations", force: :cascade do |t|
+    t.string "kind", null: false
+    t.bigint "first_user_id"
+    t.bigint "second_user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["first_user_id", "second_user_id"], name: "one_conversation_per_pair", unique: true, where: "((kind)::text = 'private'::text)"
+    t.index ["first_user_id"], name: "index_conversations_on_first_user_id"
+    t.index ["kind"], name: "one_global_conversation", unique: true, where: "((kind)::text = 'global'::text)"
+    t.index ["second_user_id"], name: "index_conversations_on_second_user_id"
+    t.check_constraint "kind::text = 'global'::text AND first_user_id IS NULL AND second_user_id IS NULL OR kind::text = 'private'::text AND first_user_id IS NOT NULL AND second_user_id IS NOT NULL AND first_user_id < second_user_id", name: "valid_conversation_participants"
+  end
+
+  create_table "messages", force: :cascade do |t|
+    t.bigint "conversation_id", null: false
+    t.bigint "sender_id", null: false
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["conversation_id", "id"], name: "index_messages_on_conversation_id_and_id"
+    t.index ["conversation_id"], name: "index_messages_on_conversation_id"
+    t.index ["sender_id"], name: "index_messages_on_sender_id"
+    t.check_constraint "char_length(btrim(body)) >= 1 AND char_length(btrim(body)) <= 2000", name: "valid_message_length"
+  end
 
   create_table "pets", force: :cascade do |t|
     t.string "name"
@@ -45,5 +71,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_20_090000) do
     t.index ["username"], name: "index_users_on_username", unique: true
   end
 
+  add_foreign_key "conversations", "users", column: "first_user_id"
+  add_foreign_key "conversations", "users", column: "second_user_id"
+  add_foreign_key "messages", "conversations"
+  add_foreign_key "messages", "users", column: "sender_id"
   add_foreign_key "pets", "users", column: "owner_id"
 end

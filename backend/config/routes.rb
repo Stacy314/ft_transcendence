@@ -7,6 +7,7 @@ Rails.application.routes.draw do
     delete "auth/logout", to: "sessions#destroy"
     get "auth/me", to: "sessions#show"
     patch "profile", to: "profiles#update"
+    get "chat/users", to: "chat_users#index"
     resources :conversations, only: %i[index create] do
       resources :messages, only: %i[index create]
     end

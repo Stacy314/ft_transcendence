@@ -2,7 +2,7 @@ module Api
   class ConversationsController < ChatBaseController
     def index
       Conversation.global_conversation
-      conversations = Conversation.visible_to(current_user).order(id: :desc)
+      conversations = Conversation.visible_to(current_user).includes(:first_user, :second_user).order(id: :desc)
       conversations = conversations.where("id < ?", cursor) if cursor
       page = conversations.limit(31).to_a
       has_more = page.length > 30

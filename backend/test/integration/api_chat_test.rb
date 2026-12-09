@@ -34,6 +34,17 @@ class ApiChatTest < ActionDispatch::IntegrationTest
     assert_equal 1, entries.count { |c| c["type"] == "global" }
   end
 
+  test "chat user search requires login and only returns public identities" do
+    get "/api/chat/users", as: :json
+    assert_response :unauthorized
+    sign_in(@alice)
+    get "/api/chat/users", params: { q: "CHAT_B" }, as: :json
+    assert_response :ok
+    assert_equal [{ "id" => @bob.id, "username" => @bob.username }], response.parsed_body.fetch("users")
+    get "/api/chat/users", as: :json
+    assert_not_includes response.parsed_body.fetch("users").map { |user| user["id"] }, @alice.id
+  end
+
   test "starting a private conversation reuses the same pair in either direction" do
     sign_in(@bob)
     assert_no_difference "Conversation.count" do

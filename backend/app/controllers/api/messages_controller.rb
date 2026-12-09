@@ -3,7 +3,7 @@ module Api
     before_action :find_conversation
 
     def index
-      messages = @conversation.messages.order(id: :desc)
+      messages = @conversation.messages.includes(:sender).order(id: :desc)
       messages = messages.where("id < ?", cursor) if cursor
       page = messages.limit(51).to_a
       has_more = page.length > 50
