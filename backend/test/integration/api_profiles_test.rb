@@ -93,6 +93,14 @@ class ApiProfilesTest < ActionDispatch::IntegrationTest
     assert_match(/user/, response.parsed_body.dig("errors", "base").first)
   end
 
+  test "profile updates cannot forge presence" do
+    sign_in
+    patch "/api/profile", params: { user: { name: "Updated", online: true, presence_version: 999 } }, as: :json
+    assert_response :ok
+    assert_not @user.reload.online
+    assert_equal 0, @user.presence_version
+  end
+
   test "profile update requires a valid CSRF token" do
     sign_in
     previous_setting = ActionController::Base.allow_forgery_protection
