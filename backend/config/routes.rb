@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  mount ActionCable.server => "/cable"
   namespace :api, defaults: { format: :json } do
     get "csrf", to: "csrf#show"
     post "auth/signup", to: "registrations#create"
@@ -6,6 +7,9 @@ Rails.application.routes.draw do
     delete "auth/logout", to: "sessions#destroy"
     get "auth/me", to: "sessions#show"
     patch "profile", to: "profiles#update"
+    resources :conversations, only: %i[index create] do
+      resources :messages, only: %i[index create]
+    end
     resource :pet, only: %i[show create] do
       patch :feed
       patch :play
