@@ -2,6 +2,9 @@ class User < ApplicationRecord
   has_secure_password
 
   has_many :pets, foreign_key: :owner_id, dependent: :destroy
+  has_many :presence_connections, dependent: :delete_all
+
+  after_update_commit :broadcast_presence, if: :saved_change_to_online?
 
   normalizes :email, with: ->(email) { email.strip.downcase }
 
@@ -15,4 +18,12 @@ class User < ApplicationRecord
                      format: { with: URI::MailTo::EMAIL_REGEXP }
 
   validates :password, length: { minimum: 8 }, allow_nil: true
+
+  private
+
+  def broadcast_presence
+    ActionCable.server.broadcast("presence", {
+      type: "presence.changed", user_id: id, online: online, version: presence_version
+    })
+  end
 end

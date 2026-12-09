@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Button from '../components/ui/Button';
 import ChatThread from './ChatThread';
 import { useChat } from './useChat';
+import { usePresenceStore } from '../store/presenceStore';
 // Keep the sprite as a separate file so each icon can reference its symbol by name.
 import icons from './chat-icons.svg?no-inline';
 import './chat.css';
@@ -22,7 +23,10 @@ function UnreadCount({ unreadCount }) {
   ) : null;
 }
 
-function Status({ online }) {
+function Status({ userId }) {
+  const online = usePresenceStore(
+    (state) => state.statuses[String(userId)]?.online,
+  );
   return (
     <span className="chat-status" data-online={online}>
       {online == null ? 'Status unavailable' : online ? 'Online' : 'Offline'}
@@ -37,7 +41,7 @@ function Person({ user, selected, unreadCount, onClick }) {
     <button className="chat-person" onClick={onClick} aria-pressed={selected}>
       <img src={user.avatar} alt="" />
       <b>{user.username}</b>
-      <Status online={user.online} />
+      <Status userId={user.id} />
       <UnreadCount unreadCount={unreadCount} />
     </button>
   );
@@ -369,7 +373,7 @@ export default function ChatSidebar({ account }) {
           {peer ? <img src={peer.avatar} alt="" /> : <Icon name="globe" />}
           {peer ? '@' : ''}
           {chat.active.label}
-          {peer && <Status online={peer.online} />}
+          {peer && <Status userId={peer.id} />}
         </h3>
         {/* Switching threads gives the message list fresh scroll observers.
             The hook keeps each thread's scroll position for the return visit. */}

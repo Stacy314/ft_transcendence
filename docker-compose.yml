@@ -20,6 +20,7 @@ services:
       - ./backend/app:/app/app
     environment:
       PGHOST: db
+      SOLID_QUEUE_IN_PUMA: "true"
       PGPASSWORD: ${POSTGRES_PASSWORD}
       # remove after nginx setup
       # Keep these overrides for local testing while the stack uses HTTP.
