@@ -25,7 +25,7 @@ function UnreadCount({ unreadCount }) {
 function Status({ online }) {
   return (
     <span className="chat-status" data-online={online}>
-      {online ? 'Online' : 'Offline'}
+      {online == null ? 'Status unavailable' : online ? 'Online' : 'Offline'}
     </span>
   );
 }
@@ -43,18 +43,33 @@ function Person({ user, selected, unreadCount, onClick }) {
   );
 }
 
-function UserSearch({ users, onOpenPrivate }) {
+function UserSearch({ searchUsers, reportError, onOpenPrivate }) {
   const [isSearchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const searchButtonRef = useRef(null);
 
-  // An empty search lists everyone available for a private conversation.
-  // The signed-in account has the local user ID 'self'.
-  const matchingUsers = Object.values(users).filter(
-    (user) =>
-      user.id !== 'self' &&
-      user.username.toLowerCase().includes(query.trim().toLowerCase()),
-  );
+  const [matchingUsers, setMatchingUsers] = useState([]);
+  const [isSearching, setSearching] = useState(false);
+
+  useEffect(() => {
+    if (!isSearchOpen) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      setSearching(true);
+      try {
+        const results = await searchUsers(query, controller.signal);
+        if (!controller.signal.aborted) setMatchingUsers(results);
+      } catch (error) {
+        if (!controller.signal.aborted) reportError(error);
+      } finally {
+        if (!controller.signal.aborted) setSearching(false);
+      }
+    }, 250);
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
+  }, [isSearchOpen, query, searchUsers, reportError]);
 
   // Closing the search removes its input. Return focus to the button so
   // keyboard users can continue from the same place in the sidebar.
@@ -100,7 +115,11 @@ function UserSearch({ users, onOpenPrivate }) {
               }}
             />
           ))}
-          {!matchingUsers.length && <p role="status">No users found.</p>}
+          {isSearching ? (
+            <p role="status">Searching…</p>
+          ) : (
+            !matchingUsers.length && <p role="status">No users found.</p>
+          )}
         </div>
       )}
     </>
@@ -224,7 +243,13 @@ function getUnreadCounts(threads) {
   return { unreadCountsByThread, totalUnread };
 }
 
-function MessageComposer({ threadLabel, draftText, onDraftChange, onSend }) {
+function MessageComposer({
+  threadLabel,
+  draftText,
+  onDraftChange,
+  onSend,
+  isSending,
+}) {
   // useChat keeps a draft for each thread. Switching conversations restores
   // that thread's unfinished text in the same input.
   return (
@@ -236,6 +261,9 @@ function MessageComposer({ threadLabel, draftText, onDraftChange, onSend }) {
     >
       <textarea
         rows={1}
+        maxLength={2000}
+        readOnly={isSending}
+        aria-busy={isSending || undefined}
         value={draftText}
         aria-label={'Message ' + threadLabel}
         placeholder={'Message ' + threadLabel + '…'}
@@ -254,7 +282,7 @@ function MessageComposer({ threadLabel, draftText, onDraftChange, onSend }) {
         }}
       />
 
-      <Button type="submit" disabled={!draftText.trim()}>
+      <Button type="submit" disabled={!draftText.trim() || isSending}>
         <Icon name="plane" size={14} />
         Send
       </Button>
@@ -267,6 +295,15 @@ export default function ChatSidebar({ account }) {
   const { open, toggle, openButtonRef, collapseButtonRef } =
     useSidebarVisibility(account.id);
   const { unreadCountsByThread, totalUnread } = getUnreadCounts(chat.threads);
+  if (!chat.active)
+    return (
+      <aside aria-label="Chat">
+        <p role={chat.error ? 'alert' : 'status'}>
+          {chat.error || 'Loading chat…'}
+        </p>
+        {chat.error && <button onClick={chat.retry}>Retry chat</button>}
+      </aside>
+    );
   const peer = chat.users[chat.active.peerId];
 
   // The desktop layout reserves sidebar space only while data-open is true.
@@ -306,8 +343,22 @@ export default function ChatSidebar({ account }) {
           </button>
         </header>
 
+        {chat.error && (
+          <p role="alert">
+            {chat.error} <button onClick={chat.retry}>Retry</button>
+          </p>
+        )}
+        <p role="status">
+          {chat.connectionStatus === 'connected'
+            ? 'Live chat connected'
+            : 'Connecting live chat…'}
+        </p>
         <div className="chat-picker">
-          <UserSearch users={chat.users} onOpenPrivate={chat.openPrivate} />
+          <UserSearch
+            searchUsers={chat.searchUsers}
+            reportError={chat.reportError}
+            onOpenPrivate={chat.openPrivate}
+          />
           <ConversationDirectory
             chat={chat}
             unreadCountsByThread={unreadCountsByThread}
@@ -329,6 +380,7 @@ export default function ChatSidebar({ account }) {
           users={chat.users}
           markRead={chat.markRead}
           positions={chat.positions}
+          onLoadOlder={chat.loadOlder}
         />
 
         <MessageComposer
@@ -336,6 +388,7 @@ export default function ChatSidebar({ account }) {
           draftText={chat.value}
           onDraftChange={chat.draft}
           onSend={chat.send}
+          isSending={chat.isSending}
         />
       </aside>
     </div>
