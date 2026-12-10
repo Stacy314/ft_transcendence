@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { apiRequest } from '../../api/client.js';
+import { useTranslation } from 'react-i18next';
 import avatarPlaceholder from '../../assets/pastel_avatar_2.png';
 import Avatar from '../../components/ui/Avatar.jsx';
 import Button from '../../components/ui/Button.jsx';

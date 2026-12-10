@@ -1,0 +1,24 @@
+{
+  "common": {
+    "save": "Зберегти",
+    "cancel": "Скасувати"
+  },
+  "navigation": {
+    "dashboard": "Панель керування",
+    "profile": "Профіль",
+    "signOut": "Вийти"
+  },
+  "auth": {
+    "signIn": "Увійти",
+    "username": "Ім’я користувача",
+    "name": "Ім’я",
+    "password": "Пароль",
+    "validation": {
+      "usernameRequired": "Будь ласка, введіть ім’я користувача."
+    }
+  },
+  "chat": {
+    "message": "Повідомлення",
+    "send": "Надіслати"
+  }
+}

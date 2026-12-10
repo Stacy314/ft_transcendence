@@ -1,0 +1,24 @@
+{
+    "common": {
+        "save": "Salvesta",
+        "cancel": "Tühista"
+    },
+    "navigation": {
+        "dashboard": "Dashboard",
+        "profile": "Profiil",
+        "signOut": "Logi välja"
+    },
+    "auth": {
+        "signIn": "Logi sisse",
+        "username": "Kasutajanimi",
+        "name": "Nimi",
+        "password": "Salasõna",
+        "validation": {
+            "usernameRequired": "Palun sisesta oma salasõna."
+        }
+    },
+    "chat": {
+        "message": "Sõnum",
+        "send": "Saada"
+    }
+}

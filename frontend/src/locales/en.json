@@ -1,0 +1,24 @@
+{
+    "common": {
+        "save": "Save",
+        "cancel": "Cancel"
+    },
+    "navigation": {
+        "dashboard": "Dashboard",
+        "profile": "Profile",
+        "signOut": "Sign out"
+    },
+    "auth": {
+        "signIn": "Sign in",
+        "username": "Username",
+        "name": "Name",
+        "password": "Password",
+        "validation": {
+            "usernameRequired": "Please enter your username."
+        }
+    },
+    "chat": {
+        "message": "Message",
+        "send": "Send"
+    }
+}
