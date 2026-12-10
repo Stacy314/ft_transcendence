@@ -26,9 +26,7 @@ export async function register({
 
 // POST /api/auth/login → 200 { user } | 401 { error }
 export async function login({ username, password }) {
-  const { data } = await api.post('/auth/login', {
-    session: { username, password },
-  });
+  const { data } = await api.post('/auth/login', { session: { username, password } });
   resetCsrfToken(); // the server called reset_session
   return data.user;
 }
