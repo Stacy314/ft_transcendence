@@ -18,6 +18,11 @@ module Api
       return unless stale?(etag: blob.checksum, last_modified: blob.created_at, public: false)
 
       send_data blob.download, type: blob.content_type, disposition: "inline"
+    rescue ActiveStorage::FileNotFoundError
+      # The row outlived its file: an avatar uploaded before /app/storage became
+      # a named volume, so a rebuild dropped the bytes..
+      user.avatar.purge_later
+      send_file DEFAULT_AVATAR, type: "image/svg+xml", disposition: "inline"
     end
   end
 end
