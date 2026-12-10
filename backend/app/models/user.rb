@@ -29,10 +29,11 @@ class User < ApplicationRecord
 
   private
 
-  # Only a new upload is checked
+  # Only a new upload is checked. Clearing the avatar (user[avatar] = null, or
+  # an empty file field) records a delete instead
   def avatar_must_be_a_supported_image
     change = attachment_changes["avatar"]
-    return if change.nil?
+    return unless change.is_a?(ActiveStorage::Attached::Changes::CreateOne)
 
     if change.blob.byte_size > AVATAR_MAX_BYTES
       errors.add(:avatar, "must be smaller than #{AVATAR_MAX_BYTES / 1.megabyte} MB")

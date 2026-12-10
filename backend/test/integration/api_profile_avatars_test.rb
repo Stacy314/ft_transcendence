@@ -114,6 +114,42 @@ class ApiProfileAvatarsTest < ActionDispatch::IntegrationTest
     assert_equal "image/svg+xml", response.media_type
   end
 
+  test "a null avatar clears the attachment instead of erroring" do
+    user = create_user(username: "clearer")
+    sign_in(user)
+
+    patch "/api/profile", params: { user: { avatar: fixture_file_upload("avatar.png", "image/png") } }
+    assert_response :success
+    assert user.reload.avatar.attached?
+
+    # The field is cleared the same way any other profile field is: a null in
+    # the JSON body. Active Storage records this as a delete, which the upload
+    # validation must not treat as a new attachment.
+    patch "/api/profile", params: { user: { avatar: nil } }, as: :json
+    assert_response :success
+    assert_not user.reload.avatar.attached?
+
+    get "/api/users/#{user.id}/avatar"
+    assert_response :success
+    assert_equal "image/svg+xml", response.media_type
+  end
+
+  test "an attachment whose file is gone falls back to the default image" do
+    user = create_user(username: "orphan")
+    sign_in(user)
+
+    patch "/api/profile", params: { user: { avatar: fixture_file_upload("avatar.png", "image/png") } }
+    assert_response :success
+
+    # What a rebuild used to do: the blob row stays, the file does not.
+    blob = user.reload.avatar.blob
+    blob.service.delete(blob.key)
+
+    get "/api/users/#{user.id}/avatar"
+    assert_response :success
+    assert_equal "image/svg+xml", response.media_type
+  end
+
   test "a signed in user can fetch another user's avatar" do
     viewer = create_user(username: "viewer")
     other = create_user(username: "other_one")
