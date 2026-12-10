@@ -1,12 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCurrentUser } from './useMe';
-import {
-  createPet,
-  getPet,
-  feedPet,
-  playWithPet,
-  cleanPet,
-} from '../services/pets';
+import { createPet, getPet, feedPet, playWithPet, cleanPet } from '../services/pets';
 
 // Rails resolves /pet from the session cookie, so the frontend cache key includes the owner ID.
 const petKey = userId => ['pet', userId];
@@ -57,13 +51,7 @@ function usePetAction(action, mutationFn) {
 
       queryClient.setQueryData(petKey(user?.id), pet =>
         pet
-          ? {
-              ...pet,
-              ready_at: {
-                ...pet.ready_at,
-                [action]: Date.now() + retryAfter * 1000,
-              },
-            }
+          ? { ...pet, ready_at: { ...pet.ready_at, [action]: Date.now() + retryAfter * 1000 } }
           : pet,
       );
     },

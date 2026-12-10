@@ -1,6 +1,6 @@
 import { api, resetCsrfToken } from './api';
 
-// Auth endpoints of the Rails API. Registration and login return the user
+// Auth endpoints of the Rails API. Every successful call returns the user
 // object { id, username, email, name }.
 
 // POST /api/auth/signup → 201 { user } | 422 { errors: { field: [...] } }
@@ -20,7 +20,7 @@ export async function register({
       name,
     },
   });
-  resetCsrfToken();
+  resetCsrfToken(); // the server called reset_session
   return data.user;
 }
 
@@ -29,7 +29,7 @@ export async function login({ username, password }) {
   const { data } = await api.post('/auth/login', {
     session: { username, password },
   });
-  resetCsrfToken();
+  resetCsrfToken(); // the server called reset_session
   return data.user;
 }
 
