@@ -12,6 +12,7 @@ export function withCooldownDeadlines(pet) {
   return { ...pet, ready_at: readyAt };
 }
 
+// Rails returns { pet: null } when the account has no Gotchi yet.
 export async function getPet(signal) {
   const { data } = await api.get('/pet', { signal });
   return withCooldownDeadlines(data.pet);

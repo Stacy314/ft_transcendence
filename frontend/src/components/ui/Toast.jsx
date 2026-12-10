@@ -1,4 +1,5 @@
 export default function Toast({ children, onDismiss }) {
+  // Keep the live region mounted so screen readers pick up new messages.
   const hasMessage = Boolean(children);
 
   return (

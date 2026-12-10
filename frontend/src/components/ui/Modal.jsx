@@ -3,6 +3,7 @@ import { useEffect, useId, useRef } from "react";
 export default function Modal({ children, isOpen, onClose, title }) {
     const dialogRef = useRef(null);
     const titleId = useId();
+    // React owns the open state. The browser handles modal focus and blocks the page behind it.
     useEffect(() => {
         const dialog = dialogRef.current;
 
