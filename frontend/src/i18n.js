@@ -15,7 +15,7 @@ i18n
             uk: { translation: uk },
             et: { translation: et },
         },
-        lng: 'en',
+        lng: 'et',
         fallbackLng: 'en',
         supportedLngs: ['en', 'de', 'uk', 'et'],
         interpolation: {

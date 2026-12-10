@@ -1,7 +1,11 @@
 {
     "common": {
         "save": "Salvesta",
-        "cancel": "Tühista"
+        "saving": "Salvestan...",
+        "cancel": "Tühista",
+        "username": "Kasutajanimi",
+        "name": "Nimi",
+        "email": "E-post"
     },
     "navigation": {
         "dashboard": "Dashboard",
@@ -10,8 +14,6 @@
     },
     "auth": {
         "signIn": "Logi sisse",
-        "username": "Kasutajanimi",
-        "name": "Nimi",
         "password": "Salasõna",
         "validation": {
             "usernameRequired": "Palun sisesta oma salasõna."
@@ -20,5 +22,24 @@
     "chat": {
         "message": "Sõnum",
         "send": "Saada"
+    },
+    "profile": {
+        "loginRequired": "Palun logige sisse, et oma profiili näha.",
+        "editProfile": "Muuda profiili",
+        "accountDetails": "Kontoandmed",
+        "changeAvatar": "Muuda avatari",
+        "chooseImage": "Vali pilt",
+        "saveChanges": "Salvesta muudatused",
+        "loadingProfile": "Laadin profiili...",
+        "loadFailed": "Profiili laadimine ebaõnnestus.",
+        "updated": "Profiil uuendatud.",
+        "avatarAlt": "Profiilipilt",
+        "avatarPreviewAlt": "Avatari eelvaade",
+        "validation": {
+            "userNameFormat": "Kasutage 3–20 märki: tähti, numbreid või alakriipse.",
+            "nameRequired": "Palun sisestage oma nimi.",
+            "avatarType": "Palun valige PNG või JPEG formaadis pilt.",
+            "avatarSize": "Palun valige pilt, mis on väiksem kui 1MB."
+        }
     }
 }

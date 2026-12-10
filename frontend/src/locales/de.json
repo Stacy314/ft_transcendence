@@ -1,7 +1,11 @@
 {
     "common": {
         "save": "Speichern",
-        "cancel": "Abbrechen"
+        "saving": "Wird gespeichert…",
+        "cancel": "Abbrechen",
+        "username": "Benutzername",
+        "name": "Name",
+        "email": "E-Mail-Adresse"
     },
     "navigation": {
         "dashboard": "Dashboard",
@@ -10,8 +14,6 @@
     },
     "auth": {
         "signIn": "Anmelden",
-        "username": "Benutzername",
-        "name": "Name",
         "password": "Passwort",
         "validation": {
             "usernameRequired": "Bitte geben Sie Ihr Passwort ein."
@@ -20,5 +22,24 @@
     "chat": {
         "message": "Nachricht",
         "send": "Senden"
+    },
+    "profil": {
+        "loginRequired": "Bitte melden Sie sich an, um Ihr Profil anzusehen.",
+        "editProfile": "Profil bearbeiten",
+        "accountDetails": "Kontodaten",
+        "changeAvatar": "Avatar ändern",
+        "chooseImage": "Bild auswählen",
+        "saveChanges": "Änderungen speichern",
+        "loadingProfile": "Profil wird geladen…",
+        "loadFailed": "Das Profil konnte nicht geladen werden.",
+        "updated": "Profil aktualisiert.",
+        "avatarAlt": "Ihr Profilbild",
+        "avatarPreviewAlt": "Avatar-Vorschau",
+        "validation": {
+            "userNameFormat": "Verwenden Sie 3–20 Zeichen: Buchstaben (A–Z, a–z), Zahlen oder Unterstriche.",
+            "nameRequired": "Bitte geben Sie Ihren Namen ein.",
+            "avatarType": "Bitte wählen Sie ein Bild im PNG- oder JPEG-Format aus.",
+            "avatarSize": "Bitte wählen Sie ein Bild aus, das kleiner als 1 MB ist."
+        }
     }
 }

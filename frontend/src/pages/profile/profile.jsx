@@ -11,8 +11,10 @@ import Modal from '../../components/ui/Modal.jsx';
 import Toast from '../../components/ui/Toast.jsx';
 
 export default function Profile() {
+    const { t } = useTranslation();
     const [user, setUser] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
+    const [loadErrorKey, setLoadErrorKey] = useState('');
     const [loadError, setLoadError] = useState('');
 
     const [isEditing, setIsEditing] = useState(false);
@@ -42,7 +44,7 @@ export default function Profile() {
                 if (!isCurrent) return;
 
                 if (!response.user) {
-                    setLoadError('Please log in to view your profile.');
+                    setLoadError('profile.loginRequired');
                     return;
                 }
 
@@ -113,7 +115,7 @@ export default function Profile() {
             setDraftName(response.user.name ?? '');
             setDraftEmail(response.user.email ?? '');
             setIsEditing(false);
-            setSuccessMessage('Profile updated.');
+            setSuccessMessage('profile.updated');
         } catch (error) {
             setSaveError(error.message);
         } finally {
@@ -163,11 +165,15 @@ export default function Profile() {
     );
 
     if (isLoading) {
-        return <p role="status" className="p-6">Loading profile…</p>;
+        return <p role="status" className="p-6">{t('profile.loadingProfile')}</p>;
     }
 
-    if (loadError || !user) {
-        return <p role="alert" className="p-6">{loadError || 'Profile could not be loaded.'}</p>;
+    if (loadErrorKey || loadError || !user) {
+        const message = loadErrorKey
+            ? t(loadErrorKey)
+            : loadError || t('profile.loadFailed');
+
+        return <p role="alert" className="p-6">{message}</p>;
     }
 
     return (
@@ -176,11 +182,11 @@ export default function Profile() {
                 <div className="flex flex-col gap-6 md:flex-row">
                     <section className="flex flex-col items-center gap-3 rounded-xl bg-surface-tinted p-6 md:w-1/3">
                         <div className="relative">
-                            <Avatar src={avatarSrc} alt="Your profile picture" size="lg" />
+                            <Avatar src={avatarSrc} alt={t('profile.avatarAlt')} size="lg" />
                             <button
                                 type="button"
-                                aria-label="Change avatar"
-                                title="Change avatar"
+                                aria-label={t('profile.changeAvatar')}
+                                title={t('profile.changeAvatar')}
                                 className="absolute bottom-1 right-1 rounded-full border-2 border-white bg-primary p-3 text-on-primary shadow-md transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-focus"
                                 onClick={() => setIsAvatarEditing(true)}
                             >
@@ -190,16 +196,16 @@ export default function Profile() {
 
                         <h1 className="text-4xl font-bold">{user.username}</h1>
                         <Button variant="primary" type="button" onClick={openEditForm}>
-                            Edit profile
+                            {t('profile.editProfile')}
                         </Button>
 
                         <Modal
-                            title="Change avatar"
+                            title={t('profile.changeAvatar')}
                             isOpen={isAvatarEditing}
                             onClose={cancelAvatarPreview}
                         >
                             <div className="flex flex-col items-center gap-4">
-                                <Avatar src={draftAvatar ?? avatarSrc} alt="Avatar preview" size="lg" />
+                                <Avatar src={draftAvatar ?? avatarSrc} alt={t('profile.avatarPreviewAlt')} size="lg" />
                                 <input
                                     ref={avatarInputRef}
                                     type="file"
@@ -208,13 +214,13 @@ export default function Profile() {
                                     hidden
                                 />
                                 <Button type="button" onClick={() => avatarInputRef.current?.click()}>
-                                    Choose image
+                                    {t('profile.chooseImage')}
                                 </Button>
                                 {avatarError && <p role="alert" className="text-sm text-error">{avatarError}</p>}
                                 {draftAvatar && (
                                     <div className="flex gap-2">
-                                        <Button type="button" onClick={saveAvatarPreview}>Save preview</Button>
-                                        <Button variant="secondary" type="button" onClick={cancelAvatarPreview}>Cancel</Button>
+                                        <Button type="button" onClick={saveAvatarPreview}>{t('common.save')}</Button>
+                                        <Button variant="secondary" type="button" onClick={cancelAvatarPreview}>{t('common.cancel')}</Button>
                                     </div>
                                 )}
                             </div>
@@ -223,26 +229,26 @@ export default function Profile() {
 
                     <section className="min-w-0 flex-1 p-4">
                         <h2 className="mb-6 border-b-2 border-b-gray-400 pb-3 text-2xl font-bold">
-                            Account details
+                            {t('profile.accountDetails')}
                         </h2>
                         <dl className="grid grid-cols-[7rem_minmax(0,1fr)] gap-x-4 gap-y-4 text-lg">
-                            <dt className="text-muted">Username</dt>
+                            <dt className="text-muted">{t('common.username')}</dt>
                             <dd className="font-semibold">{user.username}</dd>
-                            <dt className="text-muted">Name</dt>
+                            <dt className="text-muted">{t('common.name')}</dt>
                             <dd className="font-semibold">{user.name}</dd>
-                            <dt className="text-muted">Email</dt>
+                            <dt className="text-muted">{t('common.email')}</dt>
                             <dd className="wrap-break-word font-semibold">{user.email}</dd>
                         </dl>
                         <Toast onDismiss={() => setSuccessMessage('')}>
-                            {successMessage}
+                            {successMessage ? t(successMessage) : ''}
                         </Toast>
                     </section>
                 </div>
             </Card>
 
-            <Modal title="Edit profile" isOpen={isEditing} onClose={cancelEdit}>
+            <Modal title={t('profile.editProfile')} isOpen={isEditing} onClose={cancelEdit}>
                 <form onSubmit={handleSave} className="grid grid-cols-[7rem_minmax(0,1fr)] gap-x-4 gap-y-4 text-lg">
-                    <label htmlFor="username" className="mb-2 block font-medium">Username</label>
+                    <label htmlFor="username" className="mb-2 block font-medium">{t('common.username')}</label>
                     <Input
                         id="username"
                         type="text"
@@ -253,7 +259,7 @@ export default function Profile() {
                     />
                     {usernameError && <p id="username-error" role="alert" className="col-start-2 text-sm text-error">{usernameError}</p>}
 
-                    <label htmlFor="name" className="mb-2 block font-medium">Name</label>
+                    <label htmlFor="name" className="mb-2 block font-medium">{t('common.name')}</label>
                     <Input
                         id="name"
                         type="text"
@@ -264,7 +270,7 @@ export default function Profile() {
                     />
                     {nameError && <p id="name-error" role="alert" className="col-start-2 text-sm text-error">{nameError}</p>}
 
-                    <label htmlFor="email" className="mb-2 block font-medium">Email</label>
+                    <label htmlFor="email" className="mb-2 block font-medium">{t('common.email')}</label>
                     <Input
                         id="email"
                         type="email"
@@ -276,10 +282,10 @@ export default function Profile() {
                     {saveError && <p role="alert" className="col-span-2 text-sm text-error">{saveError}</p>}
                     <div className="col-span-2 mt-4 flex justify-end gap-3 text-sm">
                         <Button variant="primary" type="submit" disabled={!hasProfileChanged || isSaving}>
-                            {isSaving ? 'Saving…' : 'Save changes'}
+                            {isSaving ? t('common.saving') : t('profile.saveChanges')}
                         </Button>
                         <Button variant="secondary" type="button" onClick={cancelEdit} disabled={isSaving}>
-                            Cancel
+                            {t('common.cancel')}
                         </Button>
                     </div>
                 </form>

@@ -1,7 +1,11 @@
 {
     "common": {
         "save": "Save",
-        "cancel": "Cancel"
+        "saving": "Saving...",
+        "cancel": "Cancel",
+        "username": "Username",
+        "name": "Name",
+        "email": "Email"
     },
     "navigation": {
         "dashboard": "Dashboard",
@@ -10,8 +14,6 @@
     },
     "auth": {
         "signIn": "Sign in",
-        "username": "Username",
-        "name": "Name",
         "password": "Password",
         "validation": {
             "usernameRequired": "Please enter your username."
@@ -20,5 +22,24 @@
     "chat": {
         "message": "Message",
         "send": "Send"
+    },
+    "profile": {
+        "loginRequired": "Please log in to view your profile.",
+        "editProfile": "Edit profile",
+        "accountDetails": "Account details",
+        "changeAvatar": "Change avatar",
+        "chooseImage": "Choose image",
+        "saveChanges": "Save changes",
+        "loadingProfile": "Loading profile…",
+        "loadFailed": "Profile could not be loaded.",
+        "updated": "Profile updated.",
+        "avatarAlt": "Your profile picture",
+        "avatarPreviewAlt": "Avatar preview",
+        "validation": {
+            "userNameFormat": "Use 3–20 characters: letters, numbers, or underscores.",
+            "nameRequired": "Please enter your name.",
+            "avatarType": "Please choose a PNG or JPEG image.",
+            "avatarSize": "Please choose an image smaller than 1MB."
+        }
     }
 }
