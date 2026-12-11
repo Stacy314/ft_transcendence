@@ -15,7 +15,10 @@
     "auth": {
         "signIn": "Logi sisse",
         "password": "Salasõna",
+        "confirmPassword": "Kinnita salasõna",
         "register": "Registreeru",
+        "loggingIn": "Sisselogimine…",
+        "creatingAccount": "Konto loomine…",
         "forgotPassword": {
             "title": "Unustasid salasõna?",
             "resetLinkSent": "Kui selle e-posti aadressiga konto on olemas, on parooli lähtestamise link saadetud.",

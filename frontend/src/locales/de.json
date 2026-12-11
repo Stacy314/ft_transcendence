@@ -15,7 +15,10 @@
     "auth": {
         "signIn": "Anmelden",
         "password": "Passwort",
+        "confirmPassword": "Passwort bestätigen",
         "register": "Registrieren",
+        "loggingIn": "Anmeldung läuft…",
+        "creatingAccount": "Konto wird erstellt…",
         "forgotPassword": {
             "title": "Passwort vergessen?",
             "resetLinkSent": "Falls ein Konto mit dieser E-Mail-Adresse existiert, wurde ein Link zum Zurücksetzen des Passworts gesendet.",

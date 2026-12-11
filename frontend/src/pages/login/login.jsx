@@ -128,8 +128,8 @@ export default function Login({ initialMode = 'login' }) {
     }
   }
 
-  let submitLabel = isLogin ? 'Login' : 'Register';
-  if (isPending) submitLabel = isLogin ? 'Logging in…' : 'Creating account…';
+  let submitLabel = isLogin ? t('auth.signIn') : t('auth.register');
+  if (isPending) submitLabel = isLogin ? t('auth.loggingIn') : t('auth.creatingAccount');
 
   return (
     <main className={`login-page ${mode}`}>
@@ -153,7 +153,7 @@ export default function Login({ initialMode = 'login' }) {
       <form className="login-form" onSubmit={handleSubmit} noValidate>
         <Field
           id="username"
-          label="Username:"
+          label={`${t('common.username')}:`}
           value={form.username}
           onChange={handleChange}
           error={errors.username}
@@ -161,7 +161,7 @@ export default function Login({ initialMode = 'login' }) {
         />
         <Field
           id="email"
-          label="Email:"
+          label={`${t('common.email')}:`}
           type="email"
           value={form.email}
           onChange={handleChange}
@@ -171,7 +171,7 @@ export default function Login({ initialMode = 'login' }) {
         />
         <Field
           id="password"
-          label="Password:"
+          label={`${t('auth.password')}:`}
           type="password"
           value={form.password}
           onChange={handleChange}
@@ -180,7 +180,7 @@ export default function Login({ initialMode = 'login' }) {
         />
         <Field
           id="passwordConfirmation"
-          label="Confirm password:"
+          label={`${t('auth.confirmPassword')}:`}
           type="password"
           value={form.passwordConfirmation}
           onChange={handleChange}

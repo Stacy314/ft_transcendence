@@ -15,7 +15,10 @@
     "auth": {
         "signIn": "Log in",
         "password": "Password",
+        "confirmPassword": "Confirm password",
         "register": "Register",
+        "loggingIn": "Logging in...",
+        "creatingAccount": "Creating account…",
         "forgotPassword": {
             "title": "Forgot your password?",
             "resetLinkSent": "If the email exists, a reset link has been sent.",
