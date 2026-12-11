@@ -26,7 +26,15 @@
             "backToLogin": "Zurück zur Anmeldung"
         },
         "validation": {
-            "usernameRequired": "Bitte geben Sie Ihr Passwort ein."
+            "usernameRequired": "Bitte geben Sie Ihren Benutzernamen ein.",
+            "usernameLength": "Der Benutzername muss {{min}}–{{max}} Zeichen lang sein.",
+            "usernameFormat": "Verwenden Sie nur Buchstaben (A–Z, a–z), Zahlen und Unterstriche.",
+            "emailRequired": "Bitte geben Sie Ihre E-Mail-Adresse ein.",
+            "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+            "passwordRequired": "Bitte geben Sie Ihr Passwort ein.",
+            "passwordLength": "Das Passwort muss mindestens {{min}} Zeichen lang sein.",
+            "passwordConfirmationRequired": "Bitte wiederholen Sie Ihr Passwort.",
+            "passwordMismatch": "Die Passwörter stimmen nicht überein."
         }
     },
     "chat": {

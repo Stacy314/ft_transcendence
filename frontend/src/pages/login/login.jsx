@@ -57,6 +57,9 @@ function Field({
 
 export default function Login({ initialMode = 'login' }) {
   const { t } = useTranslation();
+  function translateError(error) {
+    return error?.key ? t(error.key, error.values) : error;
+  }
   const navigate = useNavigate();
   const location = useLocation();
   const [mode, setMode] = useState(initialMode);
@@ -156,7 +159,7 @@ export default function Login({ initialMode = 'login' }) {
           label={`${t('common.username')}:`}
           value={form.username}
           onChange={handleChange}
-          error={errors.username}
+          error={translateError(errors.username)}
           autoComplete="username"
         />
         <Field
@@ -165,7 +168,7 @@ export default function Login({ initialMode = 'login' }) {
           type="email"
           value={form.email}
           onChange={handleChange}
-          error={errors.email}
+          error={translateError(errors.email)}
           hidden={isLogin}
           autoComplete="email"
         />
@@ -175,7 +178,7 @@ export default function Login({ initialMode = 'login' }) {
           type="password"
           value={form.password}
           onChange={handleChange}
-          error={errors.password}
+          error={translateError(errors.password)}
           autoComplete={isLogin ? 'current-password' : 'new-password'}
         />
         <Field
@@ -184,7 +187,7 @@ export default function Login({ initialMode = 'login' }) {
           type="password"
           value={form.passwordConfirmation}
           onChange={handleChange}
-          error={errors.passwordConfirmation}
+          error={translateError(errors.passwordConfirmation)}
           hidden={isLogin}
           autoComplete="new-password"
         />

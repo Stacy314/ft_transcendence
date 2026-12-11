@@ -10,8 +10,8 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Returns { fieldName: 'message' } for every invalid field; {} when all is fine.
 export function validateLogin({ username, password }) {
   const errors = {};
-  if (!username.trim()) errors.username = 'Please enter your username.';
-  if (!password) errors.password = 'Please enter your password.';
+  if (!username.trim()) errors.username = { key: 'auth.validation.usernameRequired' };
+  if (!password) errors.password = { key: 'auth.validation.passwordRequired' };
   return errors;
 }
 
@@ -25,29 +25,36 @@ export function validateRegister({
   const name = username.trim();
 
   if (!name) {
-    errors.username = 'Please choose a username.';
+    errors.username = { key: 'auth.validation.usernameRequired' };
   } else if (name.length < USERNAME_MIN || name.length > USERNAME_MAX) {
-    errors.username = `Username must be ${USERNAME_MIN}–${USERNAME_MAX} characters.`;
+    errors.username = {
+      key: 'auth.validation.usernameLength',
+      values: { min: USERNAME_MIN, max: USERNAME_MAX },
+    };
   } else if (!USERNAME_PATTERN.test(name)) {
-    errors.username = 'Use only letters, numbers and _.';
+    errors.username = { key: 'auth.validation.usernameFormat'};
   }
 
   if (!email.trim()) {
-    errors.email = 'Please enter your email.';
+    errors.email = { key: 'auth.validation.emailRequired' };
   } else if (!EMAIL_PATTERN.test(email.trim())) {
-    errors.email = 'This email address does not look right.';
+    errors.email = { key: 'auth.validation.emailInvalid' };
   }
 
   if (!password) {
-    errors.password = 'Please choose a password.';
+    errors.password = { key: 'auth.validation.passwordRequired' };
   } else if (password.length < PASSWORD_MIN) {
-    errors.password = `Password must be at least ${PASSWORD_MIN} characters.`;
+    errors.password = {
+      
+      key: 'auth.validation.passwordLength',
+      values: { min: PASSWORD_MIN },
+    };
   }
 
   if (!passwordConfirmation) {
-    errors.passwordConfirmation = 'Please repeat your password.';
+    errors.passwordConfirmation = { key: 'auth.validation.passwordConfirmationRequired' };
   } else if (passwordConfirmation !== password) {
-    errors.passwordConfirmation = 'Passwords do not match.';
+    errors.passwordConfirmation = { key: 'auth.validation.passwordMismatch' };
   }
 
   return errors;

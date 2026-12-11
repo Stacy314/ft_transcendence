@@ -26,7 +26,15 @@
             "backToLogin": "Tagasi sisselogimise juurde"
         },
         "validation": {
-            "usernameRequired": "Palun sisesta oma salasõna."
+            "usernameRequired": "Palun sisestage kasutajanimi.",
+            "usernameLength": "Kasutajanimi peab olema {{min}}–{{max}} märki pikk.",
+            "usernameFormat": "Kasutage ainult tähti (A–Z, a–z), numbreid ja alakriipse.",
+            "emailRequired": "Palun sisestage oma e-posti aadress.",
+            "emailInvalid": "Palun sisestage kehtiv e-posti aadress.",
+            "passwordRequired": "Palun sisestage parool.",
+            "passwordLength": "Parool peab olema vähemalt {{min}} märki pikk.",
+            "passwordConfirmationRequired": "Palun korrake parooli.",
+            "passwordMismatch": "Paroolid ei ühti."
         }
     },
     "chat": {
