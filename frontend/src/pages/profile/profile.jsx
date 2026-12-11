@@ -196,7 +196,7 @@ export default function Profile() {
 
                         <h1 className="text-4xl font-bold">{user.username}</h1>
                         <Button variant="primary" type="button" onClick={openEditForm}>
-                            {t('profile.editProfile')}
+                            {t('profile.edit')}
                         </Button>
 
                         <Modal
@@ -246,7 +246,7 @@ export default function Profile() {
                 </div>
             </Card>
 
-            <Modal title={t('profile.editProfile')} isOpen={isEditing} onClose={cancelEdit}>
+            <Modal title={t('profile.edit')} isOpen={isEditing} onClose={cancelEdit}>
                 <form onSubmit={handleSave} className="grid grid-cols-[7rem_minmax(0,1fr)] gap-x-4 gap-y-4 text-lg">
                     <label htmlFor="username" className="mb-2 block font-medium">{t('common.username')}</label>
                     <Input

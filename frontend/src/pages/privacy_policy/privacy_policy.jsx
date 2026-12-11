@@ -1,441 +1,261 @@
-import Card from '../../components/ui/Card.jsx'
+import Card from '../../components/ui/Card.jsx';
+import { Trans, useTranslation } from 'react-i18next';
 
 export default function PrivacyPolicy() {
-
+    const { t } = useTranslation();
     return(
         <main className="mx-full lg:w-10/12">
             <Card>
-                <h1 className="text-3xl font-bold mb-4 mt-4 border-b-4">Privacy Policy</h1>
+                <h1 className="text-3xl font-bold mb-4 mt-4 border-b-4">{t('privacy.title')}</h1>
 
-                <p className="italic">
-                    Last updated: <time dateTime="2026-11-13">13/11/2026</time>
-                </p>
+                <p className="italic"><Trans i18nKey="privacy.lastUpdated" components={{ date: <time dateTime="2026-11-13" /> }} /></p>
 
                 <section className="space-y-2">
-                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">
-                        1. About this project
-                    </h2>
+                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">{t('privacy.about.heading')}</h2>
 
-                    <p>
-                        Transcenagochi is a non-commercial web application created by students as
-                        part of the 42 school curriculum.
-                    </p>
+                    <p>{t('privacy.about.paragraph1')}</p>
 
-                    <p>
-                        The application is intended for educational, demonstration, testing,
-                        and evaluation purposes. It is not an official service of 42 and is not
-                        operated by 42.
-                    </p>
+                    <p>{t('privacy.about.paragraph2')}</p>
 
-                    <p>
-                        For questions about this Privacy Policy or the handling of your personal
-                        data, you can contact the project team at: <em>transcenagochi@proton.me</em>.
-                    </p>
+                    <p><Trans i18nKey="privacy.about.paragraph3" components={{ em: <em /> }} /></p>
 
                 </section>
 
                 <section className="space-y-2">
-                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">
-                        2. What data we collect
-                    </h2>
+                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">{t('privacy.collection.heading')}</h2>
 
-                    <p>
-                        Depending on the features you use, we may process the following
-                        information.
-                    </p>
+                    <p>{t('privacy.collection.paragraph1')}</p>
 
-                    <h3 className="text-xl font-bold mb-2">Account information</h3>
+                    <h3 className="text-xl font-bold mb-2">{t('privacy.collection.subheading1')}</h3>
 
-                    <p>
-                        When you create or use an account, we may process:
-                    </p>
+                    <p>{t('privacy.collection.paragraph2')}</p>
 
                     <ul className="list-disc ml-4 mb-2">
-                        <li>username;</li>
-                        <li>display name;</li>
-                        <li>email address;</li>
-                        <li>authentication information;</li>
-                        <li>account creation date; and</li>
-                        <li>account settings.</li>
+                        <li>{t('privacy.collection.item1')}</li>
+                        <li>{t('privacy.collection.item2')}</li>
+                        <li>{t('privacy.collection.item3')}</li>
+                        <li>{t('privacy.collection.item4')}</li>
+                        <li>{t('privacy.collection.item5')}</li>
+                        <li>{t('privacy.collection.item6')}</li>
                     </ul>
 
-                    <h3 className="text-xl font-bold mb-2">Profile information</h3>
+                    <h3 className="text-xl font-bold mb-2">{t('privacy.collection.subheading2')}</h3>
 
-                    <p>
-                        If you create or edit a profile, we may process information such as:
-                    </p>
+                    <p>{t('privacy.collection.paragraph3')}</p>
 
                     <ul className="list-disc ml-4 mb-2">
-                        <li>profile picture or avatar;</li>
-                        <li>username;</li>
-                        <li>display name;</li>
-                        <li>biography or other profile information; and</li>
-                        <li>profile preferences.</li>
+                        <li>{t('privacy.collection.item7')}</li>
+                        <li>{t('privacy.collection.item8')}</li>
+                        <li>{t('privacy.collection.item9')}</li>
+                        <li>{t('privacy.collection.item10')}</li>
+                        <li>{t('privacy.collection.item11')}</li>
                     </ul>
 
-                    <p>
-                        Providing optional profile information is voluntary.
-                    </p>
+                    <p>{t('privacy.collection.paragraph4')}</p>
 
-                    <h3 className="text-xl font-bold mb-2">
-                        Game and application data
-                    </h3>
+                    <h3 className="text-xl font-bold mb-2">{t('privacy.collection.subheading3')}</h3>
 
-                    <p>
-                        When you use the application, we may store information necessary for its
-                        features, such as:
-                    </p>
+                    <p>{t('privacy.collection.paragraph5')}</p>
 
                     <ul className="list-disc ml-4 mb-2">
-                        <li>game results;</li>
-                        <li>scores;</li>
-                        <li>match history;</li>
-                        <li>rankings;</li>
-                        <li>achievements;</li>
-                        <li>friends or contacts within the application; and</li>
-                        <li>other application activity.</li>
+                        <li>{t('privacy.collection.item12')}</li>
+                        <li>{t('privacy.collection.item13')}</li>
+                        <li>{t('privacy.collection.item14')}</li>
+                        <li>{t('privacy.collection.item15')}</li>
+                        <li>{t('privacy.collection.item16')}</li>
+                        <li>{t('privacy.collection.item17')}</li>
+                        <li>{t('privacy.collection.item18')}</li>
                     </ul>
 
-                    <h3 className="text-xl font-bold mb-2">
-                        Messages and user-generated content
-                    </h3>
+                    <h3 className="text-xl font-bold mb-2">{t('privacy.collection.subheading4')}</h3>
 
-                    <p>
-                        Transcenagochi includes a chat feature that allows users to communicate
-                        with each other.
-                    </p>
+                    <p>{t('privacy.collection.paragraph6')}</p>
 
-                    <p>When you use the chat, we process the content of your messages in order to deliver and display them to the intended recipients.</p>
+                    <p>{t('privacy.collection.paragraph7')}</p>
 
-                    <p>
-                        We may also process information associated with messages, such as the
-                        sender, recipient, and time the message was sent, where this is necessary
-                        for the operation of the chat feature.
-                    </p>
+                    <p>{t('privacy.collection.paragraph8')}</p>
 
-                    <p>
-                        Messages may be stored as part of the chat functionality. Information
-                        about how long messages are retained is described in the Data Retention
-                        section of this Privacy Policy.
-                    </p>
+                    <p>{t('privacy.collection.paragraph9')}</p>
 
-                    <p>
-                        Please do not use the chat to share sensitive personal information or
-                        information about another person without their permission.
-                    </p>
+                    <p>{t('privacy.collection.paragraph10')}</p>
 
-                    <h3 className="text-xl font-bold mb-2">Technical data</h3>
+                    <h3 className="text-xl font-bold mb-2">{t('privacy.collection.subheading5')}</h3>
 
-                    <p>
-                        For security, debugging, and operation of the application, the server may
-                        process technical information such as:
-                    </p>
+                    <p>{t('privacy.collection.paragraph11')}</p>
 
                     <ul className="list-disc ml-4 mb-2">
-                        <li>IP address;</li>
-                        <li>date and time of requests;</li>
-                        <li>error information;</li>
-                        <li>browser or device information; and</li>
-                        <li>server logs.</li>
+                        <li>{t('privacy.collection.item19')}</li>
+                        <li>{t('privacy.collection.item20')}</li>
+                        <li>{t('privacy.collection.item21')}</li>
+                        <li>{t('privacy.collection.item22')}</li>
+                        <li>{t('privacy.collection.item23')}</li>
                     </ul>
 
-                    <p>
-                        We do not use this information for advertising or commercial profiling.
-                    </p>
+                    <p>{t('privacy.collection.paragraph12')}</p>
                 </section>
 
                 <section className="space-y-2">
-                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">
-                        3. How we use your data
-                    </h2>
+                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">{t('privacy.usage.heading')}</h2>
 
-                    <p>
-                        We use personal data only as necessary to operate and demonstrate the
-                        application. This may include:
-                    </p>
+                    <p>{t('privacy.usage.paragraph1')}</p>
 
                     <ul className="list-disc ml-4 mb-2">
-                        <li>creating and managing user accounts;</li>
-                        <li>authenticating users;</li>
-                        <li>displaying user profiles;</li>
-                        <li>providing game and social features;</li>
-                        <li>storing scores and game history;</li>
-                        <li>enabling communication between users;</li>
-                        <li>maintaining the security of the application;</li>
-                        <li>detecting misuse or technical problems;</li>
-                        <li>debugging and improving the project; and</li>
-                        <li>fulfilling the requirements of the 42 school project.</li>
+                        <li>{t('privacy.usage.item1')}</li>
+                        <li>{t('privacy.usage.item2')}</li>
+                        <li>{t('privacy.usage.item3')}</li>
+                        <li>{t('privacy.usage.item4')}</li>
+                        <li>{t('privacy.usage.item5')}</li>
+                        <li>{t('privacy.usage.item6')}</li>
+                        <li>{t('privacy.usage.item7')}</li>
+                        <li>{t('privacy.usage.item8')}</li>
+                        <li>{t('privacy.usage.item9')}</li>
+                        <li>{t('privacy.usage.item10')}</li>
                     </ul>
 
-                    <p>We do not sell personal data.</p>
-                    <p>We do not use personal data for advertising.</p>
+                    <p>{t('privacy.usage.paragraph2')}</p>
+                    <p>{t('privacy.usage.paragraph3')}</p>
                 </section>
 
                 <section className="space-y-2">
-                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">
-                        4. Legal basis
-                    </h2>
+                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">{t('privacy.legalBasis.heading')}</h2>
 
-                    <p>
-                        Where the General Data Protection Regulation (GDPR) applies, we process
-                        personal data only where there is a legal basis for doing so.
-                    </p>
+                    <p>{t('privacy.legalBasis.paragraph1')}</p>
 
-                    <p>
-                        Depending on the purpose of the processing, this may include:
-                    </p>
+                    <p>{t('privacy.legalBasis.paragraph2')}</p>
 
                     <ul className="list-disc ml-4 mb-2">
-                        <li className="my-2">
-                            <strong>Providing the service:</strong> where processing is necessary
-                            to provide features requested by you, such as creating an account,
-                            maintaining your profile, enabling chat, or recording game activity.
-                        </li>
+                        <li className="my-2"><Trans i18nKey="privacy.legalBasis.item1" components={{ strong: <strong /> }} /></li>
 
-                        <li className="my-2">
-                            <strong>Legitimate interests:</strong> where processing is necessary
-                            for the security, operation, debugging, and prevention of misuse of
-                            the application, provided that these interests are not overridden by
-                            your rights and freedoms.
-                        </li>
+                        <li className="my-2"><Trans i18nKey="privacy.legalBasis.item2" components={{ strong: <strong /> }} /></li>
 
-                        <li className="my-2">
-                            <strong>Consent:</strong> where we specifically ask for your consent
-                            for an optional feature.
-                        </li>
+                        <li className="my-2"><Trans i18nKey="privacy.legalBasis.item3" components={{ strong: <strong /> }} /></li>
                     </ul>
 
-                    <p>
-                        Where processing is based on consent, you may withdraw your consent at
-                        any time.
-                    </p>
+                    <p>{t('privacy.legalBasis.paragraph3')}</p>
                 </section>
 
                 <section className="space-y-2">
-                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">
-                        5. Browser storage and cookies
-                    </h2>
+                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">{t('privacy.storage.heading')}</h2>
 
-                    <p>
-                        The application may use necessary browser storage, such as cookies,
-                        session storage, or local storage, for purposes including:
-                    </p>
+                    <p>{t('privacy.storage.paragraph1')}</p>
 
                     <ul className="list-disc ml-4 mb-2">
-                        <li>keeping users signed in;</li>
-                        <li>maintaining authentication state;</li>
-                        <li>storing necessary application preferences; and</li>
-                        <li>supporting application functionality.</li>
+                        <li>{t('privacy.storage.item1')}</li>
+                        <li>{t('privacy.storage.item2')}</li>
+                        <li>{t('privacy.storage.item3')}</li>
+                        <li>{t('privacy.storage.item4')}</li>
                     </ul>
 
-                    <p>
-                        We do not use advertising cookies or cross-site behavioural tracking.
-                    </p>
+                    <p>{t('privacy.storage.paragraph2')}</p>
                 </section>
 
                 <section>
-                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">
-                        6. Sharing of data
-                    </h2>
+                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">{t('privacy.sharing.heading')}</h2>
 
-                    <p>
-                        Personal data is not sold or shared for advertising purposes.
-                    </p>
+                    <p>{t('privacy.sharing.paragraph1')}</p>
 
-                    <p>
-                        Data may be processed by services required to operate the project, for
-                        example:
-                    </p>
+                    <p>{t('privacy.sharing.paragraph2')}</p>
 
                     <ul className="list-disc ml-4 mb-2">
-                        <li>the server or hosting provider;</li>
-                        <li>the database hosting environment;</li>
-                        <li>
-                            authentication providers, if third-party authentication is used; or
-                        </li>
-                        <li>
-                            other infrastructure necessary to run the application.
-                        </li>
+                        <li>{t('privacy.sharing.item1')}</li>
+                        <li>{t('privacy.sharing.item2')}</li>
+                        <li>{t('privacy.sharing.item3')}</li>
+                        <li>{t('privacy.sharing.item4')}</li>
                     </ul>
 
-                    <p>
-                        Where third-party services are used, they may process limited personal
-                        data according to their own privacy terms.
-                    </p>
+                    <p>{t('privacy.sharing.paragraph3')}</p>
 
-                    <p>
-                        Personal data may also be disclosed where required by law or where
-                        reasonably necessary to protect the security of the application or its
-                        users.
-                    </p>
+                    <p>{t('privacy.sharing.paragraph4')}</p>
                 </section>
 
                 <section className="space-y-2">
-                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">
-                        7. Data retention
-                    </h2>
+                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">{t('privacy.retention.heading')}</h2>
 
-                    <p>
-                        Because Transcenagochi is an educational project, personal data is
-                        retained only for as long as necessary to operate, test, and evaluate
-                        the project.
-                    </p>
+                    <p>{t('privacy.retention.paragraph1')}</p>
 
-                    <p>
-                        Account and profile data will normally be retained while the relevant
-                        account exists or until the project environment is dismantled.
-                    </p>
+                    <p>{t('privacy.retention.paragraph2')}</p>
 
-                    <p>
-                        Technical logs are retained only for as long as reasonably necessary
-                        for security and debugging.
-                    </p>
+                    <p>{t('privacy.retention.paragraph3')}</p>
 
-                    <p>
-                        When personal data is no longer required, we delete or anonymise it
-                        where reasonably possible.
-                    </p>
+                    <p>{t('privacy.retention.paragraph4')}</p>
                 </section>
 
                 <section className="space-y-2">
-                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">
-                        8. Security
-                    </h2>
+                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">{t('privacy.security.heading')}</h2>
 
-                    <p>
-                        We take reasonable technical measures to protect the information
-                        processed by the application.
-                    </p>
+                    <p>{t('privacy.security.paragraph1')}</p>
 
-                    <p>These may include:</p>
+                    <p>{t('privacy.security.paragraph2')}</p>
 
                     <ul className="list-disc ml-4 mb-2">
-                        <li>access controls;</li>
-                        <li>secure authentication;</li>
-                        <li>encrypted network connections;</li>
-                        <li>secure password handling;</li>
-                        <li>restricting database access; and</li>
-                        <li>
-                            limiting access to personal data to what is necessary for development
-                            and operation.
-                        </li>
+                        <li>{t('privacy.security.item1')}</li>
+                        <li>{t('privacy.security.item2')}</li>
+                        <li>{t('privacy.security.item3')}</li>
+                        <li>{t('privacy.security.item4')}</li>
+                        <li>{t('privacy.security.item5')}</li>
+                        <li>{t('privacy.security.item6')}</li>
                     </ul>
 
-                    <p>
-                        However, Transcenagochi is a student project and should not be treated as
-                        a production service for storing confidential or highly sensitive
-                        information.
-                    </p>
+                    <p>{t('privacy.security.paragraph3')}</p>
 
-                    <p>
-                        No internet-based system can guarantee complete security.
-                    </p>
+                    <p>{t('privacy.security.paragraph4')}</p>
                 </section>
 
                 <section className="space-y-2">
-                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">
-                        9. Your rights
-                    </h2>
+                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">{t('privacy.rights.heading')}</h2>
 
-                    <p>
-                        If the GDPR applies to the processing of your personal data, you may
-                        have the right to:
-                    </p>
+                    <p>{t('privacy.rights.paragraph1')}</p>
 
                     <ul className="list-disc ml-4 mb-2">
-                        <li>obtain information about how your data is processed;</li>
-                        <li>request access to your personal data;</li>
-                        <li>request correction of inaccurate data;</li>
-                        <li>request deletion of your personal data;</li>
-                        <li>request restriction of processing;</li>
-                        <li>receive certain data in a portable format;</li>
-                        <li>object to certain types of processing; and</li>
-                        <li>withdraw consent where processing is based on consent.</li>
+                        <li>{t('privacy.rights.item1')}</li>
+                        <li>{t('privacy.rights.item2')}</li>
+                        <li>{t('privacy.rights.item3')}</li>
+                        <li>{t('privacy.rights.item4')}</li>
+                        <li>{t('privacy.rights.item5')}</li>
+                        <li>{t('privacy.rights.item6')}</li>
+                        <li>{t('privacy.rights.item7')}</li>
+                        <li>{t('privacy.rights.item8')}</li>
                     </ul>
 
-                    <p>
-                        To exercise these rights, contact:
-                        <strong> transcenagochi@proton.me</strong>
-                    </p>
+                    <p><Trans i18nKey="privacy.rights.paragraph2" components={{ strong: <strong /> }} /></p>
 
-                    <p>
-                        We may need to verify your identity before fulfilling a request.
-                    </p>
+                    <p>{t('privacy.rights.paragraph3')}</p>
 
-                    <p>
-                        You may also have the right to lodge a complaint with the relevant
-                        national data protection authority.
-                    </p>
+                    <p>{t('privacy.rights.paragraph4')}</p>
                 </section>
 
                 <section className="space-y-2">
-                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">
-                        10. Children
-                    </h2>
+                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">{t('privacy.children.heading')}</h2>
 
-                    <p>
-                        This application was created as an educational project and is not
-                        specifically designed or marketed as a service for children.
-                    </p>
+                    <p>{t('privacy.children.paragraph1')}</p>
 
-                    <p>
-                        Users should not provide personal information about children through the
-                        application.
-                    </p>
+                    <p>{t('privacy.children.paragraph2')}</p>
                 </section>
 
                 <section className="space-y-2">
-                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">
-                        11. Third-party services
-                    </h2>
+                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">{t('privacy.thirdParties.heading')}</h2>
 
-                    <p>
-                        Some functionality may rely on third-party technologies or services.
-                    </p>
+                    <p>{t('privacy.thirdParties.paragraph1')}</p>
 
-                    <p>
-                        For example, if the project supports authentication through an external
-                        provider, that provider may process information independently according
-                        to its own privacy policy.
-                    </p>
+                    <p>{t('privacy.thirdParties.paragraph2')}</p>
 
-                    <p>
-                        This Privacy Policy applies only to personal data processed directly by
-                        Transcenagochi.
-                    </p>
+                    <p>{t('privacy.thirdParties.paragraph3')}</p>
                 </section>
 
                 <section className="space-y-2">
-                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">
-                        12. Changes to this Privacy Policy
-                    </h2>
+                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">{t('privacy.changes.heading')}</h2>
 
-                    <p>
-                        Because this application is under active development as a school project,
-                        its features and data processing practices may change.
-                    </p>
+                    <p>{t('privacy.changes.paragraph1')}</p>
 
-                    <p>
-                        We will update this Privacy Policy when material changes are made to how
-                        personal data is processed. The date at the top of this page indicates
-                        when the policy was last updated.
-                    </p>
+                    <p>{t('privacy.changes.paragraph2')}</p>
                 </section>
 
                 <section className="space-y-2">
-                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">
-                        13. Contact
-                    </h2>
+                    <h2 className="font-bold mt-4 mb-4 border-b-2 text-2xl">{t('privacy.contact.heading')}</h2>
 
-                    <address className="mb-2">
-                        <strong>Transcenagochi</strong><br />
-                        Email: transcenagochi@proton.me
-                    </address>
+                    <address className="mb-2"><Trans i18nKey="privacy.contact.address1" components={{ strong: <strong />, br: <br /> }} /></address>
 
-                    <p>
-                        Transcenagochi is a student project created as part of the 42 curriculum
-                        and is not an official service of 42.
-                    </p>
+                    <p>{t('privacy.contact.paragraph1')}</p>
                 </section>
             </Card>
         </main>

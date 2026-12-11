@@ -9,7 +9,9 @@ import './i18n';
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
-      <AppRoutes />
+      <React.Suspense fallback={<div role="status">...</div>}>
+        <AppRoutes />
+      </React.Suspense>
     </QueryClientProvider>
   </React.StrictMode>,
 );

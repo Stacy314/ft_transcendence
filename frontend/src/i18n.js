@@ -1,23 +1,21 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-
-import en from './locales/en.json';
-import de from './locales/de.json';
-import uk from './locales/uk.json';
-import et from './locales/et.json';
+import resourcesToBackend from 'i18next-resources-to-backend';
 
 i18n
+    .use(
+        resourcesToBackend((language) =>
+            import(`./locales/${language}.json`)
+        )
+    )
     .use(initReactI18next)
     .init({
-        resources: {
-            en: { translation: en },
-            de: { translation: de },
-            uk: { translation: uk },
-            et: { translation: et },
-        },
-        lng: 'et',
+        lng: 'en',
         fallbackLng: 'en',
         supportedLngs: ['en', 'de', 'uk', 'et'],
+        load: 'languageOnly',
+        ns: ['translation'],
+        defaultNS: 'translation',
         interpolation: {
             escapeValue: false,
         },

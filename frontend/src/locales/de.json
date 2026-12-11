@@ -41,5 +41,284 @@
             "avatarType": "Bitte wählen Sie ein Bild im PNG- oder JPEG-Format aus.",
             "avatarSize": "Bitte wählen Sie ein Bild aus, das kleiner als 1 MB ist."
         }
+    },
+    "privacy": {
+        "title": "Datenschutzerklärung",
+        "lastUpdated": "Zuletzt aktualisiert: <date>13.11.2026</date>",
+        "about": {
+            "heading": "1. Über dieses Projekt",
+            "paragraph1": "Transcenagochi ist eine nicht kommerzielle Webanwendung, die von Studierenden im Rahmen des Lehrplans der Schule 42 entwickelt wurde.",
+            "paragraph2": "Die Anwendung dient Bildungs-, Demonstrations-, Test- und Bewertungszwecken. Sie ist kein offizieller Dienst von 42 und wird nicht von 42 betrieben.",
+            "paragraph3": "Bei Fragen zu dieser Datenschutzerklärung oder zum Umgang mit Ihren personenbezogenen Daten können Sie das Projektteam unter <em>transcenagochi@proton.me</em> kontaktieren."
+        },
+        "collection": {
+            "heading": "2. Welche Daten wir erheben",
+            "paragraph1": "Je nachdem, welche Funktionen Sie nutzen, können wir die folgenden Informationen verarbeiten.",
+            "subheading1": "Kontoinformationen",
+            "paragraph2": "Wenn Sie ein Konto erstellen oder nutzen, können wir Folgendes verarbeiten:",
+            "item1": "Benutzername;",
+            "item2": "Anzeigename;",
+            "item3": "E-Mail-Adresse;",
+            "item4": "Authentifizierungsinformationen;",
+            "item5": "Datum der Kontoerstellung; und",
+            "item6": "Kontoeinstellungen.",
+            "subheading2": "Profilinformationen",
+            "paragraph3": "Wenn Sie ein Profil erstellen oder bearbeiten, können wir Informationen wie die folgenden verarbeiten:",
+            "item7": "Profilbild oder Avatar;",
+            "item8": "Benutzername;",
+            "item9": "Anzeigename;",
+            "item10": "Biografie oder andere Profilinformationen; und",
+            "item11": "Profileinstellungen.",
+            "paragraph4": "Die Angabe optionaler Profilinformationen ist freiwillig.",
+            "subheading3": "Spiel- und Anwendungsdaten",
+            "paragraph5": "Wenn Sie die Anwendung nutzen, können wir Informationen speichern, die für ihre Funktionen erforderlich sind, zum Beispiel:",
+            "item12": "Spielergebnisse;",
+            "item13": "Punktestände;",
+            "item14": "Spielverlauf;",
+            "item15": "Ranglisten;",
+            "item16": "Erfolge;",
+            "item17": "Freunde oder Kontakte innerhalb der Anwendung; und",
+            "item18": "sonstige Aktivitäten in der Anwendung.",
+            "subheading4": "Nachrichten und nutzergenerierte Inhalte",
+            "paragraph6": "Transcenagochi verfügt über eine Chatfunktion, mit der Nutzer miteinander kommunizieren können.",
+            "paragraph7": "Wenn Sie den Chat nutzen, verarbeiten wir den Inhalt Ihrer Nachrichten, um sie den vorgesehenen Empfängern zuzustellen und anzuzeigen.",
+            "paragraph8": "Wir können auch mit Nachrichten verbundene Informationen verarbeiten, etwa Absender, Empfänger und Sendezeitpunkt, soweit dies für den Betrieb der Chatfunktion erforderlich ist.",
+            "paragraph9": "Nachrichten können im Rahmen der Chatfunktion gespeichert werden. Informationen zur Speicherdauer finden Sie im Abschnitt „Datenspeicherung“ dieser Datenschutzerklärung.",
+            "paragraph10": "Bitte nutzen Sie den Chat nicht, um sensible personenbezogene Informationen oder Informationen über andere Personen ohne deren Erlaubnis zu teilen.",
+            "subheading5": "Technische Daten",
+            "paragraph11": "Für die Sicherheit, Fehlerbehebung und den Betrieb der Anwendung kann der Server technische Informationen verarbeiten, zum Beispiel:",
+            "item19": "IP-Adresse;",
+            "item20": "Datum und Uhrzeit von Anfragen;",
+            "item21": "Fehlerinformationen;",
+            "item22": "Browser- oder Geräteinformationen; und",
+            "item23": "Serverprotokolle.",
+            "paragraph12": "Wir verwenden diese Informationen nicht für Werbung oder kommerzielle Profilbildung."
+        },
+        "usage": {
+            "heading": "3. Wie wir Ihre Daten verwenden",
+            "paragraph1": "Wir verwenden personenbezogene Daten nur, soweit dies für den Betrieb und die Demonstration der Anwendung erforderlich ist. Dazu können gehören:",
+            "item1": "Erstellen und Verwalten von Nutzerkonten;",
+            "item2": "Authentifizieren von Nutzern;",
+            "item3": "Anzeigen von Nutzerprofilen;",
+            "item4": "Bereitstellen von Spiel- und sozialen Funktionen;",
+            "item5": "Speichern von Punkteständen und Spielverläufen;",
+            "item6": "Ermöglichen der Kommunikation zwischen Nutzern;",
+            "item7": "Aufrechterhalten der Sicherheit der Anwendung;",
+            "item8": "Erkennen von Missbrauch oder technischen Problemen;",
+            "item9": "Beheben von Fehlern und Verbessern des Projekts; und",
+            "item10": "Erfüllen der Anforderungen des Schulprojekts von 42.",
+            "paragraph2": "Wir verkaufen keine personenbezogenen Daten.",
+            "paragraph3": "Wir verwenden personenbezogene Daten nicht für Werbung."
+        },
+        "legalBasis": {
+            "heading": "4. Rechtsgrundlage",
+            "paragraph1": "Soweit die Datenschutz-Grundverordnung (DSGVO) anwendbar ist, verarbeiten wir personenbezogene Daten nur, wenn dafür eine Rechtsgrundlage besteht.",
+            "paragraph2": "Je nach Verarbeitungszweck kann dies Folgendes umfassen:",
+            "item1": "<strong>Bereitstellung des Dienstes:</strong> wenn die Verarbeitung erforderlich ist, um von Ihnen angeforderte Funktionen bereitzustellen, etwa ein Konto zu erstellen, Ihr Profil zu verwalten, den Chat zu ermöglichen oder Spielaktivitäten aufzuzeichnen.",
+            "item2": "<strong>Berechtigte Interessen:</strong> wenn die Verarbeitung für die Sicherheit, den Betrieb, die Fehlerbehebung und die Verhinderung von Missbrauch der Anwendung erforderlich ist, sofern Ihre Rechte und Freiheiten diese Interessen nicht überwiegen.",
+            "item3": "<strong>Einwilligung:</strong> wenn wir Sie ausdrücklich um Ihre Einwilligung für eine optionale Funktion bitten.",
+            "paragraph3": "Wenn die Verarbeitung auf einer Einwilligung beruht, können Sie diese jederzeit widerrufen."
+        },
+        "storage": {
+            "heading": "5. Browserspeicher und Cookies",
+            "paragraph1": "Die Anwendung kann erforderliche Browserspeicher wie Cookies, Sitzungsspeicher oder lokalen Speicher verwenden, unter anderem für folgende Zwecke:",
+            "item1": "Nutzer angemeldet halten;",
+            "item2": "Aufrechterhalten des Authentifizierungsstatus;",
+            "item3": "Speichern erforderlicher Anwendungseinstellungen; und",
+            "item4": "Unterstützen der Anwendungsfunktionen.",
+            "paragraph2": "Wir verwenden keine Werbe-Cookies und verfolgen das Verhalten nicht über verschiedene Websites hinweg."
+        },
+        "sharing": {
+            "heading": "6. Weitergabe von Daten",
+            "paragraph1": "Personenbezogene Daten werden weder verkauft noch zu Werbezwecken weitergegeben.",
+            "paragraph2": "Daten können von Diensten verarbeitet werden, die für den Betrieb des Projekts erforderlich sind, zum Beispiel:",
+            "item1": "dem Server- oder Hostinganbieter;",
+            "item2": "der Datenbank-Hostingumgebung;",
+            "item3": "Authentifizierungsanbietern, sofern eine Authentifizierung über Dritte verwendet wird; oder",
+            "item4": "sonstiger Infrastruktur, die für den Betrieb der Anwendung erforderlich ist.",
+            "paragraph3": "Wenn Dienste Dritter verwendet werden, können diese in begrenztem Umfang personenbezogene Daten gemäß ihren eigenen Datenschutzbestimmungen verarbeiten.",
+            "paragraph4": "Personenbezogene Daten können auch offengelegt werden, wenn dies gesetzlich vorgeschrieben oder zum Schutz der Sicherheit der Anwendung oder ihrer Nutzer vernünftigerweise erforderlich ist."
+        },
+        "retention": {
+            "heading": "7. Datenspeicherung",
+            "paragraph1": "Da Transcenagochi ein Bildungsprojekt ist, werden personenbezogene Daten nur so lange aufbewahrt, wie dies für den Betrieb, die Tests und die Bewertung des Projekts erforderlich ist.",
+            "paragraph2": "Konto- und Profildaten werden normalerweise so lange aufbewahrt, wie das betreffende Konto besteht oder bis die Projektumgebung abgebaut wird.",
+            "paragraph3": "Technische Protokolle werden nur so lange aufbewahrt, wie dies für Sicherheit und Fehlerbehebung vernünftigerweise erforderlich ist.",
+            "paragraph4": "Wenn personenbezogene Daten nicht mehr benötigt werden, löschen oder anonymisieren wir sie, soweit dies mit vertretbarem Aufwand möglich ist."
+        },
+        "security": {
+            "heading": "8. Sicherheit",
+            "paragraph1": "Wir ergreifen angemessene technische Maßnahmen zum Schutz der von der Anwendung verarbeiteten Informationen.",
+            "paragraph2": "Dazu können gehören:",
+            "item1": "Zugriffskontrollen;",
+            "item2": "sichere Authentifizierung;",
+            "item3": "verschlüsselte Netzwerkverbindungen;",
+            "item4": "sicherer Umgang mit Passwörtern;",
+            "item5": "Beschränkung des Datenbankzugriffs; und",
+            "item6": "Beschränkung des Zugriffs auf personenbezogene Daten auf das für Entwicklung und Betrieb erforderliche Maß.",
+            "paragraph3": "Transcenagochi ist jedoch ein studentisches Projekt und sollte nicht als Produktivdienst zur Speicherung vertraulicher oder besonders sensibler Informationen betrachtet werden.",
+            "paragraph4": "Kein internetbasiertes System kann vollständige Sicherheit gewährleisten."
+        },
+        "rights": {
+            "heading": "9. Ihre Rechte",
+            "paragraph1": "Wenn die DSGVO auf die Verarbeitung Ihrer personenbezogenen Daten anwendbar ist, haben Sie möglicherweise das Recht:",
+            "item1": "Informationen darüber zu erhalten, wie Ihre Daten verarbeitet werden;",
+            "item2": "Auskunft über Ihre personenbezogenen Daten zu verlangen;",
+            "item3": "die Berichtigung unrichtiger Daten zu verlangen;",
+            "item4": "die Löschung Ihrer personenbezogenen Daten zu verlangen;",
+            "item5": "die Einschränkung der Verarbeitung zu verlangen;",
+            "item6": "bestimmte Daten in einem übertragbaren Format zu erhalten;",
+            "item7": "bestimmten Arten der Verarbeitung zu widersprechen; und",
+            "item8": "Ihre Einwilligung zu widerrufen, wenn die Verarbeitung auf einer Einwilligung beruht.",
+            "paragraph2": "Um diese Rechte auszuüben, kontaktieren Sie: <strong>transcenagochi@proton.me</strong>",
+            "paragraph3": "Möglicherweise müssen wir Ihre Identität überprüfen, bevor wir einer Anfrage nachkommen.",
+            "paragraph4": "Sie haben möglicherweise auch das Recht, eine Beschwerde bei der zuständigen nationalen Datenschutzbehörde einzureichen."
+        },
+        "children": {
+            "heading": "10. Kinder",
+            "paragraph1": "Diese Anwendung wurde als Bildungsprojekt erstellt und ist nicht speziell als Dienst für Kinder konzipiert oder beworben.",
+            "paragraph2": "Nutzer sollten über die Anwendung keine personenbezogenen Informationen über Kinder bereitstellen."
+        },
+        "thirdParties": {
+            "heading": "11. Dienste Dritter",
+            "paragraph1": "Einige Funktionen können auf Technologien oder Diensten Dritter beruhen.",
+            "paragraph2": "Wenn das Projekt beispielsweise eine Authentifizierung über einen externen Anbieter unterstützt, kann dieser Anbieter Informationen unabhängig gemäß seiner eigenen Datenschutzerklärung verarbeiten.",
+            "paragraph3": "Diese Datenschutzerklärung gilt nur für personenbezogene Daten, die direkt von Transcenagochi verarbeitet werden."
+        },
+        "changes": {
+            "heading": "12. Änderungen dieser Datenschutzerklärung",
+            "paragraph1": "Da diese Anwendung als Schulprojekt aktiv weiterentwickelt wird, können sich ihre Funktionen und Verfahren zur Datenverarbeitung ändern.",
+            "paragraph2": "Wir aktualisieren diese Datenschutzerklärung, wenn wesentliche Änderungen an der Verarbeitung personenbezogener Daten vorgenommen werden. Das Datum oben auf dieser Seite gibt an, wann die Erklärung zuletzt aktualisiert wurde."
+        },
+        "contact": {
+            "heading": "13. Kontakt",
+            "address1": "<strong>Transcenagochi</strong><br /> E-Mail: transcenagochi@proton.me",
+            "paragraph1": "Transcenagochi ist ein studentisches Projekt im Rahmen des Lehrplans von 42 und kein offizieller Dienst von 42."
+        }
+    },
+    "terms": {
+        "title": "Nutzungsbedingungen",
+        "lastUpdated": "Zuletzt aktualisiert: <date>13.11.2026</date>",
+        "about": {
+            "heading": "1. Über den Dienst",
+            "paragraph1": "Transcenagochi ist eine nicht kommerzielle Webanwendung, die von Studierenden im Rahmen des Lehrplans der Schule 42 entwickelt wurde.",
+            "paragraph2": "Die Anwendung wird für Bildungs-, Demonstrations-, Test- und Bewertungszwecke bereitgestellt.",
+            "paragraph3": "Sie ist kein offizielles Produkt und kein offizieller Dienst von 42 und wird von 42 weder betrieben noch unterstützt oder garantiert.",
+            "paragraph4": "Durch die Nutzung der Anwendung stimmen Sie diesen Nutzungsbedingungen zu."
+        },
+        "usage": {
+            "heading": "2. Nutzung der Anwendung",
+            "paragraph1": "Sie dürfen Transcenagochi für die vorgesehenen Zwecke nutzen, einschließlich des Testens und Nutzens der über die Anwendung bereitgestellten Funktionen.",
+            "paragraph2": "Sie verpflichten sich, Folgendes zu unterlassen:",
+            "item1": "Versuche, unbefugten Zugriff auf das Konto eines anderen Nutzers zu erlangen;",
+            "item2": "Beeinträchtigung oder absichtliche Störung der Anwendung;",
+            "item3": "Versuche, Sicherheitslücken auszunutzen;",
+            "item4": "Verwendung automatisierter Werkzeuge zur Überlastung oder zum Missbrauch des Dienstes;",
+            "item5": "Sich als eine andere Person ausgeben;",
+            "item6": "Hochladen oder Verbreiten von Schadsoftware;",
+            "item7": "Nutzung des Dienstes für rechtswidrige Zwecke; oder",
+            "item8": "Nutzung der Kommunikationsfunktionen, um andere Nutzer zu belästigen, zu bedrohen oder zu beschimpfen.",
+            "paragraph3": "Tests im Rahmen einer autorisierten Bewertung eines 42-Projekts sind zulässig, sofern sie verantwortungsvoll durchgeführt werden."
+        },
+        "accounts": {
+            "heading": "3. Nutzerkonten",
+            "paragraph1": "Einige Funktionen können ein Nutzerkonto erfordern.",
+            "paragraph2": "Sie sind dafür verantwortlich:",
+            "item1": "hinreichend zutreffende Kontoinformationen anzugeben;",
+            "item2": "Ihre Zugangsdaten zu schützen;",
+            "item3": "den Zugang zum Konto eines anderen Nutzers nicht absichtlich weiterzugeben; und",
+            "item4": "das Projektteam zu benachrichtigen, wenn Sie vermuten, dass Ihr Konto kompromittiert wurde.",
+            "paragraph3": "Wir können ein Konto einschränken oder entfernen, wenn dies zum Schutz der Anwendung, ihrer Nutzer oder der Integrität des Projekts erforderlich ist."
+        },
+        "content": {
+            "heading": "4. Nutzerprofile und Inhalte",
+            "paragraph1": "Die Anwendung kann es Nutzern ermöglichen, Profile zu erstellen, Avatare hochzuladen, Nachrichten zu senden oder andere Inhalte bereitzustellen.",
+            "paragraph2": "Sie bleiben für die von Ihnen eingereichten Inhalte verantwortlich.",
+            "paragraph3": "Sie dürfen nicht wissentlich Inhalte einreichen, die:",
+            "item1": "gegen geltendes Recht verstoßen;",
+            "item2": "die Rechte anderer Personen verletzen;",
+            "item3": "Schadsoftware oder schädlichen Code enthalten;",
+            "item4": "rechtswidrige Drohungen oder Belästigungen enthalten; oder",
+            "item5": "private Informationen anderer Personen ohne Erlaubnis offenlegen.",
+            "paragraph4": "Verwenden Sie die Anwendung nicht zur Speicherung vertraulicher, besonders sensibler oder wichtiger Informationen."
+        },
+        "games": {
+            "heading": "5. Spiele, Punktestände und Ranglisten",
+            "paragraph1": "Die Anwendung kann Spiele, Punktestände, Ranglisten, Erfolge, Statistiken oder ähnliche Funktionen bereitstellen.",
+            "paragraph2": "Diese Funktionen dienen Unterhaltungs- und Demonstrationszwecken.",
+            "paragraph3": "Punktestände, Ranglisten, Statistiken und andere Daten können während der Entwicklung, des Testens, der Bereitstellung oder der Bewertung des Projekts zurückgesetzt werden.",
+            "paragraph4": "Sie haben keinen Geldwert und können nicht gegen Geld oder eine andere Vergütung eingetauscht werden."
+        },
+        "availability": {
+            "heading": "6. Verfügbarkeit des Dienstes",
+            "paragraph1": "Transcenagochi ist ein studentisches Projekt, das aktiv weiterentwickelt wird.",
+            "paragraph2": "Daher kann die Anwendung:",
+            "item1": "Fehler enthalten;",
+            "item2": "Ausfallzeiten aufweisen;",
+            "item3": "neu gestartet oder erneut bereitgestellt werden;",
+            "item4": "Testdaten verlieren;",
+            "item5": "Funktionen erhalten oder verlieren; oder",
+            "item6": "nach Abschluss des Projekts dauerhaft nicht mehr verfügbar sein.",
+            "paragraph3": "Wir garantieren keine durchgehende oder ununterbrochene Verfügbarkeit."
+        },
+        "educational": {
+            "heading": "7. Bildungs- und Versuchscharakter",
+            "paragraph1": "Die Anwendung ist nicht dazu bestimmt, einen kommerziellen Dienst auf Produktionsniveau bereitzustellen.",
+            "paragraph2": "Studierende, Bewertende, Lehrkräfte, Tester oder andere Nutzer können darauf zugreifen, um Softwareentwicklungsarbeiten zu demonstrieren und zu bewerten.",
+            "paragraph3": "Sie sollten sich nicht auf die Anwendung verlassen, um wichtige Informationen zu speichern oder Tätigkeiten auszuführen, bei denen ein Ausfall des Dienstes erhebliche Schäden oder Verluste verursachen könnte."
+        },
+        "intellectualProperty": {
+            "heading": "8. Geistiges Eigentum",
+            "paragraph1": "Die Software und die ursprünglichen Projektmaterialien gehören ihren jeweiligen Urhebern, vorbehaltlich der Lizenzen, die für im Projekt verwendete Bibliotheken, Frameworks, Ressourcen oder andere Komponenten Dritter gelten.",
+            "paragraph2": "Software Dritter unterliegt weiterhin den Lizenzbedingungen ihrer jeweiligen Urheber.",
+            "paragraph3": "Nutzer behalten die Rechte an den von ihnen eingereichten Inhalten in dem durch geltendes Recht vorgesehenen Umfang.",
+            "paragraph4": "Wenn Sie Inhalte einreichen, die über die Anwendung angezeigt oder übertragen werden müssen, erteilen Sie dem Projekt die begrenzte Erlaubnis, diese Inhalte im für den Betrieb der jeweiligen Funktion erforderlichen Umfang zu verarbeiten."
+        },
+        "thirdParties": {
+            "heading": "9. Dienste Dritter",
+            "paragraph1": "Einige Funktionen können von Software oder Diensten Dritter abhängen, etwa Authentifizierung, Hosting, APIs, Bibliotheken oder externen Inhalten.",
+            "paragraph2": "Wir sind nicht für den eigenständigen Betrieb, die Verfügbarkeit oder die Richtlinien von Diensten Dritter verantwortlich.",
+            "paragraph3": "Für die Nutzung dieser Dienste können zusätzlich deren eigene Bedingungen und Datenschutzerklärungen gelten."
+        },
+        "privacy": {
+            "heading": "10. Datenschutz",
+            "paragraph1": "Personenbezogene Daten werden wie in unserer <policyLink>Datenschutzerklärung</policyLink> beschrieben verarbeitet.",
+            "paragraph2": "Nutzer sollten die Datenschutzerklärung lesen, um zu verstehen, welche Informationen verarbeitet werden können und wie sie verwendet werden."
+        },
+        "disclaimer": {
+            "heading": "11. Haftungsausschluss",
+            "paragraph1": "Die Anwendung wird zu Bildungszwecken <em>wie besehen</em> und <em>nach Verfügbarkeit</em> bereitgestellt.",
+            "paragraph2": "Auch wenn angemessene Anstrengungen unternommen werden können, um die Anwendung funktionsfähig und sicher zu halten, garantieren wir nicht, dass sie:",
+            "item1": "immer verfügbar ist;",
+            "item2": "frei von Fehlern oder Störungen ist;",
+            "item3": "alle Nutzerdaten bewahrt;",
+            "item4": "einen bestimmten Zweck erfüllt; oder",
+            "item5": "frei von sämtlichen Sicherheitslücken ist.",
+            "paragraph3": "Diese Bedingungen schließen keine Rechte oder Schutzbestimmungen aus, die nach geltendem Recht nicht ausgeschlossen werden dürfen."
+        },
+        "liability": {
+            "heading": "12. Haftungsbeschränkung",
+            "paragraph1": "Soweit nach geltendem Recht zulässig, haften die Projekturheber nicht für mittelbare Schäden oder Folgeschäden, die daraus entstehen, dass auf diese Bildungsanwendung vertraut wird. Dies umfasst Datenverluste infolge von Entwicklung, Tests, Zurücksetzungen oder der Einstellung des Projekts.",
+            "paragraph2": "Diese Beschränkung gilt nicht, soweit die Haftung rechtlich nicht ausgeschlossen werden kann."
+        },
+        "termination": {
+            "heading": "13. Sperrung oder Beendigung",
+            "paragraph1": "Der Zugang kann eingeschränkt oder beendet werden, wenn ein Nutzer:",
+            "item1": "schwerwiegend gegen diese Bedingungen verstößt;",
+            "item2": "versucht, die Sicherheit der Anwendung zu beeinträchtigen;",
+            "item3": "andere Nutzer stört; oder",
+            "item4": "die Anwendung rechtswidrig nutzt.",
+            "paragraph2": "Der gesamte Dienst kann auch nach Abschluss oder Bewertung des 42-Projekts eingestellt werden."
+        },
+        "changes": {
+            "heading": "14. Änderungen",
+            "paragraph1": "Da das Projekt aktiv weiterentwickelt wird, können diese Bedingungen aktualisiert werden, wenn sich die Funktionen der Anwendung ändern.",
+            "paragraph2": "Das Datum oben in diesem Dokument gibt den Stand der letzten Überarbeitung an."
+        },
+        "contact": {
+            "heading": "15. Kontakt",
+            "address1": "<strong>Transcenagochi</strong><br /> E-Mail: transcenagochi@proton.me",
+            "paragraph1": "Transcenagochi ist ein studentisches Projekt im Rahmen des Lehrplans von 42 und kein offizieller Dienst von 42."
+        }
     }
 }

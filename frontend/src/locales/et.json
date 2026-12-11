@@ -41,5 +41,284 @@
             "avatarType": "Palun valige PNG või JPEG formaadis pilt.",
             "avatarSize": "Palun valige pilt, mis on väiksem kui 1MB."
         }
+    },
+    "privacy": {
+        "title": "Privaatsuspoliitika",
+        "lastUpdated": "Viimati uuendatud: <date>13.11.2026</date>",
+        "about": {
+            "heading": "1. Projektist",
+            "paragraph1": "Transcenagochi on mitteäriline veebirakendus, mille on loonud õpilased kooli 42 õppekava raames.",
+            "paragraph2": "Rakendus on mõeldud õppe-, tutvustus-, testimis- ja hindamiseesmärkideks. See ei ole 42 ametlik teenus ning seda ei halda 42.",
+            "paragraph3": "Kui teil on küsimusi selle privaatsuspoliitika või oma isikuandmete töötlemise kohta, võite võtta projektimeeskonnaga ühendust aadressil <em>transcenagochi@proton.me</em>."
+        },
+        "collection": {
+            "heading": "2. Milliseid andmeid me kogume",
+            "paragraph1": "Olenevalt kasutatavatest funktsioonidest võime töödelda järgmist teavet.",
+            "subheading1": "Kontoandmed",
+            "paragraph2": "Konto loomisel või kasutamisel võime töödelda järgmisi andmeid:",
+            "item1": "kasutajanimi;",
+            "item2": "kuvatav nimi;",
+            "item3": "e-posti aadress;",
+            "item4": "autentimisandmed;",
+            "item5": "konto loomise kuupäev; ja",
+            "item6": "konto seaded.",
+            "subheading2": "Profiiliandmed",
+            "paragraph3": "Profiili loomisel või muutmisel võime töödelda näiteks järgmisi andmeid:",
+            "item7": "profiilipilt või avatar;",
+            "item8": "kasutajanimi;",
+            "item9": "kuvatav nimi;",
+            "item10": "enesetutvustus või muud profiiliandmed; ja",
+            "item11": "profiili eelistused.",
+            "paragraph4": "Valikuliste profiiliandmete esitamine on vabatahtlik.",
+            "subheading3": "Mängu- ja rakenduse andmed",
+            "paragraph5": "Rakenduse kasutamisel võime salvestada selle funktsioonide jaoks vajalikku teavet, näiteks:",
+            "item12": "mängutulemused;",
+            "item13": "punktisummad;",
+            "item14": "mängude ajalugu;",
+            "item15": "edetabelikohad;",
+            "item16": "saavutused;",
+            "item17": "sõbrad või kontaktid rakenduses; ja",
+            "item18": "muud tegevused rakenduses.",
+            "subheading4": "Sõnumid ja kasutajate loodud sisu",
+            "paragraph6": "Transcenagochi sisaldab vestlusfunktsiooni, mis võimaldab kasutajatel omavahel suhelda.",
+            "paragraph7": "Vestluse kasutamisel töötleme teie sõnumite sisu, et edastada ja kuvada need ettenähtud saajatele.",
+            "paragraph8": "Võime töödelda ka sõnumitega seotud teavet, näiteks saatjat, saajat ja saatmise aega, kui see on vajalik vestlusfunktsiooni toimimiseks.",
+            "paragraph9": "Vestlusfunktsiooni raames võidakse sõnumeid salvestada. Teave sõnumite säilitamise aja kohta on esitatud selle privaatsuspoliitika jaotises „Andmete säilitamine“.",
+            "paragraph10": "Palun ärge jagage vestluses tundlikke isikuandmeid ega teavet teiste inimeste kohta ilma nende loata.",
+            "subheading5": "Tehnilised andmed",
+            "paragraph11": "Turvalisuse, vigade kõrvaldamise ja rakenduse toimimise tagamiseks võib server töödelda tehnilist teavet, näiteks:",
+            "item19": "IP-aadress;",
+            "item20": "päringute kuupäev ja kellaaeg;",
+            "item21": "veateave;",
+            "item22": "brauseri või seadme teave; ja",
+            "item23": "serverilogid.",
+            "paragraph12": "Me ei kasuta seda teavet reklaamimiseks ega äriliseks profiilianalüüsiks."
+        },
+        "usage": {
+            "heading": "3. Kuidas me teie andmeid kasutame",
+            "paragraph1": "Kasutame isikuandmeid ainult rakenduse käitamiseks ja tutvustamiseks vajalikus ulatuses. See võib hõlmata järgmist:",
+            "item1": "kasutajakontode loomine ja haldamine;",
+            "item2": "kasutajate autentimine;",
+            "item3": "kasutajaprofiilide kuvamine;",
+            "item4": "mängu- ja suhtlusfunktsioonide pakkumine;",
+            "item5": "punktisummade ja mänguajaloo salvestamine;",
+            "item6": "kasutajatevahelise suhtluse võimaldamine;",
+            "item7": "rakenduse turvalisuse tagamine;",
+            "item8": "väärkasutuse või tehniliste probleemide tuvastamine;",
+            "item9": "vigade kõrvaldamine ja projekti täiustamine; ja",
+            "item10": "kooli 42 projekti nõuete täitmine.",
+            "paragraph2": "Me ei müü isikuandmeid.",
+            "paragraph3": "Me ei kasuta isikuandmeid reklaamimiseks."
+        },
+        "legalBasis": {
+            "heading": "4. Õiguslik alus",
+            "paragraph1": "Kui kohaldub isikuandmete kaitse üldmäärus (GDPR), töötleme isikuandmeid ainult õigusliku aluse olemasolul.",
+            "paragraph2": "Sõltuvalt töötlemise eesmärgist võib see hõlmata järgmist:",
+            "item1": "<strong>Teenuse osutamine:</strong> kui töötlemine on vajalik teie soovitud funktsioonide pakkumiseks, näiteks konto loomiseks, profiili haldamiseks, vestluse võimaldamiseks või mängutegevuse salvestamiseks.",
+            "item2": "<strong>Õigustatud huvid:</strong> kui töötlemine on vajalik rakenduse turvalisuse, toimimise, vigade kõrvaldamise ja väärkasutuse ennetamise jaoks, tingimusel et teie õigused ja vabadused ei kaalu neid huve üles.",
+            "item3": "<strong>Nõusolek:</strong> kui küsime teilt valikulise funktsiooni jaoks eraldi nõusolekut.",
+            "paragraph3": "Kui töötlemine põhineb nõusolekul, võite oma nõusoleku igal ajal tagasi võtta."
+        },
+        "storage": {
+            "heading": "5. Brauseri salvestusruum ja küpsised",
+            "paragraph1": "Rakendus võib kasutada vajalikku brauseri salvestusruumi, näiteks küpsiseid, seansisalvestust või kohalikku salvestusruumi, muu hulgas järgmistel eesmärkidel:",
+            "item1": "kasutajate sisselogituna hoidmine;",
+            "item2": "autentimisoleku säilitamine;",
+            "item3": "vajalike rakenduse eelistuste salvestamine; ja",
+            "item4": "rakenduse funktsioonide toetamine.",
+            "paragraph2": "Me ei kasuta reklaamiküpsiseid ega jälgi kasutajate käitumist eri veebisaitide vahel."
+        },
+        "sharing": {
+            "heading": "6. Andmete jagamine",
+            "paragraph1": "Isikuandmeid ei müüda ega jagata reklaamimise eesmärgil.",
+            "paragraph2": "Andmeid võivad töödelda projekti toimimiseks vajalikud teenused, näiteks:",
+            "item1": "serveri- või majutusteenuse pakkuja;",
+            "item2": "andmebaasi majutuskeskkond;",
+            "item3": "autentimisteenuse pakkujad, kui kasutatakse kolmanda isiku autentimisteenust; või",
+            "item4": "muu rakenduse käitamiseks vajalik taristu.",
+            "paragraph3": "Kolmandate isikute teenuste kasutamisel võivad nad töödelda piiratud hulgal isikuandmeid vastavalt oma privaatsustingimustele.",
+            "paragraph4": "Isikuandmeid võidakse avaldada ka juhul, kui seda nõuab seadus või kui see on mõistlikult vajalik rakenduse või selle kasutajate turvalisuse kaitseks."
+        },
+        "retention": {
+            "heading": "7. Andmete säilitamine",
+            "paragraph1": "Kuna Transcenagochi on õppeprojekt, säilitatakse isikuandmeid ainult nii kaua, kui see on vajalik projekti käitamiseks, testimiseks ja hindamiseks.",
+            "paragraph2": "Konto- ja profiiliandmeid säilitatakse üldjuhul seni, kuni vastav konto on olemas või kuni projektikeskkond likvideeritakse.",
+            "paragraph3": "Tehnilisi logisid säilitatakse ainult nii kaua, kui see on mõistlikult vajalik turvalisuse tagamiseks ja vigade kõrvaldamiseks.",
+            "paragraph4": "Kui isikuandmeid enam ei vajata, kustutame või anonüümime need, kui see on mõistlikult võimalik."
+        },
+        "security": {
+            "heading": "8. Turvalisus",
+            "paragraph1": "Rakendame mõistlikke tehnilisi meetmeid rakenduses töödeldava teabe kaitsmiseks.",
+            "paragraph2": "Need võivad hõlmata järgmist:",
+            "item1": "juurdepääsukontrollid;",
+            "item2": "turvaline autentimine;",
+            "item3": "krüpteeritud võrguühendused;",
+            "item4": "paroolide turvaline käsitlemine;",
+            "item5": "andmebaasile juurdepääsu piiramine; ja",
+            "item6": "isikuandmetele juurdepääsu piiramine arenduseks ja käitamiseks vajaliku ulatusega.",
+            "paragraph3": "Transcenagochi on siiski õpilasprojekt ning seda ei tohiks käsitleda tootmiskeskkonna teenusena konfidentsiaalse või väga tundliku teabe säilitamiseks.",
+            "paragraph4": "Ükski internetipõhine süsteem ei saa tagada täielikku turvalisust."
+        },
+        "rights": {
+            "heading": "9. Teie õigused",
+            "paragraph1": "Kui teie isikuandmete töötlemisele kohaldub GDPR, võib teil olla õigus:",
+            "item1": "saada teavet selle kohta, kuidas teie andmeid töödeldakse;",
+            "item2": "taotleda juurdepääsu oma isikuandmetele;",
+            "item3": "taotleda ebaõigete andmete parandamist;",
+            "item4": "taotleda oma isikuandmete kustutamist;",
+            "item5": "taotleda töötlemise piiramist;",
+            "item6": "saada teatavaid andmeid ülekantaval kujul;",
+            "item7": "esitada vastuväiteid teatavat liiki töötlemisele; ja",
+            "item8": "võtta nõusolek tagasi, kui töötlemine põhineb nõusolekul.",
+            "paragraph2": "Nende õiguste kasutamiseks võtke ühendust aadressil <strong>transcenagochi@proton.me</strong>",
+            "paragraph3": "Enne taotluse täitmist võib meil olla vaja kontrollida teie isikusamasust.",
+            "paragraph4": "Teil võib olla ka õigus esitada kaebus asjaomasele riiklikule andmekaitseasutusele."
+        },
+        "children": {
+            "heading": "10. Lapsed",
+            "paragraph1": "See rakendus on loodud õppeprojektina ning ei ole spetsiaalselt mõeldud ega turustatud lastele suunatud teenusena.",
+            "paragraph2": "Kasutajad ei tohiks rakenduse kaudu esitada laste isikuandmeid."
+        },
+        "thirdParties": {
+            "heading": "11. Kolmandate isikute teenused",
+            "paragraph1": "Mõned funktsioonid võivad tugineda kolmandate isikute tehnoloogiatele või teenustele.",
+            "paragraph2": "Näiteks kui projekt toetab autentimist välise teenusepakkuja kaudu, võib see teenusepakkuja töödelda teavet iseseisvalt vastavalt oma privaatsuspoliitikale.",
+            "paragraph3": "See privaatsuspoliitika kehtib ainult isikuandmete kohta, mida Transcenagochi töötleb vahetult."
+        },
+        "changes": {
+            "heading": "12. Selle privaatsuspoliitika muudatused",
+            "paragraph1": "Kuna seda rakendust arendatakse aktiivselt kooliprojektina, võivad selle funktsioonid ja andmetöötlustavad muutuda.",
+            "paragraph2": "Uuendame seda privaatsuspoliitikat, kui isikuandmete töötlemises tehakse olulisi muudatusi. Lehe ülaosas olev kuupäev näitab, millal privaatsuspoliitikat viimati uuendati."
+        },
+        "contact": {
+            "heading": "13. Kontakt",
+            "address1": "<strong>Transcenagochi</strong><br /> E-post: transcenagochi@proton.me",
+            "paragraph1": "Transcenagochi on õpilasprojekt, mis on loodud 42 õppekava raames, ega ole 42 ametlik teenus."
+        }
+    },
+    "terms": {
+        "title": "Kasutustingimused",
+        "lastUpdated": "Viimati uuendatud: <date>13.11.2026</date>",
+        "about": {
+            "heading": "1. Teenusest",
+            "paragraph1": "Transcenagochi on mitteäriline veebirakendus, mille on loonud õpilased kooli 42 õppekava raames.",
+            "paragraph2": "Rakendust pakutakse õppe-, tutvustus-, testimis- ja hindamiseesmärkidel.",
+            "paragraph3": "See ei ole 42 ametlik toode ega teenus ning 42 ei halda ega toeta seda ega anna sellele garantiid.",
+            "paragraph4": "Rakendust kasutades nõustute nende kasutustingimustega."
+        },
+        "usage": {
+            "heading": "2. Rakenduse kasutamine",
+            "paragraph1": "Võite kasutada Transcenagochit ettenähtud eesmärkidel, sealhulgas rakenduses pakutavate funktsioonide testimiseks ja kasutamiseks.",
+            "paragraph2": "Nõustute hoiduma järgmisest:",
+            "item1": "katsed saada loata juurdepääs teise kasutaja kontole;",
+            "item2": "rakenduse häirimine või selle töö tahtlik katkestamine;",
+            "item3": "katsed kasutada ära turvanõrkusi;",
+            "item4": "automaatsete tööriistade kasutamine teenuse ülekoormamiseks või kuritarvitamiseks;",
+            "item5": "teise isikuna esinemine;",
+            "item6": "pahavara üleslaadimine või levitamine;",
+            "item7": "teenuse kasutamine ebaseaduslikel eesmärkidel; või",
+            "item8": "suhtlusfunktsioonide kasutamine teiste kasutajate ahistamiseks, ähvardamiseks või väärkohtlemiseks.",
+            "paragraph3": "42 projekti lubatud hindamise raames tehtav testimine on lubatud, kui seda tehakse vastutustundlikult."
+        },
+        "accounts": {
+            "heading": "3. Kasutajakontod",
+            "paragraph1": "Mõned funktsioonid võivad nõuda kasutajakontot.",
+            "paragraph2": "Teie vastutate järgmise eest:",
+            "item1": "piisavalt täpsete kontoandmete esitamine;",
+            "item2": "oma sisselogimisandmete kaitsmine;",
+            "item3": "teise kasutaja kontole juurdepääsu tahtlikust jagamisest hoidumine; ja",
+            "item4": "projektimeeskonna teavitamine, kui arvate, et teie konto turvalisus on ohustatud.",
+            "paragraph3": "Võime kontot piirata või selle eemaldada, kui see on vajalik rakenduse, selle kasutajate või projekti tervikluse kaitseks."
+        },
+        "content": {
+            "heading": "4. Kasutajaprofiilid ja sisu",
+            "paragraph1": "Rakendus võib võimaldada kasutajatel luua profiile, laadida üles avatare, saata sõnumeid või esitada muud sisu.",
+            "paragraph2": "Te vastutate enda esitatud sisu eest.",
+            "paragraph3": "Te ei tohi teadlikult esitada sisu, mis:",
+            "item1": "rikub kohaldatavat õigust;",
+            "item2": "rikub teise isiku õigusi;",
+            "item3": "sisaldab pahavara või pahatahtlikku koodi;",
+            "item4": "sisaldab õigusvastaseid ähvardusi või ahistamist; või",
+            "item5": "avaldab teise isiku privaatset teavet ilma loata.",
+            "paragraph4": "Ärge kasutage rakendust konfidentsiaalse, väga tundliku või olulise teabe säilitamiseks."
+        },
+        "games": {
+            "heading": "5. Mängud, punktisummad ja edetabelid",
+            "paragraph1": "Rakendus võib pakkuda mänge, punktisummasid, edetabeleid, saavutusi, statistikat või sarnaseid funktsioone.",
+            "paragraph2": "Neid funktsioone pakutakse meelelahutuslikel ja tutvustamise eesmärkidel.",
+            "paragraph3": "Punktisummad, edetabelid, statistika ja muud andmed võidakse projekti arendamise, testimise, juurutamise või hindamise käigus lähtestada.",
+            "paragraph4": "Neil ei ole rahalist väärtust ning neid ei saa vahetada raha ega muu hüvitise vastu."
+        },
+        "availability": {
+            "heading": "6. Teenuse kättesaadavus",
+            "paragraph1": "Transcenagochi on aktiivses arenduses olev õpilasprojekt.",
+            "paragraph2": "Seetõttu võib rakendus:",
+            "item1": "sisaldada vigu;",
+            "item2": "olla ajutiselt kättesaamatu;",
+            "item3": "läbida taaskäivitusi või korduvaid juurutusi;",
+            "item4": "kaotada testandmeid;",
+            "item5": "saada uusi funktsioone või kaotada olemasolevaid; või",
+            "item6": "muutuda pärast projekti lõppu püsivalt kättesaamatuks.",
+            "paragraph3": "Me ei taga pidevat ega katkematut kättesaadavust."
+        },
+        "educational": {
+            "heading": "7. Õppe- ja katseotstarve",
+            "paragraph1": "Rakendus ei ole mõeldud tootmiskeskkonna tasemel ärilise teenuse pakkumiseks.",
+            "paragraph2": "Õpilased, hindajad, õpetajad, testijad või teised kasutajad võivad seda kasutada tarkvaraarendustöö tutvustamiseks ja hindamiseks.",
+            "paragraph3": "Te ei tohiks rakendusele tugineda olulise teabe säilitamiseks ega tegevusteks, mille puhul teenuse tõrge võib põhjustada märkimisväärset kahju."
+        },
+        "intellectualProperty": {
+            "heading": "8. Intellektuaalomand",
+            "paragraph1": "Tarkvara ja projekti algmaterjalid kuuluvad nende vastavatele autoritele, arvestades litsentse, mis kehtivad projektis kasutatavate kolmandate isikute teekide, raamistike, ressursside või muude komponentide suhtes.",
+            "paragraph2": "Kolmandate isikute tarkvarale kehtivad jätkuvalt selle vastavate autorite litsentsitingimused.",
+            "paragraph3": "Kasutajatele jäävad õigused nende esitatud sisule kohaldatava õigusega ette nähtud ulatuses.",
+            "paragraph4": "Esitades sisu, mida tuleb rakenduse kaudu kuvada või edastada, annate projektile piiratud loa töödelda seda sisu vastava funktsiooni toimimiseks vajalikus ulatuses."
+        },
+        "thirdParties": {
+            "heading": "9. Kolmandate isikute teenused",
+            "paragraph1": "Mõned funktsioonid võivad sõltuda kolmandate isikute tarkvarast või teenustest, näiteks autentimisest, majutusest, API-dest, teekidest või välisest sisust.",
+            "paragraph2": "Me ei vastuta kolmandate isikute teenuste iseseisva toimimise, kättesaadavuse ega põhimõtete eest.",
+            "paragraph3": "Nende teenuste kasutamisele võivad kehtida ka nende endi tingimused ja privaatsuspoliitikad."
+        },
+        "privacy": {
+            "heading": "10. Privaatsus",
+            "paragraph1": "Isikuandmeid töödeldakse meie <policyLink>privaatsuspoliitikas</policyLink> kirjeldatud viisil.",
+            "paragraph2": "Kasutajad peaksid tutvuma privaatsuspoliitikaga, et mõista, millist teavet võidakse töödelda ja kuidas seda kasutatakse."
+        },
+        "disclaimer": {
+            "heading": "11. Vastutuse välistamine",
+            "paragraph1": "Rakendust pakutakse õppeotstarbel <em>olemasoleval kujul</em> ja <em>vastavalt kättesaadavusele</em>.",
+            "paragraph2": "Kuigi rakenduse toimivuse ja turvalisuse tagamiseks võidakse teha mõistlikke jõupingutusi, ei taga me, et see:",
+            "item1": "on alati kättesaadav;",
+            "item2": "on vigade ja tõrgeteta;",
+            "item3": "säilitab kõik kasutajaandmed;",
+            "item4": "sobib mõneks konkreetseks otstarbeks; või",
+            "item5": "on vaba kõigist turvanõrkustest.",
+            "paragraph3": "Need tingimused ei välista õigusi ega kaitsemeetmeid, mida kohaldatava õiguse alusel ei saa õiguspäraselt välistada."
+        },
+        "liability": {
+            "heading": "12. Vastutuse piiramine",
+            "paragraph1": "Kohaldatava õigusega lubatud ulatuses ei vastuta projekti autorid kaudse ega kaasneva kahju eest, mis tuleneb sellele õpperakendusele tuginemisest, sealhulgas andmekao eest, mille põhjustavad arendus, testimine, lähtestamine või projekti lõpetamine.",
+            "paragraph2": "See piirang ei kehti juhul, kui vastutust ei saa õiguspäraselt välistada."
+        },
+        "termination": {
+            "heading": "13. Juurdepääsu peatamine või lõpetamine",
+            "paragraph1": "Juurdepääsu võidakse piirata või lõpetada, kui kasutaja:",
+            "item1": "rikub oluliselt neid tingimusi;",
+            "item2": "püüab kahjustada rakenduse turvalisust;",
+            "item3": "häirib teisi kasutajaid; või",
+            "item4": "kasutab rakendust ebaseaduslikult.",
+            "paragraph2": "Kogu teenus võidakse lõpetada ka pärast 42 projekti valmimist või hindamist."
+        },
+        "changes": {
+            "heading": "14. Muudatused",
+            "paragraph1": "Kuna projekti arendatakse aktiivselt, võidakse neid tingimusi uuendada rakenduse funktsioonide muutumisel.",
+            "paragraph2": "Selle dokumendi ülaosas olev kuupäev näitab viimase muudatuse aega."
+        },
+        "contact": {
+            "heading": "15. Kontakt",
+            "address1": "<strong>Transcenagochi</strong><br /> E-post: transcenagochi@proton.me",
+            "paragraph1": "Transcenagochi on õpilasprojekt, mis on loodud 42 õppekava raames, ega ole 42 ametlik teenus."
+        }
     }
 }
