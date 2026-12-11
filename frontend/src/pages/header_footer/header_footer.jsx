@@ -1,7 +1,10 @@
 import { Outlet, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+
 import './style.css';
 
 export default function HeaderFooter() {
+  const { t } = useTranslation();
   return (
     <div className="site-layout">
       <header className="site-header">
@@ -15,8 +18,8 @@ export default function HeaderFooter() {
       <footer className="site-footer">
         <span>© Transcengotchi</span>
         <nav aria-label="Legal">
-          <Link to="/privacy">Privacy Policy</Link>
-          <Link to="/terms">Terms of Service</Link>
+          <Link to="/privacy">{t('privacy.title')}</Link>
+          <Link to="/terms">{t('terms.title')}</Link>
         </nav>
       </footer>
     </div>
