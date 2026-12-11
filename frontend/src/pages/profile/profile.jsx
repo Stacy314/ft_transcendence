@@ -44,7 +44,7 @@ export default function Profile() {
                 if (!isCurrent) return;
 
                 if (!response.user) {
-                    setLoadError('profile.loginRequired');
+                    setLoadErrorKey('profile.loginRequired');
                     return;
                 }
 
@@ -94,8 +94,8 @@ export default function Profile() {
         const email = draftEmail.trim();
         const nextUsernameError = /^[a-zA-Z0-9_]{3,20}$/.test(username)
             ? ''
-            : 'Use 3–20 characters: letters, numbers, or underscores.';
-        const nextNameError = name === '' ? 'Please enter your name.' : '';
+            : 'profile.validation.usernameFormat';
+        const nextNameError = name === '' ? 'profile.validation.nameRequired' : '';
 
         setUsernameError(nextUsernameError);
         setNameError(nextNameError);
@@ -129,11 +129,11 @@ export default function Profile() {
 
         setAvatarError('');
         if (!['image/png', 'image/jpeg'].includes(file.type)) {
-            setAvatarError('Please choose a PNG or JPEG image.');
+            setAvatarError('profile.validation.avatarType');
             return;
         }
         if (file.size > 1024 * 1024) {
-            setAvatarError('Please choose an image smaller than 1MB.');
+            setAvatarError('profile.validation.avatarSize');
             return;
         }
 
@@ -216,7 +216,7 @@ export default function Profile() {
                                 <Button type="button" onClick={() => avatarInputRef.current?.click()}>
                                     {t('profile.chooseImage')}
                                 </Button>
-                                {avatarError && <p role="alert" className="text-sm text-error">{avatarError}</p>}
+                                {avatarError && <p role="alert" className="text-sm text-error">{t(avatarError)}</p>}
                                 {draftAvatar && (
                                     <div className="flex gap-2">
                                         <Button type="button" onClick={saveAvatarPreview}>{t('common.save')}</Button>
@@ -257,7 +257,7 @@ export default function Profile() {
                         aria-invalid={Boolean(usernameError)}
                         aria-describedby={usernameError ? 'username-error' : undefined}
                     />
-                    {usernameError && <p id="username-error" role="alert" className="col-start-2 text-sm text-error">{usernameError}</p>}
+                    {usernameError && <p id="username-error" role="alert" className="col-start-2 text-sm text-error">{t(usernameError)}</p>}
 
                     <label htmlFor="name" className="mb-2 block font-medium">{t('common.name')}</label>
                     <Input
@@ -268,7 +268,7 @@ export default function Profile() {
                         aria-invalid={Boolean(nameError)}
                         aria-describedby={nameError ? 'name-error' : undefined}
                     />
-                    {nameError && <p id="name-error" role="alert" className="col-start-2 text-sm text-error">{nameError}</p>}
+                    {nameError && <p id="name-error" role="alert" className="col-start-2 text-sm text-error">{t(nameError)}</p>}
 
                     <label htmlFor="email" className="mb-2 block font-medium">{t('common.email')}</label>
                     <Input

@@ -43,7 +43,7 @@
         "avatarAlt": "Profiilipilt",
         "avatarPreviewAlt": "Avatari eelvaade",
         "validation": {
-            "userNameFormat": "Kasutage 3–20 märki: tähti, numbreid või alakriipse.",
+            "usernameFormat": "Kasutage 3–20 märki: tähti, numbreid või alakriipse.",
             "nameRequired": "Palun sisestage oma nimi.",
             "avatarType": "Palun valige PNG või JPEG formaadis pilt.",
             "avatarSize": "Palun valige pilt, mis on väiksem kui 1MB."

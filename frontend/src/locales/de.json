@@ -43,7 +43,7 @@
         "avatarAlt": "Ihr Profilbild",
         "avatarPreviewAlt": "Avatar-Vorschau",
         "validation": {
-            "userNameFormat": "Verwenden Sie 3–20 Zeichen: Buchstaben (A–Z, a–z), Zahlen oder Unterstriche.",
+            "usernameFormat": "Verwenden Sie 3–20 Zeichen: Buchstaben (A–Z, a–z), Zahlen oder Unterstriche.",
             "nameRequired": "Bitte geben Sie Ihren Namen ein.",
             "avatarType": "Bitte wählen Sie ein Bild im PNG- oder JPEG-Format aus.",
             "avatarSize": "Bitte wählen Sie ein Bild aus, das kleiner als 1 MB ist."
