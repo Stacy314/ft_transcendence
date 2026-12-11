@@ -10,11 +10,18 @@
     "navigation": {
         "dashboard": "Dashboard",
         "profile": "Profile",
-        "signOut": "Sign out"
+        "signOut": "Log out"
     },
     "auth": {
-        "signIn": "Sign in",
+        "signIn": "Log in",
         "password": "Password",
+        "register": "Register",
+        "forgotPassword": {
+            "title": "Forgot your password?",
+            "resetLinkSent": "If the email exists, a reset link has been sent.",
+            "sendResetLink": "Send reset link",
+            "backToLogin": "Back to login"
+        },
         "validation": {
             "usernameRequired": "Please enter your username."
         }

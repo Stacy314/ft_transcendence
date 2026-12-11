@@ -8,6 +8,7 @@ import {
   validateLogin,
   validateRegister,
 } from './validation';
+import { useTranslation } from 'react-i18next';
 
 const EMPTY_FORM = {
   username: '',
@@ -55,6 +56,7 @@ function Field({
 }
 
 export default function Login({ initialMode = 'login' }) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const [mode, setMode] = useState(initialMode);
@@ -137,14 +139,14 @@ export default function Login({ initialMode = 'login' }) {
           className={isLogin ? 'active' : ''}
           onClick={() => switchMode('login')}
         >
-          Login
+          {t('auth.signIn')}
         </button>
         <button
           type="button"
           className={isLogin ? '' : 'active'}
           onClick={() => switchMode('register')}
         >
-          Register
+          {t('auth.register')}
         </button>
       </div>
 
@@ -200,7 +202,7 @@ export default function Login({ initialMode = 'login' }) {
 
       {isLogin && (
         <Link to="/forgot-password" className="login-forgot">
-          Forgot password?
+          {t('auth.forgotPassword.title')}
         </Link>
       )}
     </main>
