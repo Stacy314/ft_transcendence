@@ -1,3 +1,4 @@
+// Client-side validation for the login and register forms.
 // Keep these rules in sync with backend/app/models/user.rb:
 // the backend validates again, the frontend only gives faster feedback.
 export const USERNAME_MIN = 3;
@@ -6,8 +7,7 @@ export const USERNAME_PATTERN = /^[a-zA-Z0-9_]+$/;
 export const PASSWORD_MIN = 8;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Client-side validation returns { fieldName: 'message' } for invalid fields
-// and {} when all fields are valid.
+// Returns { fieldName: 'message' } for every invalid field; {} when all is fine.
 export function validateLogin({ username, password }) {
   const errors = {};
   if (!username.trim()) errors.username = 'Please enter your username.';
