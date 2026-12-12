@@ -18,6 +18,8 @@ services:
     volumes:
       - ./backend/db:/app/db
       - ./backend/app:/app/app
+      # Uploaded avatars now stay after rebuild
+      - backend_storage:/app/storage
     environment:
       PGHOST: db
       PGPASSWORD: ${POSTGRES_PASSWORD}
@@ -50,3 +52,4 @@ services:
 
 volumes:
   pgdata:
+  backend_storage:
