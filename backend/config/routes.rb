@@ -8,7 +8,11 @@ Rails.application.routes.draw do
     get "profile", to: "profiles#show"
     patch "profile", to: "profiles#update"
     delete "profile/avatar", to: "profiles#destroy_avatar"
+    get "users", to: "users#index"
     get "users/:id/avatar", to: "avatars#show", as: :user_avatar
+    # Last, and constrained to the username format, so it cannot swallow the
+    # avatar route above or any future /api/users/... path.
+    get "users/:username", to: "users#show", as: :user, constraints: { username: /[a-zA-Z0-9_]+/ }
     resource :pet, only: %i[show create] do
       patch :feed
       patch :play

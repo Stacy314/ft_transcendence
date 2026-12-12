@@ -18,4 +18,11 @@ class ApplicationController < ActionController::Base
     user.as_json(only: %i[id username email name])
         .merge("avatar_url" => user.avatar_url)
   end
+
+  # What anyone signed in may see about someone else.
+  # Email and telephone belong to the owner's own profile only.
+  def public_user_json(user)
+    user.as_json(only: %i[id username name created_at])
+        .merge("avatar_url" => user.avatar_url)
+  end
 end
