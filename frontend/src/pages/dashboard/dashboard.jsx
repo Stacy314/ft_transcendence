@@ -19,6 +19,7 @@ import { useCooldown } from '../../hooks/useCooldown';
 import { getApiError } from '../../services/api';
 import { usePetActionAnimation } from '../../hooks/usePetActionAnimation';
 import './style.css';
+import { useTranslation } from 'react-i18next';
 
 const PAGE_CLASSES =
   'dashboard-page grid w-[min(34rem,92vw)] min-w-0 self-center py-6';
@@ -37,6 +38,7 @@ const CARE_ACTIONS = [
 ];
 
 export default function Dashboard() {
+  const { t } = useTranslation();
   const { user } = useCurrentUser();
   const {
     data: gotchi,

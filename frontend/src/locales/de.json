@@ -41,9 +41,9 @@
         "message": "Nachricht",
         "send": "Senden"
     },
-    "profil": {
+    "profile": {
         "loginRequired": "Bitte melden Sie sich an, um Ihr Profil anzusehen.",
-        "editProfile": "Profil bearbeiten",
+        "edit": "Profil bearbeiten",
         "accountDetails": "Kontodaten",
         "changeAvatar": "Avatar ändern",
         "chooseImage": "Bild auswählen",

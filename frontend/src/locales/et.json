@@ -43,7 +43,7 @@
     },
     "profile": {
         "loginRequired": "Palun logige sisse, et oma profiili näha.",
-        "editProfile": "Muuda profiili",
+        "edit": "Muuda profiili",
         "accountDetails": "Kontoandmed",
         "changeAvatar": "Muuda avatari",
         "chooseImage": "Vali pilt",
