@@ -5,7 +5,8 @@
         "cancel": "Abbrechen",
         "username": "Benutzername",
         "name": "Name",
-        "email": "E-Mail-Adresse"
+        "email": "E-Mail-Adresse",
+        "account": "Konto"
     },
     "navigation": {
         "dashboard": "Dashboard",

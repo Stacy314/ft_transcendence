@@ -5,7 +5,8 @@
         "cancel": "Tühista",
         "username": "Kasutajanimi",
         "name": "Nimi",
-        "email": "E-post"
+        "email": "E-post",
+        "account": "Konto"
     },
     "navigation": {
         "dashboard": "Dashboard",

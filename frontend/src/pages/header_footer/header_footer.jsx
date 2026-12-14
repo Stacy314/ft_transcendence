@@ -32,14 +32,14 @@ export default function HeaderFooter() {
             aria-label="Account"
           >
             <Link className="ui-button-secondary no-underline" to="/profile">
-              Profile
+              {t('navigation.profile')}
             </Link>
             <Button
               variant="secondary"
               busy={logout.isPending}
               onClick={() => logout.mutate()}
             >
-              Logout
+              {t('navigation.signOut')}
             </Button>
           </nav>
         )}
