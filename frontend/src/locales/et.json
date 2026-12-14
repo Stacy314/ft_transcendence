@@ -60,6 +60,20 @@
             "avatarSize": "Palun valige pilt, mis on väiksem kui 1MB."
         }
     },
+    "dashboard": {
+        "loadingYourGotchi": "Gotchi laadimine…",
+        "yourGotchi": "Sinu Gotchi",
+        "hunger": "Nälg",
+        "health": "Tervis",
+        "energy": "Energia",
+        "feed": "Sööda",
+        "play": "Mängi",
+        "clean": "Pese",
+        "foodTime": "Söögiaeg.",
+        "playingWithBall": "Mängin palliga.",
+        "bubbleBath": "Vahuvann.",
+        "playArea": "Gotchi mänguala hubases toas"
+    },
     "privacy": {
         "title": "Privaatsuspoliitika",
         "lastUpdated": "Viimati uuendatud: <date>13.11.2026</date>",

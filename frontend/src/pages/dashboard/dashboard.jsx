@@ -26,15 +26,15 @@ const PAGE_CLASSES =
 const SCENE_ID = 'dashboard-gotchi-scene';
 
 const GOTCHI_STATS = [
-  { key: 'hunger', label: 'Hunger', color: '#f58b68' },
-  { key: 'health', label: 'Health', color: '#87c96b' },
-  { key: 'energy', label: 'Energy', color: '#7b9fed' },
+  { key: 'hunger', label: 'dashboard.hunger', color: '#f58b68' },
+  { key: 'health', label: 'dashboard.health', color: '#87c96b' },
+  { key: 'energy', label: 'dashboard.energy', color: '#7b9fed' },
 ];
 
 const CARE_ACTIONS = [
-  { type: 'feed', label: 'Feed', message: 'Food time.' },
-  { type: 'play', label: 'Play', message: 'Playing with a ball.' },
-  { type: 'clean', label: 'Clean', message: 'Bubble bath.' },
+  { type: 'feed', label: 'dashboard.feed', message: 'dashboard.foodTime' },
+  { type: 'play', label: 'dashboard.play', message: 'dashboard.playingWithBall' },
+  { type: 'clean', label: 'dashboard.clean', message: 'dashboard.bubbleBath' },
 ];
 
 export default function Dashboard() {
@@ -52,7 +52,7 @@ export default function Dashboard() {
   if (isPending) {
     return (
       <main>
-        <p role="status">Loading your Gotchi…</p>
+        <p role="status">{t('dashboard.loadingYourGotchi')}</p>
       </main>
     );
   }
@@ -79,6 +79,7 @@ export default function Dashboard() {
 }
 
 function DashboardContent({ gotchi }) {
+  const { t } = useTranslation();
   const { activeAction, playAction, finishAction } = usePetActionAnimation();
   const feed = useFeedPet();
   const play = usePlayWithPet();
@@ -109,7 +110,7 @@ function DashboardContent({ gotchi }) {
             className="dashboard-title px-6"
             id="dashboard-gotchi-name"
           >
-            {gotchi.name || 'Your Gotchi'}
+            {gotchi.name || t('dashboard.yourGotchi')}
           </PanelTitle>
         </header>
         <GotchiScene
@@ -132,14 +133,14 @@ function DashboardContent({ gotchi }) {
 
 function GotchiScene({ speciesId, activeAction, onActionComplete }) {
   const species = GOTCHIS.find((gotchiType) => gotchiType.id === speciesId);
-
+  const { t } = useTranslation();
   return (
     <Panel
       variant="inset"
       className="dashboard-scene relative aspect-16/10 w-full min-w-0 overflow-hidden"
       id={SCENE_ID}
       role="group"
-      aria-label="Gotchi play area in a cozy room"
+      aria-label={t('dashboard.playArea')}
     >
       <img
         className="pointer-events-none absolute inset-0 size-full object-cover"
@@ -175,10 +176,11 @@ function GotchiScene({ speciesId, activeAction, onActionComplete }) {
 }
 
 function GotchiStats({ gotchi }) {
+  const { t } = useTranslation();
   return (
     <div className="mx-2 grid grid-cols-3 gap-3 rounded-3xl bg-[#fff3da80] p-3">
       {GOTCHI_STATS.map(({ key, label, color }) => (
-        <StatBar key={key} label={label} value={gotchi[key]} color={color} />
+        <StatBar key={key} label={t(label)} value={gotchi[key]} color={color} />
       ))}
     </div>
   );
@@ -233,6 +235,7 @@ function GotchiCareActions({
   isPending,
   readyAt,
 }) {
+  const { t } = useTranslation();
   // Announce which care action is playing through a live region.
   const announcement = CARE_ACTIONS.find(
     (action) => action.type === activeActionType,
@@ -244,7 +247,7 @@ function GotchiCareActions({
         <CareButton
           key={type}
           type={type}
-          label={label}
+          label={t(label)}
           highlighted={activeActionType === type}
           isPending={isPending}
           readyAt={readyAt?.[type]}
@@ -252,7 +255,7 @@ function GotchiCareActions({
         />
       ))}
       <p className="sr-only" role="status" aria-atomic="true">
-        {announcement || ''}
+        {announcement ? t(announcement) : ''}
       </p>
     </div>
   );

@@ -60,6 +60,20 @@
             "avatarSize": "Please choose an image smaller than 1MB."
         }
     },
+    "dashboard": {
+        "loadingYourGotchi": "Loading your Gotchi…",
+        "yourGotchi": "Your Gotchi",
+        "hunger": "Hunger",
+        "health": "Health",
+        "energy": "Energy",
+        "feed": "Feed",
+        "play": "Play",
+        "clean": "Clean",
+        "foodTime": "Food time.",
+        "playingWithBall": "Playing with a ball.",
+        "bubbleBath": "Bubble bath.",
+        "playArea": "Gotchi play area in a cozy room"
+    },
     "privacy": {
         "title": "Privacy Policy",
         "lastUpdated": "Last updated: <date>13/11/2026</date>",

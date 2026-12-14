@@ -10,7 +10,7 @@ i18n
     )
     .use(initReactI18next)
     .init({
-        lng: 'en',
+        lng: 'et',
         fallbackLng: 'en',
         supportedLngs: ['en', 'de', 'uk', 'et'],
         load: 'languageOnly',

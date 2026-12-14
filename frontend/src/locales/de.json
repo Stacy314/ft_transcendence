@@ -60,6 +60,20 @@
             "avatarSize": "Bitte wählen Sie ein Bild aus, das kleiner als 1 MB ist."
         }
     },
+    "dashboard": {
+        "loadingYourGotchi": "Dein Gotchi wird geladen…",
+        "yourGotchi": "Dein Gotchi",
+        "hunger": "Hunger",
+        "health": "Gesundheit",
+        "energy": "Energie",
+        "feed": "Füttern",
+        "play": "Spielen",
+        "clean": "Waschen",
+        "foodTime": "Fütterungszeit.",
+        "playingWithBall": "Spielen mit einem Ball.",
+        "bubbleBath": "Schaumbad.",
+        "playArea": "Gotchi-Spielbereich in einem gemütlichen Zimmer"
+    },
     "privacy": {
         "title": "Datenschutzerklärung",
         "lastUpdated": "Zuletzt aktualisiert: <date>13.11.2026</date>",
