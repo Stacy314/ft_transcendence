@@ -14,7 +14,6 @@ export const api = axios.create({
 });
 
 // ---------- CSRF ----------
-
 const SAFE_METHODS = ['get', 'head', 'options'];
 let csrfToken = null;
 let csrfRequest = null; // shared promise, so parallel requests fetch the token once
@@ -50,13 +49,11 @@ api.interceptors.request.use(async (config) => {
 });
 
 // ---------- 401 handling ----------
-
-// What to do when the session has expired. Defaults to a full page redirect;
-// the router can replace it with a soft navigate():
-//   setUnauthorizedHandler(() => navigate('/login', { replace: true }))
 export const PUBLIC_PATHS = ['/', '/login', '/signup', '/privacy', '/terms'];
 const AUTH_ENDPOINTS = ['/auth/login', '/auth/signup', '/auth/logout', '/auth/me', '/csrf'];
 
+// Defaults to a full page redirect. AuthBootstrap replaces it with a router
+// navigation to /login and records the previous location.
 let onUnauthorized = () => {
   if (!PUBLIC_PATHS.includes(window.location.pathname)) {
     window.location.assign('/login');
@@ -95,21 +92,19 @@ api.interceptors.response.use(
     // session: GET /auth/me = "nobody is logged in", POST /auth/login =
     // "wrong username or password". The caller handles those itself.
     const isAuthEndpoint = AUTH_ENDPOINTS.includes(config?.url);
- 
+
     if (status === 401 && !isAuthEndpoint) {
       resetCsrfToken();
       useAuthStore.getState().clearUser();
       onUnauthorized();
     }
- 
+
     return Promise.reject(error);
   },
 );
 
 // ---------- Errors for the UI ----------
-
-// Turns any API error into something a form can show:
-//   { message: 'Invalid username or password', fields: { email: ['...'] } }
+// Turns an API error into { message, fields } for forms.
 export function getApiError(error) {
   const data = error?.response?.data;
   if (!error?.response) {

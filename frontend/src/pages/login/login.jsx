@@ -1,207 +1,145 @@
-import './style.css';
-import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { useLogin, useRegister } from '../../hooks/useAuthActions';
-import { getApiError } from '../../services/api';
-import {
-  serverFieldErrors,
-  validateLogin,
-  validateRegister,
-} from './validation';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import Button from '../../components/ui/Button.jsx';
+import FormError from '../../components/ui/FormError.jsx';
+import FormField from '../../components/ui/FormField.jsx';
+import Panel from '../../components/ui/Panel.jsx';
+import { useLoginForm } from './useLoginForm';
+import './style.css';
 
-const EMPTY_FORM = {
-  username: '',
-  email: '',
-  password: '',
-  passwordConfirmation: '',
-};
+function LoginModeSwitch({ isLogin, disabled, onSelectMode }) {
+  const { t } = useTranslation();
 
-// One field: label, input, and its error message (linked for screen readers)
-function Field({
-  id,
-  label,
-  type = 'text',
-  value,
-  onChange,
-  error,
-  hidden,
-  autoComplete,
-}) {
-  const errorId = `${id}-error`;
   return (
     <div
-      className={`login-field ${hidden ? 'login-field-hidden' : ''}`}
-      aria-hidden={hidden}
+      className="login-mode-switch relative z-1 grid grid-cols-[1fr_1fr] justify-self-start"
+      role="group"
+      aria-label="Authentication mode"
     >
-      <label htmlFor={id}>{label}</label>
-      <input
-        type={type}
-        id={id}
-        name={id}
-        value={value}
-        onChange={onChange}
-        disabled={hidden}
-        autoComplete={autoComplete}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? errorId : undefined}
-      />
-      {error && (
-        <p id={errorId} className="login-error">
-          {error}
-        </p>
-      )}
+      <Button
+        variant="tab"
+        aria-pressed={isLogin}
+        disabled={disabled}
+        onClick={() => onSelectMode('login')}
+      >
+        {t('auth.signIn')}
+      </Button>
+      <Button
+        variant="tab"
+        aria-pressed={!isLogin}
+        disabled={disabled}
+        onClick={() => onSelectMode('register')}
+      >
+        {t('auth.register')}
+      </Button>
     </div>
   );
 }
 
-export default function Login({ initialMode = 'login' }) {
+// Both modes share the same form state. Registration-only fields stay hidden during login.
+function LoginFormFields({ isLogin, form, fieldErrors, readOnly, onChange }) {
   const { t } = useTranslation();
+
   function translateError(error) {
     return error?.key ? t(error.key, error.values) : error;
   }
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [mode, setMode] = useState(initialMode);
-  const [form, setForm] = useState(EMPTY_FORM);
-  const [errors, setErrors] = useState({});
-  const [formError, setFormError] = useState('');
-  const isLogin = mode === 'login';
-
-  const loginMutation = useLogin();
-  const registerMutation = useRegister();
-  const isPending = loginMutation.isPending || registerMutation.isPending;
-
-  function switchMode(nextMode) {
-    setMode(nextMode);
-    setErrors({});
-    setFormError('');
-  }
-
-  // Updates one field and hides its old error as soon as the user edits it
-  function handleChange(event) {
-    const field = event.target.name;
-    setForm((prev) => ({ ...prev, [field]: event.target.value }));
-    setErrors((prev) => ({ ...prev, [field]: undefined }));
-    setFormError('');
-  }
-
-  function showServerError(error) {
-    const { message, fields } = getApiError(error);
-    const fieldErrors = serverFieldErrors(fields);
-    setErrors(fieldErrors);
-    // A general message only when no field shows the problem itself
-    setFormError(Object.keys(fieldErrors).length ? '' : message);
-  }
-
-  function handleSubmit(event) {
-    event.preventDefault();
-    const clientErrors = isLogin ? validateLogin(form) : validateRegister(form);
-    setErrors(clientErrors);
-    setFormError('');
-    if (Object.keys(clientErrors).length > 0) return; // nothing is sent
-
-    if (isLogin) {
-      loginMutation.mutate(
-        { username: form.username.trim(), password: form.password },
-        {
-          // Back to the page that sent the user here (expired session), else dashboard
-          onSuccess: () => {
-            const from = location.state?.from;
-            navigate(from ? `${from.pathname}${from.search || ''}${from.hash || ''}` : '/dashboard', {
-              replace: true,
-            });
-          },
-          onError: showServerError,
-        },
-      );
-    } else {
-      registerMutation.mutate(
-        {
-          username: form.username.trim(),
-          email: form.email.trim(),
-          password: form.password,
-          passwordConfirmation: form.passwordConfirmation,
-        },
-        {
-          onSuccess: () => navigate('/gotchi-selection', { replace: true }),
-          onError: showServerError,
-        },
-      );
-    }
-  }
-
-  let submitLabel = isLogin ? t('auth.signIn') : t('auth.register');
-  if (isPending) submitLabel = isLogin ? t('auth.loggingIn') : t('auth.creatingAccount');
 
   return (
-    <main className={`login-page ${mode}`}>
-      <div className="login-buttons">
-        <button
-          type="button"
-          className={isLogin ? 'active' : ''}
-          onClick={() => switchMode('login')}
-        >
-          {t('auth.signIn')}
-        </button>
-        <button
-          type="button"
-          className={isLogin ? '' : 'active'}
-          onClick={() => switchMode('register')}
-        >
-          {t('auth.register')}
-        </button>
-      </div>
+    <>
+      <FormField
+        id="username"
+        label={`${t('common.username')}:`}
+        value={form.username}
+        onChange={onChange}
+        error={translateError(fieldErrors.username)}
+        readOnly={readOnly}
+        autoComplete="username"
+      />
+      <FormField
+        id="email"
+        label={`${t('common.email')}:`}
+        type="email"
+        value={form.email}
+        onChange={onChange}
+        error={translateError(fieldErrors.email)}
+        readOnly={readOnly}
+        hidden={isLogin}
+        autoComplete="email"
+      />
+      <FormField
+        id="password"
+        label={`${t('auth.password')}:`}
+        type="password"
+        value={form.password}
+        onChange={onChange}
+        error={translateError(fieldErrors.password)}
+        readOnly={readOnly}
+        autoComplete={isLogin ? 'current-password' : 'new-password'}
+      />
+      <FormField
+        id="passwordConfirmation"
+        label={`${t('auth.confirmPassword')}:`}
+        type="password"
+        value={form.passwordConfirmation}
+        onChange={onChange}
+        error={translateError(fieldErrors.passwordConfirmation)}
+        readOnly={readOnly}
+        hidden={isLogin}
+        autoComplete="new-password"
+      />
+    </>
+  );
+}
 
-      <form className="login-form" onSubmit={handleSubmit} noValidate>
-        <Field
-          id="username"
-          label={`${t('common.username')}:`}
-          value={form.username}
-          onChange={handleChange}
-          error={translateError(errors.username)}
-          autoComplete="username"
-        />
-        <Field
-          id="email"
-          label={`${t('common.email')}:`}
-          type="email"
-          value={form.email}
-          onChange={handleChange}
-          error={translateError(errors.email)}
-          hidden={isLogin}
-          autoComplete="email"
-        />
-        <Field
-          id="password"
-          label={`${t('auth.password')}:`}
-          type="password"
-          value={form.password}
-          onChange={handleChange}
-          error={translateError(errors.password)}
-          autoComplete={isLogin ? 'current-password' : 'new-password'}
-        />
-        <Field
-          id="passwordConfirmation"
-          label={`${t('auth.confirmPassword')}:`}
-          type="password"
-          value={form.passwordConfirmation}
-          onChange={handleChange}
-          error={translateError(errors.passwordConfirmation)}
-          hidden={isLogin}
-          autoComplete="new-password"
+function getSubmitLabel(isLogin, isPending, t) {
+  if (isLogin) return isPending ? t('auth.loggingIn') : t('auth.signIn');
+
+  return isPending ? t('auth.creatingAccount') : t('auth.register');
+}
+
+export default function Login({ initialMode = 'login' }) {
+  const { t } = useTranslation();
+  // The form hook handles validation so field errors render beside their inputs.
+  const {
+    isLogin,
+    form,
+    fieldErrors,
+    formError,
+    isPending,
+    selectMode,
+    updateField,
+    submitForm,
+  } = useLoginForm(initialMode);
+
+  return (
+    <main className="login-page">
+      <LoginModeSwitch
+        isLogin={isLogin}
+        disabled={isPending}
+        onSelectMode={selectMode}
+      />
+
+      <Panel
+        as="form"
+        variant="tabbed"
+        className="login-form"
+        onSubmit={submitForm}
+        noValidate
+      >
+        <LoginFormFields
+          isLogin={isLogin}
+          form={form}
+          fieldErrors={fieldErrors}
+          readOnly={isPending}
+          onChange={updateField}
         />
 
-        {formError && (
-          <p className="login-alert" role="alert">
-            {formError}
-          </p>
-        )}
+        {formError && <FormError>{formError}</FormError>}
 
-        <button type="submit" disabled={isPending}>
-          {submitLabel}
-        </button>
-      </form>
+        <Button type="submit" busy={isPending}>
+          {getSubmitLabel(isLogin, isPending, t)}
+        </Button>
+      </Panel>
 
       {isLogin && (
         <Link to="/forgot-password" className="login-forgot">

@@ -6,6 +6,7 @@ import AppRoutes from './routes.jsx';
 import './global_styles.css';
 import './i18n';
 
+// Keep one query cache above the router so pages share fetched session and pet data.
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>

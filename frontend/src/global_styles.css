@@ -1,6 +1,7 @@
 
 @import "tailwindcss";
 
+/* Tailwind uses these tokens to generate classes such as bg-primary and text-muted. */
 @theme {
   /* page and containers */
   --color-page: #ecd19c;
@@ -39,6 +40,8 @@
 }
 
 :root {
+  --panel-background: #e1b671;
+
   font-family: Inter, system-ui, sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -63,7 +66,12 @@ body {
   image-rendering: pixelated;
 }
 
-button {
-  cursor: pointer;
+@layer base {
+  #root {
+    @apply min-h-screen w-full;
+  }
 
+  button {
+    cursor: pointer;
+  }
 }

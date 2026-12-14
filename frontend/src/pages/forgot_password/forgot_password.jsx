@@ -1,12 +1,16 @@
-import '../login/style.css';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Button from '../../components/ui/Button.jsx';
+import FormField from '../../components/ui/FormField.jsx';
+import Panel from '../../components/ui/Panel.jsx';
+import '../login/style.css';
 import { useTranslation } from 'react-i18next';
 
 export default function ForgotPassword() {
   const { t } = useTranslation();
   const [sent, setSent] = useState(false);
 
+  // This placeholder shows confirmation locally. No reset request is sent.
   function handleSubmit(event) {
     event.preventDefault();
     setSent(true);
@@ -14,21 +18,23 @@ export default function ForgotPassword() {
 
   return (
     <main className="login-page">
-      <form className="login-form forgot-form" onSubmit={handleSubmit}>
+      <Panel as="form" className="login-form" onSubmit={handleSubmit}>
         <h1>{t('auth.forgotPassword.title')}</h1>
+
         {sent ? (
           <p>{t('auth.forgotPassword.resetLinkSent')}</p>
         ) : (
           <>
-            <div className="login-field">
-              <label htmlFor="email">{t('common.email')}:</label>
-              <input type="email" id="email" name="email" required />
-            </div>
-            <button type="submit">{t('auth.forgotPassword.sendResetLink')}</button>
+
+          <FormField type="email" id="email" label={t('common.email')} required />
+            <Button type="submit">{t('auth.forgotPassword.sendResetLink')}</Button>
           </>
         )}
-        <Link to="/" className="login-forgot">{t('auth.forgotPassword.backToLogin')}</Link>
-      </form>
+        <Link to="/" className="login-forgot">
+          {t('auth.forgotPassword.backToLogin')}
+        </Link>
+      </Panel>
+
     </main>
   );
 }
