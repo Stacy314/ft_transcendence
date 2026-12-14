@@ -19,7 +19,7 @@ export default function HeaderFooter() {
       <header className="flex w-full flex-wrap items-center justify-between gap-4 bg-(--panel-background) px-8 py-4">
         <Link to="/" className="max-w-full" aria-label="Transcengochi – Home">
           <img
-            className="block h-auto w-[300px] max-w-full"
+            className="block h-auto w-75 max-w-full"
             src={logo}
             alt="Transcengochi"
             width="390"
