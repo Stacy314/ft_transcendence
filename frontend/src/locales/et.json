@@ -40,7 +40,27 @@
     },
     "chat": {
         "message": "Sõnum",
-        "send": "Saada"
+        "send": "Saada",
+        "unread": "lugemata",
+        "online": "Võrgus",
+        "offline": "Pole võrgus",
+        "searchByUsername": "Otsi kasutajanime järgi",
+        "noUsersFound": "Kasutajat ei leitud.",
+        "channels": "Kanalid",
+        "chooseChannel": "Vali kanal",
+        "open": "Ava vestlus",
+        "chat": "Vestlus",
+        "findUser": "Otsi kasutajat",
+        "privateMessages": "Privaatsõnumid",
+        "collapse": "Ahenda vestlus",
+        "global": "Üldine",
+        "messageTo": "Sõnum vestlusesse {{name}}",
+        "unreadCount_one": "{{count}} lugemata sõnum",
+        "unreadCount_other": "{{count}} lugemata sõnumit",
+        "threadMessages": "Sõnumid vestluses {{name}}",
+        "noMessagesYet": "Sõnumeid pole veel.",
+        "startConversation": "Alusta vestlust kasutajaga {{name}}.",
+        "newMessages": "Uued sõnumid"
     },
     "profile": {
         "loginRequired": "Palun logige sisse, et oma profiili näha.",

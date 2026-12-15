@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const messageTimeFormatter = new Intl.DateTimeFormat(undefined, {
   hour: '2-digit',
@@ -148,6 +149,10 @@ export default function ChatThread({
   positions,
   markRead,
 }) {
+  const { t } = useTranslation();
+  const threadLabel = thread.labelKey
+    ? t(thread.labelKey)
+    : thread.label;
   const { messageListRef, rememberScrollPosition, scrollToLatestMessage } =
     useThreadScroll(open, thread, positions);
   const hasUnreadBelow = useUnreadMessages(
@@ -163,15 +168,15 @@ export default function ChatThread({
         className="chat-log"
         ref={messageListRef}
         role="region"
-        aria-label={thread.label + ' messages'}
+        aria-label={t('chat.threadMessages', { name: threadLabel })}
         tabIndex={0}
         onScroll={rememberScrollPosition}
       >
         {!thread.messages.length && (
           <p>
             {thread.type === 'channel'
-              ? 'No messages yet.'
-              : 'Start your conversation with ' + thread.label + '.'}
+              ? t('chat.noMessagesYet')
+              : t('chat.startConversation', { name: threadLabel })}
           </p>
         )}
 
@@ -186,7 +191,7 @@ export default function ChatThread({
 
       {hasUnreadBelow && (
         <button className="chat-jump" onClick={scrollToLatestMessage}>
-          New messages ↓
+          {t('chat.newMessages')} ↓
         </button>
       )}
     </div>

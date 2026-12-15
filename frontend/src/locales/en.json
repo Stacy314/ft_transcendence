@@ -40,7 +40,27 @@
     },
     "chat": {
         "message": "Message",
-        "send": "Send"
+        "send": "Send",
+        "unread": "unread",
+        "online": "Online",
+        "offline": "Offline",
+        "searchByUsername": "Search by username",
+        "noUsersFound": "No users found.",
+        "channels": "Channels",
+        "chooseChannel": "Choose a channel",
+        "open": "Open chat",
+        "chat": "Chat",
+        "findUser": "Find a user",
+        "privateMessages": "Private messages",
+        "collapse": "Collapse chat",
+        "global": "Global",
+        "messageTo": "Message to {{name}}",
+        "unreadCount_one": "{{count}} unread message",
+        "unreadCount_other": "{{count}} unread messages",
+        "threadMessages": "Messages in {{name}}",
+        "noMessagesYet": "No messages yet.",
+        "startConversation": "Start your conversation with {{name}}.",
+        "newMessages": "New messages"
     },
     "profile": {
         "loginRequired": "Please log in to view your profile.",

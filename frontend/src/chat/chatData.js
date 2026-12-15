@@ -25,7 +25,7 @@ export function loadChat(account) {
 
   return {
     users: { self: currentUser },
-    threads: [{ id: 'global', type: 'channel', label: 'Global', messages: [] }],
+    threads: [{ id: 'global', type: 'channel', label: 'Global', labelKey: 'chat.global', messages: [] }],
   };
 }
 
