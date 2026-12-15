@@ -95,6 +95,18 @@
         "bubbleBath": "Bubble bath.",
         "playArea": "Gotchi play area in a cozy room"
     },
+    "gotchiSelection": {
+        "chooseYourGotchi": "Choose your Gotchi",
+        "saving": "Saving…",
+        "confirm": "Confirm",
+        "carousel": "Gotchi selection",
+        "previous": "Previous gotchi",
+        "next": "Next gotchi"
+    },
+    "gotchis": {
+        "cat-1": "Cat 1",
+        "cat-2": "Cat 2"
+    },
     "privacy": {
         "title": "Privacy Policy",
         "lastUpdated": "Last updated: <date>13/11/2026</date>",

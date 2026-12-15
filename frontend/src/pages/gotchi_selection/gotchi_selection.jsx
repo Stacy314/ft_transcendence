@@ -11,6 +11,7 @@ import { GOTCHIS } from '../../constants/gotchis';
 import { useCreatePet, usePet } from '../../hooks/usePet';
 import { getApiError } from '../../services/api';
 import './style.css';
+import { useTranslation } from 'react-i18next';
 
 export default function GotchiSelection() {
   const petQuery = usePet();
@@ -51,6 +52,7 @@ function GotchiSelectionForm() {
   }
 
   function handleSubmit(event) {
+    const { t } = useTranslation();
     event.preventDefault();
     if (!canSubmit) return;
 
@@ -65,7 +67,7 @@ function GotchiSelectionForm() {
       aria-labelledby="gotchi-selection-title"
     >
       <PanelTitle id="gotchi-selection-title" className="gotchi-title">
-        Choose your Gotchi
+        {t('gotchiSelection.chooseYourGotchi')}
       </PanelTitle>
       <form className="gotchi-form" onSubmit={handleSubmit}>
         <GotchiCarousel
@@ -88,7 +90,7 @@ function GotchiSelectionForm() {
           <FormError className="rounded-2xl">{errorMessage}</FormError>
         )}
         <Button type="submit" className="px-0" disabled={!canSubmit}>
-          {isSaving ? 'Saving…' : 'Confirm'}
+          {isSaving ? t('gotchiSelection.saving') : t('gotchiSelection.confirm')}
         </Button>
       </form>
     </Panel>
@@ -96,12 +98,16 @@ function GotchiSelectionForm() {
 }
 
 function GotchiCarousel({ gotchi, position, disabled, onStep }) {
+  const { t } = useTranslation();
+  const gotchiLabel = t(`gotchis.${gotchi.id}`, {
+    defaultValue: gotchi.label,
+  })
   return (
-    <div className="gotchi-carousel" role="group" aria-label="Gotchi selection">
+    <div className="gotchi-carousel" role="group" aria-label={t('gotchiSelection.carousel')}>
       <Button
         variant="round"
         className="gotchi-arrow"
-        aria-label="Previous gotchi"
+        aria-label={t('gotchiSelection.previous')}
         disabled={disabled}
         onClick={() => onStep(-1)}
       >
@@ -112,14 +118,14 @@ function GotchiCarousel({ gotchi, position, disabled, onStep }) {
           {gotchi.image ? (
             <CatSprite
               image={gotchi.image}
-              label={gotchi.label}
+              label={gotchiLabel}
               species={gotchi.id}
             />
           ) : (
             <span className="gotchi-placeholder">?</span>
           )}
         </span>
-        <span>{gotchi.label}</span>
+        <span>{gotchiLabel}</span>
         <span className="gotchi-count">
           {position} / {GOTCHIS.length}
         </span>
@@ -127,7 +133,7 @@ function GotchiCarousel({ gotchi, position, disabled, onStep }) {
       <Button
         variant="round"
         className="gotchi-arrow"
-        aria-label="Next gotchi"
+        aria-label={t('gotchiSelection.next')}
         disabled={disabled}
         onClick={() => onStep(1)}
       >

@@ -95,6 +95,15 @@
         "bubbleBath": "Vahuvann.",
         "playArea": "Gotchi mänguala hubases toas"
     },
+    "gotchiSelection": {
+        "carousel": "Gotchi valik",
+        "previous": "Eelmine Gotchi",
+        "next": "Järgmine Gotchi"
+    },
+    "gotchis": {
+        "cat-1": "Kass 1",
+        "cat-2": "Kass 2"
+    },
     "privacy": {
         "title": "Privaatsuspoliitika",
         "lastUpdated": "Viimati uuendatud: <date>13.11.2026</date>",

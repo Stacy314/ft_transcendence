@@ -95,6 +95,15 @@
         "bubbleBath": "Schaumbad.",
         "playArea": "Gotchi-Spielbereich in einem gemütlichen Zimmer"
     },
+    "gotchiSelection": {
+        "carousel": "Gotchi-Auswahl",
+        "previous": "Vorheriger Gotchi",
+        "next": "Nächster Gotchi"
+    },
+    "gotchis": {
+        "cat-1": "Katze 1",
+        "cat-2": "Katze 2"
+    },
     "privacy": {
         "title": "Datenschutzerklärung",
         "lastUpdated": "Zuletzt aktualisiert: <date>13.11.2026</date>",
