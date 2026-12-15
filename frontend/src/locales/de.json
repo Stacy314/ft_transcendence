@@ -3,15 +3,29 @@
         "save": "Speichern",
         "saving": "Wird gespeichert…",
         "cancel": "Abbrechen",
+        "loading": "Wird geladen...",
         "username": "Benutzername",
         "name": "Name",
         "email": "E-Mail-Adresse",
-        "account": "Konto"
+        "account": "Konto",
+        "tryAgain": "Erneut versuchen",
+        "closeDialog": "Dialog schließen",
+        "dismissNotification": "Benachrichtigung schließen"
+    },
+    "headerFooter": {
+        "home": "Transcengochi – Startseite",
+        "account": "Konto",
+        "legal": "Rechtliche Informationen"
     },
     "navigation": {
         "dashboard": "Dashboard",
         "profile": "Profil",
         "signOut": "Abmelden"
+    },
+    "notFound": {
+        "title": "404 – Seite nicht gefunden",
+        "message": "Die gesuchte Seite existiert nicht.",
+        "backToLogin": "Zurück zur Anmeldung"
     },
     "auth": {
         "signIn": "Anmelden",
@@ -20,6 +34,10 @@
         "register": "Registrieren",
         "loggingIn": "Anmeldung läuft…",
         "creatingAccount": "Konto wird erstellt…",
+        "checkingSession": "Sitzung wird überprüft…",
+        "checking": "Überprüfung läuft…",
+        "sessionVerificationFailed": "Deine Sitzung konnte nicht überprüft werden. Bitte versuche es erneut.",
+        "authMode": "Authentifizierungsmodus",
         "forgotPassword": {
             "title": "Passwort vergessen?",
             "resetLinkSent": "Falls ein Konto mit dieser E-Mail-Adresse existiert, wurde ein Link zum Zurücksetzen des Passworts gesendet.",
@@ -98,7 +116,10 @@
     "gotchiSelection": {
         "carousel": "Gotchi-Auswahl",
         "previous": "Vorheriger Gotchi",
-        "next": "Nächster Gotchi"
+        "next": "Nächster Gotchi",
+        "name": "Name:",
+        "confirm": "Bestätigen",
+        "chooseYourGotchi": "Wähle deinen Gotchi"
     },
     "gotchis": {
         "cat-1": "Katze 1",

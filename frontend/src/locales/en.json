@@ -3,15 +3,29 @@
         "save": "Save",
         "saving": "Saving...",
         "cancel": "Cancel",
+        "loading": "Loading...",
         "username": "Username",
         "name": "Name",
         "email": "Email",
-        "account": "Account"
+        "account": "Account",
+        "tryAgain": "Try again",
+        "closeDialog": "Close dialog",
+        "dismissNotification": "Dismiss Notification"
+    },
+    "headerFooter": {
+        "home": "Transcengochi – Home",
+        "account": "Account",
+        "legal": "Legal information"
     },
     "navigation": {
         "dashboard": "Dashboard",
         "profile": "Profile",
         "signOut": "Log out"
+    },
+    "notFound": {
+        "title": "404 – Page not found",
+        "message": "The page you’re looking for does not exist.",
+        "backToLogin": "Back to login"
     },
     "auth": {
         "signIn": "Log in",
@@ -20,6 +34,10 @@
         "register": "Register",
         "loggingIn": "Logging in...",
         "creatingAccount": "Creating account…",
+        "checkingSession": "Checking session…",
+        "checking": "Checking…",
+        "sessionVerificationFailed": "Could not verify your session. Please try again.",
+        "authMode": "Authentication mode",
         "forgotPassword": {
             "title": "Forgot your password?",
             "resetLinkSent": "If the email exists, a reset link has been sent.",
@@ -97,11 +115,11 @@
     },
     "gotchiSelection": {
         "chooseYourGotchi": "Choose your Gotchi",
-        "saving": "Saving…",
         "confirm": "Confirm",
         "carousel": "Gotchi selection",
         "previous": "Previous gotchi",
-        "next": "Next gotchi"
+        "next": "Next gotchi",
+        "name": "Name:"
     },
     "gotchis": {
         "cat-1": "Cat 1",

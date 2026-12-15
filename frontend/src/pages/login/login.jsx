@@ -14,7 +14,7 @@ function LoginModeSwitch({ isLogin, disabled, onSelectMode }) {
     <div
       className="login-mode-switch relative z-1 grid grid-cols-[1fr_1fr] justify-self-start"
       role="group"
-      aria-label="Authentication mode"
+      aria-label={t('auth.authMode')}
     >
       <Button
         variant="tab"

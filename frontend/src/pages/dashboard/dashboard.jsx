@@ -154,7 +154,7 @@ function GotchiScene({ speciesId, activeAction, onActionComplete }) {
           <CatSprite
             className="relative size-full object-contain [image-rendering:pixelated]"
             image={species.image}
-            label={species.label}
+            label={t(`gotchis.${species.id}`, { defaultValue: species.label })}
             species={species.id}
           />
         ) : (

@@ -3,15 +3,29 @@
         "save": "Salvesta",
         "saving": "Salvestan...",
         "cancel": "Tühista",
+        "loading": "Laadimine…",
         "username": "Kasutajanimi",
         "name": "Nimi",
         "email": "E-post",
-        "account": "Konto"
+        "account": "Konto",
+        "tryAgain": "Proovi uuesti",
+        "closeDialog": "Sulge dialoogiaken",
+        "dismissNotification": "Sulge teavitus"
+    },
+    "headerFooter": {
+        "home": "Transcengochi – Avaleht",
+        "account": "Konto",
+        "legal": "Õiguslik teave"
     },
     "navigation": {
         "dashboard": "Dashboard",
         "profile": "Profiil",
         "signOut": "Logi välja"
+    },
+    "notFound": {
+        "title": "404 – Lehte ei leitud",
+        "message": "Otsitud lehte ei ole olemas.",
+        "backToLogin": "Tagasi sisselogimise juurde"
     },
     "auth": {
         "signIn": "Logi sisse",
@@ -20,6 +34,10 @@
         "register": "Registreeru",
         "loggingIn": "Sisselogimine…",
         "creatingAccount": "Konto loomine…",
+        "checkingSession": "Seansi kontrollimine…",
+        "checking": "Kontrollimine…",
+        "sessionVerificationFailed": "Seanssi ei õnnestunud kontrollida. Palun proovi uuesti.",
+        "authMode": "Autentimisviis",
         "forgotPassword": {
             "title": "Unustasid salasõna?",
             "resetLinkSent": "Kui selle e-posti aadressiga konto on olemas, on parooli lähtestamise link saadetud.",
@@ -98,7 +116,10 @@
     "gotchiSelection": {
         "carousel": "Gotchi valik",
         "previous": "Eelmine Gotchi",
-        "next": "Järgmine Gotchi"
+        "next": "Järgmine Gotchi",
+        "name": "Nimi:",
+        "confirm": "Kinnita",
+        "chooseYourGotchi": "Vali oma Gotchi"
     },
     "gotchis": {
         "cat-1": "Kass 1",

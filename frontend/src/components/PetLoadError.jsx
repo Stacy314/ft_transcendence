@@ -1,11 +1,13 @@
 import { getApiError } from '../services/api';
+import { useTranslation } from 'react-i18next';
 
 export default function PetLoadError({ error, isRetrying, onRetry }) {
+  const { t } = useTranslation();
   return (
     <>
       <p role="alert">{getApiError(error).message}</p>
       <button type="button" disabled={isRetrying} onClick={() => onRetry()}>
-        Try again
+        {t('common.tryAgain')}
       </button>
     </>
   );

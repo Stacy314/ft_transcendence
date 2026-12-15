@@ -17,7 +17,7 @@ export default function HeaderFooter() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="flex w-full flex-wrap items-center justify-between gap-4 bg-(--panel-background) px-8 py-4">
-        <Link to="/" className="max-w-full" aria-label="Transcengochi – Home">
+        <Link to="/" className="max-w-full" aria-label={t('headerFooter.home')}>
           <img
             className="block h-auto w-75 max-w-full"
             src={logo}
@@ -29,7 +29,7 @@ export default function HeaderFooter() {
         {isLoggedIn && (
           <nav
             className="flex flex-wrap items-center gap-3"
-            aria-label="Account"
+            aria-label={t('headerFooter.account')}
           >
             <Link className="ui-button-secondary no-underline" to="/profile">
               {t('navigation.profile')}
@@ -57,7 +57,7 @@ export default function HeaderFooter() {
       <footer className="flex items-center justify-between gap-4 bg-(--panel-background) px-8 py-4">
         <span>© Transcengotchi</span>
 
-        <nav className="flex gap-4" aria-label="Legal">
+        <nav className="flex gap-4" aria-label={t('headerFooter.legal')}>
           <Link to="/privacy" className="underline">
             {t('privacy.title')}
           </Link>

@@ -10,13 +10,15 @@ import ForgotPassword from './pages/forgot_password/forgot_password.jsx';
 import Profile from './pages/profile/profile.jsx';
 import PrivacyPolicy from './pages/privacy_policy/privacy_policy.jsx';
 import TermsOfService from './pages/terms_of_service/terms_of_service.jsx';
+import { useTranslation } from 'react-i18next';
 
 function NotFound() {
+  const { t } = useTranslation();
   return (
     <main>
-      <h1>404 - Site not found</h1>
-      <p>The called site does not exist.</p>
-      <Link to="/">Back to Login</Link>
+      <h1>{t('notFound.title')}</h1>
+      <p>{t('notFound.message')}</p>
+      <Link to="/">{t('notFound.backToLogin')}</Link>
     </main>
   );
 }

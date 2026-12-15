@@ -14,9 +14,10 @@ import './style.css';
 import { useTranslation } from 'react-i18next';
 
 export default function GotchiSelection() {
+  const { t } = useTranslation();
   const petQuery = usePet();
 
-  if (petQuery.isPending) return <p role="status">Loading…</p>;
+  if (petQuery.isPending) return <p role="status">{t('common.loading')}</p>;
   if (petQuery.isLoadingError) {
     return (
       <Panel as="main" variant="arched" className="gotchi-page">
@@ -36,6 +37,7 @@ export default function GotchiSelection() {
 }
 
 function GotchiSelectionForm() {
+  const { t } = useTranslation();
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [name, setName] = useState('');
   const { mutate: createPet, error, isPending: isSaving } = useCreatePet();
@@ -52,7 +54,6 @@ function GotchiSelectionForm() {
   }
 
   function handleSubmit(event) {
-    const { t } = useTranslation();
     event.preventDefault();
     if (!canSubmit) return;
 
@@ -78,7 +79,7 @@ function GotchiSelectionForm() {
         />
         <FormField
           id="gotchi-name"
-          label="Name:"
+          label={t('gotchiSelection.name')}
           maxLength={20}
           disabled={isSaving}
           value={name}
@@ -90,7 +91,7 @@ function GotchiSelectionForm() {
           <FormError className="rounded-2xl">{errorMessage}</FormError>
         )}
         <Button type="submit" className="px-0" disabled={!canSubmit}>
-          {isSaving ? t('gotchiSelection.saving') : t('gotchiSelection.confirm')}
+          {isSaving ? t('common.saving') : t('gotchiSelection.confirm')}
         </Button>
       </form>
     </Panel>
