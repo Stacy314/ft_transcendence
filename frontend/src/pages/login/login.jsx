@@ -134,7 +134,7 @@ export default function Login({ initialMode = 'login' }) {
           onChange={updateField}
         />
 
-        {formError && <FormError>{formError}</FormError>}
+        {formError && <FormError>{t(formError)}</FormError>}
 
         <Button type="submit" busy={isPending}>
           {getSubmitLabel(isLogin, isPending, t)}

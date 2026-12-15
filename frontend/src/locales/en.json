@@ -12,6 +12,11 @@
         "closeDialog": "Close dialog",
         "dismissNotification": "Dismiss Notification"
     },
+    "errors": {
+        "connection": "Cannot reach the server. Check your connection.",
+        "invalidFields": "Please fix the highlighted fields.",
+        "generic": "Something went wrong. Please try again."
+    },
     "headerFooter": {
         "home": "Transcengochi – Home",
         "account": "Account",

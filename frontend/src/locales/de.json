@@ -12,6 +12,11 @@
         "closeDialog": "Dialog schließen",
         "dismissNotification": "Benachrichtigung schließen"
     },
+    "errors": {
+        "connection": "Der Server ist nicht erreichbar. Überprüfe deine Internetverbindung.",
+        "invalidFields": "Bitte korrigiere die markierten Felder.",
+        "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+    },
     "headerFooter": {
         "home": "Transcengochi – Startseite",
         "account": "Konto",

@@ -107,16 +107,17 @@ api.interceptors.response.use(
 // Turns an API error into { message, fields } for forms.
 export function getApiError(error) {
   const data = error?.response?.data;
+
   if (!error?.response) {
     return {
-      message: 'Cannot reach the server. Check your connection.',
+      message: 'errors.connection',
       fields: {},
     };
   }
   if (data && typeof data === 'object') {
     if (data.errors && typeof data.errors === 'object') {
       return {
-        message: 'Please fix the highlighted fields.',
+        message: 'errors.invalidFields',
         fields: data.errors,
       };
     }
@@ -124,5 +125,5 @@ export function getApiError(error) {
       return { message: data.error, fields: {} };
     }
   }
-  return { message: 'Something went wrong. Please try again.', fields: {} };
+  return { message: 'errors.generic', fields: {} };
 }

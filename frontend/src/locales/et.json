@@ -12,6 +12,11 @@
         "closeDialog": "Sulge dialoogiaken",
         "dismissNotification": "Sulge teavitus"
     },
+    "errors": {
+        "connection": "Serveriga ei saa ühendust. Kontrolli oma internetiühendust.",
+        "invalidFields": "Palun paranda esiletõstetud väljad.",
+        "generic": "Midagi läks valesti. Palun proovi uuesti."
+    },
     "headerFooter": {
         "home": "Transcengochi – Avaleht",
         "account": "Konto",

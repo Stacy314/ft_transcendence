@@ -5,7 +5,7 @@ export default function PetLoadError({ error, isRetrying, onRetry }) {
   const { t } = useTranslation();
   return (
     <>
-      <p role="alert">{getApiError(error).message}</p>
+      <p role="alert">{t(getApiError(error).message)}</p>
       <button type="button" disabled={isRetrying} onClick={() => onRetry()}>
         {t('common.tryAgain')}
       </button>

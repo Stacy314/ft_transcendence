@@ -1,5 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import { apiRequest } from '../../api/client.js';
+import { useRef, useState } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { ME_KEY, useCurrentUser, setCurrentUser } from '../../hooks/useMe';
+import { getApiError } from '../../services/api';
+import { updateProfile } from '../../services/profile';
 import { useTranslation } from 'react-i18next';
 import avatarPlaceholder from '../../assets/pastel_avatar_2.png';
 import Avatar from '../../components/ui/Avatar.jsx';
@@ -12,58 +15,32 @@ import Toast from '../../components/ui/Toast.jsx';
 
 export default function Profile() {
     const { t } = useTranslation();
-    const [user, setUser] = useState(null);
-    const [isLoading, setIsLoading] = useState(true);
-    const [loadErrorKey, setLoadErrorKey] = useState('');
-    const [loadError, setLoadError] = useState('');
+    const { user, isLoading } = useCurrentUser();
+    const queryClient = useQueryClient();
+    const save = useMutation({
+        mutationFn: updateProfile,
+        onSuccess(updatedUser) {
+            if (queryClient.getQueryData(ME_KEY)?.id === updatedUser.id) {
+                setCurrentUser(queryClient, updatedUser);
+            }
+        },
+    });
+    const isSaving = save.isPending;
 
     const [isEditing, setIsEditing] = useState(false);
     const [draftUsername, setDraftUsername] = useState('');
     const [draftName, setDraftName] = useState('');
     const [draftEmail, setDraftEmail] = useState('');
-    const [isSaving, setIsSaving] = useState(false);
-    const [saveError, setSaveError] = useState('');
     const [usernameError, setUsernameError] = useState('');
     const [nameError, setNameError] = useState('');
     const [successMessage, setSuccessMessage] = useState('');
 
-    // The backend does not currently store avatar images, so this is a local preview only.
+    // Avatar changes are previewed locally.
     const [avatarSrc, setAvatarSrc] = useState(avatarPlaceholder);
     const [draftAvatar, setDraftAvatar] = useState(null);
     const [isAvatarEditing, setIsAvatarEditing] = useState(false);
     const [avatarError, setAvatarError] = useState('');
     const avatarInputRef = useRef(null);
-
-    useEffect(() => {
-        let isCurrent = true;
-
-        async function loadProfile() {
-            try {
-                const response = await apiRequest('/auth/me');
-
-                if (!isCurrent) return;
-
-                if (!response.user) {
-                    setLoadErrorKey('profile.loginRequired');
-                    return;
-                }
-
-                setUser(response.user);
-                setDraftUsername(response.user.username ?? '');
-                setDraftName(response.user.name ?? '');
-                setDraftEmail(response.user.email ?? '');
-            } catch (error) {
-                if (isCurrent) setLoadError(error.message);
-            } finally {
-                if (isCurrent) setIsLoading(false);
-            }
-        }
-
-        loadProfile();
-        return () => {
-            isCurrent = false;
-        };
-    }, []);
 
     function openEditForm() {
         setDraftUsername(user.username ?? '');
@@ -71,7 +48,7 @@ export default function Profile() {
         setDraftEmail(user.email ?? '');
         setUsernameError('');
         setNameError('');
-        setSaveError('');
+        save.reset();
         setSuccessMessage('');
         setIsEditing(true);
     }
@@ -82,12 +59,13 @@ export default function Profile() {
         setDraftEmail(user.email ?? '');
         setUsernameError('');
         setNameError('');
-        setSaveError('');
+        save.reset();
         setIsEditing(false);
     }
 
-    async function handleSave(event) {
+    function handleSave(event) {
         event.preventDefault();
+        if (isSaving) return;
 
         const username = draftUsername.trim();
         const name = draftName.trim();
@@ -99,28 +77,16 @@ export default function Profile() {
 
         setUsernameError(nextUsernameError);
         setNameError(nextNameError);
-        setSaveError('');
+        save.reset();
 
         if (nextUsernameError || nextNameError) return;
 
-        setIsSaving(true);
-        try {
-            const response = await apiRequest('/profile', {
-                method: 'PATCH',
-                body: { user: { username, name, email } },
-            });
-
-            setUser(response.user);
-            setDraftUsername(response.user.username ?? '');
-            setDraftName(response.user.name ?? '');
-            setDraftEmail(response.user.email ?? '');
-            setIsEditing(false);
-            setSuccessMessage('profile.updated');
-        } catch (error) {
-            setSaveError(error.message);
-        } finally {
-            setIsSaving(false);
-        }
+        save.mutate({ username, name, email }, {
+            onSuccess() {
+                setIsEditing(false);
+                setSuccessMessage('profile.updated');
+            },
+        });
     }
 
     function handleAvatarSelection(event) {
@@ -168,13 +134,11 @@ export default function Profile() {
         return <p role="status" className="p-6">{t('profile.loadingProfile')}</p>;
     }
 
-    if (loadErrorKey || loadError || !user) {
-        const message = loadErrorKey
-            ? t(loadErrorKey)
-            : loadError || t('profile.loadFailed');
-
-        return <p role="alert" className="p-6">{message}</p>;
+    if (!user) {
+        return <p role="alert" className="p-6">{t('profile.loginRequired')}</p>;
     }
+
+    const saveError = save.isError && profileErrorMessage(save.error, t);
 
     return (
         <main className="mx-auto w-full max-w-5xl p-6">
@@ -292,4 +256,10 @@ export default function Profile() {
             </Modal>
         </main>
     );
+}
+
+
+function profileErrorMessage(error, t) {
+    const { fields, message } = getApiError(error);
+    return Object.values(fields).flat().join('. ') || t(message, { defaultValue: message });
 }

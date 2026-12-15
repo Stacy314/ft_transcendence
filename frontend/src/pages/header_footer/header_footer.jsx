@@ -46,7 +46,7 @@ export default function HeaderFooter() {
       </header>
       {logout.isError && (
         <p className="m-0 px-8 py-3 text-[#842e22]" role="alert">
-          {getApiError(logout.error).message}
+          {t(getApiError(logout.error).message)}
         </p>
       )}
 

@@ -44,7 +44,7 @@ function GotchiSelectionForm() {
   const selectedGotchi = GOTCHIS[selectedIndex];
   const trimmedName = name.trim();
   const canSubmit = Boolean(trimmedName) && !isSaving;
-  const errorMessage = error && getCreationErrorMessage(error);
+  const errorMessage = error && getCreationErrorMessage(error, t);
 
   // Add the list length before taking the remainder so moving left from the first item wraps to the last.
   function moveSelection(step) {
@@ -145,7 +145,7 @@ function GotchiCarousel({ gotchi, position, disabled, onStep }) {
 }
 
 // Collect specific field validation messages when the API provides them.
-function getCreationErrorMessage(error) {
+function getCreationErrorMessage(error, t) {
   const { fields, message } = getApiError(error);
-  return Object.values(fields).flat().join('. ') || message;
+  return Object.values(fields).flat().join('. ') || t(message);
 }

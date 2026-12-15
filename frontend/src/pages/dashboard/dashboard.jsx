@@ -125,7 +125,7 @@ function DashboardContent({ gotchi }) {
           isPending={isPending}
           readyAt={gotchi.ready_at}
         />
-        {rejected && <p role="alert">{getApiError(rejected.error).message}</p>}
+        {rejected && <p role="alert">{t(getApiError(rejected.error).message)}</p>}
       </Panel>
     </main>
   );
