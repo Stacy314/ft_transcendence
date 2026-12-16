@@ -3,8 +3,8 @@
 # so running `rails db:seed` again never creates duplicates or re-hashes passwords.
 
 test_users = [
-  { username: "alice", email: "alice@example.com", password: "password123", name: "Alice Smith", telephone: "123-456-7890", avatar: "avatars/alice.png" },
-  { username: "bob",   email: "bob@example.com",   password: "password123", name: "Bob Johnson", telephone: "098-765-4321", avatar: "avatars/bob.png" }
+  { username: "alice", email: "alice@example.com", password: "password123", name: "Alice Smith", telephone: "123-456-7890" },
+  { username: "bob",   email: "bob@example.com",   password: "password123", name: "Bob Johnson", telephone: "098-765-4321" }
 ]
 
 test_users.each do |attrs|
@@ -13,7 +13,6 @@ test_users.each do |attrs|
     user.password = attrs[:password]
     user.name = attrs[:name]
     user.telephone = attrs[:telephone]
-    user.avatar = attrs[:avatar]
   end
 end
 
