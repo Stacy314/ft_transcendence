@@ -1,42 +1,36 @@
-import cat from '../assets/Cat1.png';
-
-let localMessageSequence = 0;
-
-// Derive the conversation ID from the peer so repeated searches open the same private conversation.
-export function privateThread(user) {
+// DOM data attributes and read tracking use string IDs.
+export function normalizeMessage(message, accountId, unread = false) {
   return {
-    id: 'dm-' + user.id,
-    type: 'private',
-    peerId: user.id,
-    label: user.username,
+    ...message,
+    id: String(message.id),
+    threadId: String(message.threadId),
+    senderId:
+      message.senderId === accountId ? 'self' : String(message.senderId),
+    unread: unread && message.senderId !== accountId,
+  };
+}
+
+// History, POST responses and broadcasts can all contain the same message.
+export function mergeMessages(current, incoming, limit = Infinity) {
+  const messages = new Map(current.map((message) => [message.id, message]));
+  for (const message of incoming) {
+    if (!messages.has(message.id)) messages.set(message.id, message);
+  }
+  return [...messages.values()]
+    .sort((a, b) => Number(a.id) - Number(b.id))
+    .slice(-limit);
+}
+
+export function conversationThread(conversation, accountId) {
+  const peer = conversation.participants?.find((user) => user.id !== accountId);
+  return {
+    id: String(conversation.id),
+    type: conversation.type === 'global' ? 'channel' : 'private',
+    peerId: peer ? String(peer.id) : undefined,
+    label:
+      peer?.username ||
+      (conversation.type === 'global' ? 'Global' : 'Private conversation'),
     messages: [],
-  };
-}
-
-// Start with the signed-in account and an empty Global channel until a chat service is connected.
-export function loadChat(account) {
-
-  const currentUser = {
-    id: 'self',
-    username: account.username,
-    avatar: cat,
-    online: true,
-  };
-
-  return {
-    users: { self: currentUser },
-    threads: [{ id: 'global', type: 'channel', label: 'Global', messages: [] }],
-  };
-}
-
-// Local messages start as read because the signed-in user sent them.
-export function outgoingMessage(threadId, text) {
-  return {
-    id: crypto.randomUUID?.() ?? String(++localMessageSequence),
-    threadId,
-    senderId: 'self',
-    text,
-    time: Date.now(),
-    unread: false,
+    loading: true,
   };
 }

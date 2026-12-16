@@ -123,7 +123,7 @@ function useUnreadMessages(open, thread, messageListRef, markRead) {
   return hasUnreadBelow;
 }
 
-function ChatMessage({ message, sender }) {
+function ChatMessage({ message, sender = { username: 'Unknown user' } }) {
   return (
     <article
       data-unread={message.unread ? message.id : undefined}
@@ -147,6 +147,7 @@ export default function ChatThread({
   users,
   positions,
   markRead,
+  onLoadOlder,
 }) {
   const { messageListRef, rememberScrollPosition, scrollToLatestMessage } =
     useThreadScroll(open, thread, positions);
@@ -167,7 +168,11 @@ export default function ChatThread({
         tabIndex={0}
         onScroll={rememberScrollPosition}
       >
-        {!thread.messages.length && (
+        {thread.loading && <p role="status">Loading messages…</p>}
+        {thread.nextBeforeId && (
+          <button onClick={onLoadOlder}>Load older messages</button>
+        )}
+        {!thread.loading && !thread.messages.length && (
           <p>
             {thread.type === 'channel'
               ? 'No messages yet.'
