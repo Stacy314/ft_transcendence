@@ -71,7 +71,8 @@ class ApiSessionsTest < ActionDispatch::IntegrationTest
     assert_response :created
     user = User.find_by!(username: signup_attributes[:username])
     expected = { "id" => user.id, "username" => user.username,
-                 "email" => user.email, "name" => user.name }
+                 "email" => user.email, "name" => user.name,
+                 "avatar_url" => "/api/users/#{user.id}/avatar" }
     assert_equal expected, response.parsed_body.fetch("user")
 
     delete "/api/auth/logout", as: :json
