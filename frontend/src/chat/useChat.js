@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { createConsumer } from '@rails/actioncable';
+import { acquireCable } from '../services/cable';
 import { api, getApiError } from '../services/api';
 import {
   createConversation,
@@ -180,30 +180,35 @@ export function useChat(account) {
     if (!conversationIds) return;
     let active = true;
     const controller = new AbortController();
-    const consumer = createConsumer('/cable');
+    const { consumer, release } = acquireCable(account.id);
+    const subscriptions = [];
     for (const id of conversationIds.split(',')) {
-      consumer.subscriptions.create(
-        { channel: 'ChatChannel', conversation_id: id },
-        {
-          connected() {
-            if (!active) return;
-            setConnectionStatus('connected');
-            // Merge history after confirmation to recover messages sent offline
-            // or between the initial HTTP request and the live subscription.
-            loadHistory(id, undefined, controller.signal);
+      subscriptions.push(
+        consumer.subscriptions.create(
+          { channel: 'ChatChannel', conversation_id: id },
+          {
+            connected() {
+              if (!active) return;
+              setConnectionStatus('connected');
+              // Merge history after confirmation to recover messages sent offline
+              // or between the initial HTTP request and the live subscription.
+              loadHistory(id, undefined, controller.signal);
+            },
+            received(event) {
+              if (active && event.type === 'message.created')
+                addMessages(id, [event.message], true);
+            },
+            disconnected() {
+              if (active) setConnectionStatus('reconnecting');
+            },
+            rejected() {
+              if (active)
+                setError(
+                  'Chat subscription was rejected. Please sign in again.',
+                );
+            },
           },
-          received(event) {
-            if (active && event.type === 'message.created')
-              addMessages(id, [event.message], true);
-          },
-          disconnected() {
-            if (active) setConnectionStatus('reconnecting');
-          },
-          rejected() {
-            if (active)
-              setError('Chat subscription was rejected. Please sign in again.');
-          },
-        },
+        ),
       );
       // History works even when the WebSocket is unavailable.
       loadHistory(id, undefined, controller.signal);
@@ -211,9 +216,10 @@ export function useChat(account) {
     return () => {
       active = false;
       controller.abort();
-      consumer.disconnect();
+      subscriptions.forEach((subscription) => subscription.unsubscribe());
+      release();
     };
-  }, [conversationIds, addMessages, loadHistory]);
+  }, [account.id, conversationIds, addMessages, loadHistory]);
 
   const markRead = useCallback((threadId, visibleMessageIds) => {
     setThreads((current) =>

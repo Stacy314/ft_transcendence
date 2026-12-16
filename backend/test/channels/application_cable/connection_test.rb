@@ -5,6 +5,13 @@ class ApplicationCable::ConnectionTest < ActionCable::Connection::TestCase
     user = User.create!(username: "cable_user", email: "cable@example.com", password: "secure-password")
     connect "/cable", session: { user_id: user.id }
     assert_equal user, connection.current_user
+    assert user.reload.online
+    assert_equal 1, user.presence_connections.count
+    connection.refresh_presence
+    assert_equal 1, user.presence_connections.count
+    disconnect
+    assert_not user.reload.online
+    assert_equal 0, user.presence_connections.count
   end
 
   test "connection rejects anonymous clients and ignores a supplied user id" do
