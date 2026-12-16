@@ -1,10 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-
-const messageTimeFormatter = new Intl.DateTimeFormat(undefined, {
-  hour: '2-digit',
-  minute: '2-digit',
-});
 
 function isScrolledToBottom(messageList) {
   const distanceFromBottom =
@@ -124,7 +119,7 @@ function useUnreadMessages(open, thread, messageListRef, markRead) {
   return hasUnreadBelow;
 }
 
-function ChatMessage({ message, sender }) {
+function ChatMessage({ message, sender, messageTimeFormatter }) {
   return (
     <article
       data-unread={message.unread ? message.id : undefined}
@@ -149,7 +144,15 @@ export default function ChatThread({
   positions,
   markRead,
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const messageTimeFormatter = useMemo(
+    () =>
+      new Intl.DateTimeFormat(i18n.resolvedLanguage, {
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
+    [i18n.resolvedLanguage],
+  );
   const threadLabel = thread.labelKey
     ? t(thread.labelKey)
     : thread.label;
@@ -185,6 +188,7 @@ export default function ChatThread({
             key={message.id}
             message={message}
             sender={users[message.senderId]}
+            messageTimeFormatter={messageTimeFormatter}
           />
         ))}
       </div>
