@@ -10,7 +10,8 @@
         "account": "Konto",
         "tryAgain": "Proovi uuesti",
         "closeDialog": "Sulge dialoogiaken",
-        "dismissNotification": "Sulge teavitus"
+        "dismissNotification": "Sulge teavitus",
+        "language": "Keel"
     },
     "errors": {
         "connection": "Serveriga ei saa ühendust. Kontrolli oma internetiühendust.",

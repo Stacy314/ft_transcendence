@@ -10,7 +10,8 @@
         "account": "Konto",
         "tryAgain": "Erneut versuchen",
         "closeDialog": "Dialog schließen",
-        "dismissNotification": "Benachrichtigung schließen"
+        "dismissNotification": "Benachrichtigung schließen",
+        "language": "Sprache"
     },
     "errors": {
         "connection": "Der Server ist nicht erreichbar. Überprüfe deine Internetverbindung.",

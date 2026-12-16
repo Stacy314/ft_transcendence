@@ -10,7 +10,8 @@
         "account": "Account",
         "tryAgain": "Try again",
         "closeDialog": "Close dialog",
-        "dismissNotification": "Dismiss Notification"
+        "dismissNotification": "Dismiss Notification",
+        "language": "Language"
     },
     "errors": {
         "connection": "Cannot reach the server. Check your connection.",

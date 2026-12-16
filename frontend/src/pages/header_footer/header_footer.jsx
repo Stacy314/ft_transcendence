@@ -6,6 +6,7 @@ import { useLogout } from '../../hooks/useAuthActions';
 import { useCurrentUser } from '../../hooks/useMe';
 import { getApiError } from '../../services/api';
 import { useTranslation } from 'react-i18next';
+import LanguageSelector from '../../components/LanguageSelector.jsx';
 
 // Nested routes render here inside the shared header and footer.
 export default function HeaderFooter() {
@@ -26,6 +27,7 @@ export default function HeaderFooter() {
             height="76"
           />
         </Link>
+
         {isLoggedIn && (
           <nav
             className="flex flex-wrap items-center gap-3"
@@ -54,10 +56,12 @@ export default function HeaderFooter() {
         <Outlet />
       </div>
 
-      <footer className="flex items-center justify-between gap-4 bg-(--panel-background) px-8 py-4">
-        <span>© Transcengotchi</span>
-
-        <nav className="flex gap-4" aria-label={t('headerFooter.legal')}>
+      <footer className="flex flex-wrap items-center justify-between gap-4 bg-(--panel-background) px-4 py-4 sm:px-8">
+        <div className="flex flex-wrap items-center gap-4">
+          <span>© Transcengotchi</span>
+          <LanguageSelector />
+        </div>
+        <nav className="flex flex-wrap gap-4" aria-label={t('headerFooter.legal')}>
           <Link to="/privacy" className="underline">
             {t('privacy.title')}
           </Link>
