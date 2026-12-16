@@ -10,7 +10,6 @@ import ForgotPassword from './pages/forgot_password/forgot_password.jsx';
 import Profile from './pages/profile/profile.jsx';
 import PrivacyPolicy from './pages/privacy_policy/privacy_policy.jsx';
 import TermsOfService from './pages/terms_of_service/terms_of_service.jsx';
-import Friends from './pages/friends/friends.jsx';
 
 function NotFound() {
   return (
@@ -22,7 +21,7 @@ function NotFound() {
   );
 }
 
-// "/" has no page of its own: send the user where they belong
+// "/" has no page of its own: send the user where they belong.
 function HomeRedirect() {
   const { isLoggedIn } = useCurrentUser();
   return <Navigate to={isLoggedIn ? '/dashboard' : '/login'} replace />;
@@ -44,7 +43,6 @@ export default function AppRoutes() {
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/gotchi-selection" element={<GotchiSelection />} />
               <Route path="/profile" element={<Profile />} />
-              <Route path="/friends" element={<Friends />} />
             </Route>
             <Route path="*" element={<NotFound />} />
           </Route>

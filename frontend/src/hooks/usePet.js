@@ -1,7 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCurrentUser } from './useMe';
-import { createPet, getPet, feedPet, playWithPet, cleanPet } from '../services/pets';
+import {
+  createPet,
+  getPet,
+  feedPet,
+  playWithPet,
+  cleanPet,
+} from '../services/pets';
 
+// Rails resolves /pet from the session cookie, so the frontend cache key includes the owner ID.
 const petKey = userId => ['pet', userId];
 
 export function usePet() {
@@ -18,7 +25,13 @@ export function useCreatePet() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: createPet,
-    onSuccess: pet => queryClient.setQueryData(petKey(pet.owner_id), pet),
+    onSuccess: async pet => {
+      const queryKey = petKey(pet.owner_id);
+      // An older read may still report that no Gotchi exists.
+      await queryClient.cancelQueries({ queryKey, exact: true });
+      // Both pet screens can read the created pet immediately from the shared cache.
+      queryClient.setQueryData(queryKey, pet);
+    },
     onError: error => {
       // Another tab may have completed selection in the meantime.
       if (error.response?.status === 409) {
@@ -34,6 +47,7 @@ function usePetAction(action, mutationFn) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn,
+    // Update the shared pet query so the dashboard shows the new stats and cooldowns.
     onSuccess: pet => queryClient.setQueryData(petKey(user?.id), pet),
     onError: error => {
       // A 429 means our countdown ran ahead: re-disable the button from retry_after.
@@ -43,7 +57,13 @@ function usePetAction(action, mutationFn) {
 
       queryClient.setQueryData(petKey(user?.id), pet =>
         pet
-          ? { ...pet, ready_at: { ...pet.ready_at, [action]: Date.now() + retryAfter * 1000 } }
+          ? {
+              ...pet,
+              ready_at: {
+                ...pet.ready_at,
+                [action]: Date.now() + retryAfter * 1000,
+              },
+            }
           : pet,
       );
     },

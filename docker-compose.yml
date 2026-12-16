@@ -13,13 +13,16 @@ services:
   backend:
     build: ./backend
     ports:
-      - "${BACKEND_PORT:-3001}:3000"
+      - "3000:3000"
     env_file: .env
     volumes:
       - ./backend/db:/app/db
       - ./backend/app:/app/app
+      # Uploaded avatars now stay after rebuild
+      - backend_storage:/app/storage
     environment:
       PGHOST: db
+      SOLID_QUEUE_IN_PUMA: "true"
       PGPASSWORD: ${POSTGRES_PASSWORD}
       # remove after nginx setup
       # Keep these overrides for local testing while the stack uses HTTP.
@@ -50,3 +53,4 @@ services:
 
 volumes:
   pgdata:
+  backend_storage:

@@ -4,6 +4,8 @@ COMPOSE = docker compose
 
 .DEFAULT_GOAL := all
 
+-include Makefile.local
+
 SERVICE ?=
 
 .PHONY: help build up down rebuild logs ps \
