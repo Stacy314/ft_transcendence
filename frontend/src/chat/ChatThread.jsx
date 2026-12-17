@@ -1,9 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-
-const messageTimeFormatter = new Intl.DateTimeFormat(undefined, {
-  hour: '2-digit',
-  minute: '2-digit',
-});
+import { useLayoutEffect, useRef, useState, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 function isScrolledToBottom(messageList) {
   const distanceFromBottom =
@@ -123,15 +119,17 @@ function useUnreadMessages(open, thread, messageListRef, markRead) {
   return hasUnreadBelow;
 }
 
-function ChatMessage({ message, sender = { username: 'Unknown user' } }) {
+function ChatMessage({ message, sender, messageTimeFormatter }) {
+  const { t } = useTranslation();
+
   return (
     <article
       data-unread={message.unread ? message.id : undefined}
       className={message.senderId === 'self' ? 'chat-own' : ''}
     >
-      <img src={sender.avatar} alt="" />
+      <img src={sender?.avatar} alt="" />
       <div>
-        <strong>{sender.username}</strong>{' '}
+        <strong>{sender?.username ?? t('chat.unknownUser')}</strong>{' '}
         <time dateTime={new Date(message.time).toISOString()}>
           {messageTimeFormatter.format(message.time)}
         </time>
@@ -149,6 +147,18 @@ export default function ChatThread({
   markRead,
   onLoadOlder,
 }) {
+  const { t, i18n } = useTranslation();
+  const messageTimeFormatter = useMemo(
+    () =>
+      new Intl.DateTimeFormat(i18n.resolvedLanguage, {
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
+    [i18n.resolvedLanguage],
+  );
+  const threadLabel = thread.labelKey
+    ? t(thread.labelKey)
+    : thread.label;
   const { messageListRef, rememberScrollPosition, scrollToLatestMessage } =
     useThreadScroll(open, thread, positions);
   const hasUnreadBelow = useUnreadMessages(
@@ -164,19 +174,19 @@ export default function ChatThread({
         className="chat-log"
         ref={messageListRef}
         role="region"
-        aria-label={thread.label + ' messages'}
+        aria-label={t('chat.threadMessages', { name: threadLabel })}
         tabIndex={0}
         onScroll={rememberScrollPosition}
       >
-        {thread.loading && <p role="status">Loading messages…</p>}
+        {thread.loading && <p role="status">{t('chat.loadingMessages')}</p>}
         {thread.nextBeforeId && (
-          <button onClick={onLoadOlder}>Load older messages</button>
+          <button onClick={onLoadOlder}>{t('chat.loadOlderMessages')}</button>
         )}
         {!thread.loading && !thread.messages.length && (
           <p>
             {thread.type === 'channel'
-              ? 'No messages yet.'
-              : 'Start your conversation with ' + thread.label + '.'}
+              ? t('chat.noMessagesYet')
+              : t('chat.startConversation', { name: threadLabel })}
           </p>
         )}
 
@@ -185,13 +195,14 @@ export default function ChatThread({
             key={message.id}
             message={message}
             sender={users[message.senderId]}
+            messageTimeFormatter={messageTimeFormatter}
           />
         ))}
       </div>
 
       {hasUnreadBelow && (
         <button className="chat-jump" onClick={scrollToLatestMessage}>
-          New messages ↓
+          {t('chat.newMessages')} ↓
         </button>
       )}
     </div>

@@ -6,6 +6,7 @@ import { usePresenceStore } from '../store/presenceStore';
 // Keep the sprite as a separate file so each icon can reference its symbol by name.
 import icons from './chat-icons.svg?no-inline';
 import './chat.css';
+import { useTranslation } from 'react-i18next'; 
 
 function Icon({ name, size = 16 }) {
   return (
@@ -16,20 +17,22 @@ function Icon({ name, size = 16 }) {
 }
 
 function UnreadCount({ unreadCount }) {
+  const { t } = useTranslation();
   return unreadCount > 0 ? (
-    <span className="chat-count" aria-label={unreadCount + ' unread'}>
+    <span className="chat-count" aria-label={t('chat.unreadCount', { count: unreadCount })}>
       {unreadCount}
     </span>
   ) : null;
 }
 
 function Status({ userId }) {
+  const { t } = useTranslation(); 
   const online = usePresenceStore(
     (state) => state.statuses[String(userId)]?.online,
   );
   return (
     <span className="chat-status" data-online={online}>
-      {online == null ? 'Status unavailable' : online ? 'Online' : 'Offline'}
+      {online == null ? t('chat.statusUnavailable') : online ? t('chat.online') : t('chat.offline')}
     </span>
   );
 }
@@ -48,6 +51,8 @@ function Person({ user, selected, unreadCount, onClick }) {
 }
 
 function UserSearch({ searchUsers, reportError, onOpenPrivate }) {
+
+  const { t } = useTranslation();
   const [isSearchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const searchButtonRef = useRef(null);
@@ -92,7 +97,7 @@ function UserSearch({ searchUsers, reportError, onOpenPrivate }) {
         onClick={() => (isSearchOpen ? closeSearch() : setSearchOpen(true))}
       >
         <Icon name="search" />
-        Find a user
+        {t('chat.findUser')}
       </button>
 
       {isSearchOpen && (
@@ -101,8 +106,8 @@ function UserSearch({ searchUsers, reportError, onOpenPrivate }) {
             autoFocus
             type="search"
             value={query}
-            aria-label="Search by username"
-            placeholder="Search by username"
+            aria-label={t('chat.searchByUsername')}
+            placeholder={t('chat.searchByUsername')}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === 'Escape') closeSearch();
@@ -120,9 +125,9 @@ function UserSearch({ searchUsers, reportError, onOpenPrivate }) {
             />
           ))}
           {isSearching ? (
-            <p role="status">Searching…</p>
+            <p role="status">{t('chat.searching')}</p>
           ) : (
-            !matchingUsers.length && <p role="status">No users found.</p>
+            !matchingUsers.length && <p role="status">{t('chat.noUsersFound')}</p>
           )}
         </div>
       )}
@@ -131,6 +136,7 @@ function UserSearch({ searchUsers, reportError, onOpenPrivate }) {
 }
 
 function ConversationDirectory({ chat, unreadCountsByThread }) {
+  const { t } = useTranslation();
   const channels = chat.threads.filter((thread) => thread.type === 'channel');
 
   const channelUnread = channels.reduce(
@@ -141,7 +147,7 @@ function ConversationDirectory({ chat, unreadCountsByThread }) {
   return (
     <div className="chat-directory">
       <label htmlFor="chat-channel">
-        Channels <UnreadCount unreadCount={channelUnread} />
+        {t('chat.channels')} <UnreadCount unreadCount={channelUnread} />
       </label>
       <div
         className={
@@ -156,20 +162,20 @@ function ConversationDirectory({ chat, unreadCountsByThread }) {
           onChange={(event) => chat.select(event.target.value)}
         >
           <option value="" disabled>
-            Choose a channel
+            {t('chat.chooseChannel')}
           </option>
           {channels.map((thread) => (
             <option key={thread.id} value={thread.id}>
-              {thread.label}
+              {thread.labelKey ? t(thread.labelKey) : thread.label}
               {unreadCountsByThread[thread.id]
-                ? ' (' + unreadCountsByThread[thread.id] + ' unread)'
+                ? ' (' + t('chat.unreadCount', { count: unreadCountsByThread[thread.id] }) + ')'
                 : ''}
             </option>
           ))}
         </select>
       </div>
 
-      <h3>Private Messages</h3>
+      <h3>{t('chat.privateMessages')}</h3>
       {chat.threads
         .filter((thread) => thread.type === 'private')
         .map((thread) => (
@@ -256,6 +262,7 @@ function MessageComposer({
 }) {
   // useChat keeps a draft for each thread. Switching conversations restores
   // that thread's unfinished text in the same input.
+  const { t } = useTranslation();
   return (
     <form
       onSubmit={(event) => {
@@ -269,8 +276,8 @@ function MessageComposer({
         readOnly={isSending}
         aria-busy={isSending || undefined}
         value={draftText}
-        aria-label={'Message ' + threadLabel}
-        placeholder={'Message ' + threadLabel + '…'}
+        aria-label={t('chat.messageTo', { name: threadLabel })}
+        placeholder={t('chat.messageTo', { name: threadLabel }) + '…'}
         onChange={(event) => onDraftChange(event.target.value)}
         onKeyDown={(event) => {
           // Shift+Enter inserts a line break. An input method may also use
@@ -288,24 +295,28 @@ function MessageComposer({
 
       <Button type="submit" disabled={!draftText.trim() || isSending}>
         <Icon name="plane" size={14} />
-        Send
+        {t('chat.send')}
       </Button>
     </form>
   );
 }
 
 export default function ChatSidebar({ account }) {
+  const { t } = useTranslation();
   const chat = useChat(account);
+  const errorMessage = chat.error
+    ? t(chat.error, { defaultValue: chat.error })
+    : '';
   const { open, toggle, openButtonRef, collapseButtonRef } =
     useSidebarVisibility(account.id);
   const { unreadCountsByThread, totalUnread } = getUnreadCounts(chat.threads);
   if (!chat.active)
     return (
-      <aside aria-label="Chat">
+      <aside aria-label={t('chat.chat')}>
         <p role={chat.error ? 'alert' : 'status'}>
-          {chat.error || 'Loading chat…'}
+          {errorMessage || t('chat.loadingChat')}
         </p>
-        {chat.error && <button onClick={chat.retry}>Retry chat</button>}
+        {chat.error && <button onClick={chat.retry}>{t('chat.retryChat')}</button>}
       </aside>
     );
   const peer = chat.users[chat.active.peerId];
@@ -317,7 +328,7 @@ export default function ChatSidebar({ account }) {
         ref={openButtonRef}
         hidden={open}
         className="chat-launcher"
-        aria-label={'Open chat, ' + totalUnread + ' unread'}
+        aria-label={t('chat.open') + ', ' + t('chat.unreadCount', { count: totalUnread })}
         aria-expanded={open}
         aria-controls="gotchi-chat"
         onClick={toggle}
@@ -330,16 +341,16 @@ export default function ChatSidebar({ account }) {
           hidden controls out of the keyboard tab order. */}
       <aside
         id="gotchi-chat"
-        aria-label="Chat"
+        aria-label={t('chat.chat')}
         className="chat-sidebar"
         inert={!open}
       >
         <header>
           <Icon name="chat" size={24} />
-          <h2>Chat</h2>
+          <h2>{t('chat.chat')}</h2>
           <button
             ref={collapseButtonRef}
-            aria-label="Collapse chat"
+            aria-label={t('chat.collapse')}
             aria-expanded={open}
             onClick={toggle}
           >
@@ -349,13 +360,13 @@ export default function ChatSidebar({ account }) {
 
         {chat.error && (
           <p role="alert">
-            {chat.error} <button onClick={chat.retry}>Retry</button>
+            {errorMessage} <button onClick={chat.retry}>{t('common.tryAgain')}</button>
           </p>
         )}
         <p role="status">
           {chat.connectionStatus === 'connected'
-            ? 'Live chat connected'
-            : 'Connecting live chat…'}
+            ? t('chat.connected')
+            : t('chat.connecting')}
         </p>
         <div className="chat-picker">
           <UserSearch
@@ -372,7 +383,7 @@ export default function ChatSidebar({ account }) {
         <h3 className="chat-title">
           {peer ? <img src={peer.avatar} alt="" /> : <Icon name="globe" />}
           {peer ? '@' : ''}
-          {chat.active.label}
+          {chat.active.labelKey ? t(chat.active.labelKey) : chat.active.label}
           {peer && <Status userId={peer.id} />}
         </h3>
         {/* Switching threads gives the message list fresh scroll observers.
@@ -388,7 +399,11 @@ export default function ChatSidebar({ account }) {
         />
 
         <MessageComposer
-          threadLabel={chat.active.label}
+          threadLabel={
+            chat.active.labelKey
+              ? t(chat.active.labelKey)
+              : chat.active.label
+          }
           draftText={chat.value}
           onDraftChange={chat.draft}
           onSend={chat.send}

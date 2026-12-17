@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { useAuthStore } from '../store/authStore';
+import i18n from '../i18n';
 
 // Shared HTTP client for every request to the Rails API.
 //
@@ -41,6 +42,8 @@ export function resetCsrfToken() {
 }
 
 api.interceptors.request.use(async (config) => {
+  config.headers['Accept-Language'] = i18n.resolvedLanguage || 'en';
+
   const method = (config.method || 'get').toLowerCase();
   if (!SAFE_METHODS.includes(method)) {
     config.headers['X-CSRF-Token'] = await getCsrfToken();
@@ -113,16 +116,17 @@ api.interceptors.response.use(
 //   { message: 'Invalid username or password', fields: { email: ['...'] } }
 export function getApiError(error) {
   const data = error?.response?.data;
+
   if (!error?.response) {
     return {
-      message: 'Cannot reach the server. Check your connection.',
+      message: 'errors.connection',
       fields: {},
     };
   }
   if (data && typeof data === 'object') {
     if (data.errors && typeof data.errors === 'object') {
       return {
-        message: 'Please fix the highlighted fields.',
+        message: 'errors.invalidFields',
         fields: data.errors,
       };
     }
@@ -130,5 +134,5 @@ export function getApiError(error) {
       return { message: data.error, fields: {} };
     }
   }
-  return { message: 'Something went wrong. Please try again.', fields: {} };
+  return { message: 'errors.generic', fields: {} };
 }

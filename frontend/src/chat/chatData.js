@@ -22,7 +22,10 @@ export function mergeMessages(current, incoming, limit = Infinity) {
 }
 
 export function conversationThread(conversation, accountId) {
-  const peer = conversation.participants?.find((user) => user.id !== accountId);
+  const peer = conversation.participants?.find(
+    (user) => user.id !== accountId
+  );
+
   return {
     id: String(conversation.id),
     type: conversation.type === 'global' ? 'channel' : 'private',
@@ -30,6 +33,12 @@ export function conversationThread(conversation, accountId) {
     label:
       peer?.username ||
       (conversation.type === 'global' ? 'Global' : 'Private conversation'),
+    labelKey:
+      conversation.type === 'global'
+        ? 'chat.global'
+        : peer?.username
+          ? undefined
+          : 'chat.privateConversation',
     messages: [],
     loading: true,
   };
