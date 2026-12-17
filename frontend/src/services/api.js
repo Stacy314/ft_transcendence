@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { useAuthStore } from '../store/authStore';
+import i18n from '../i18n';
 
 // Shared HTTP client for every request to the Rails API.
 //
@@ -41,6 +42,8 @@ export function resetCsrfToken() {
 }
 
 api.interceptors.request.use(async (config) => {
+  config.headers['Accept-Language'] = i18n.resolvedLanguage || 'en';
+
   const method = (config.method || 'get').toLowerCase();
   if (!SAFE_METHODS.includes(method)) {
     config.headers['X-CSRF-Token'] = await getCsrfToken();

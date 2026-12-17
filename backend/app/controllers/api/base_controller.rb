@@ -11,16 +11,16 @@ module Api
     private
 
     def require_user
-      render json: { errors: { base: ["Not authenticated"] } }, status: :unauthorized unless current_user
+      render json: { errors: { base: [I18n.t("api.errors.not_authenticated")] } }, status: :unauthorized unless current_user
     end
 
     def render_invalid_csrf(_exception)
-      render json: { errors: { base: ["Invalid CSRF token"] }, code: "invalid_csrf_token" },
+      render json: { errors: { base: [I18n.t("api.errors.invalid_csrf_token")] }, code: "invalid_csrf_token" },
              status: :unprocessable_entity
     end
 
     def render_not_found(exception)
-      render json: { errors: { base: [exception.message] } }, status: :not_found
+      render json: { errors: { base: [I18n.t("api.errors.not_found")] } }, status: :not_found
     end
 
     def render_unprocessable(exception)
@@ -28,12 +28,12 @@ module Api
     end
 
     def render_bad_request(exception)
-      render json: { errors: { base: [exception.message] } }, status: :bad_request
+      render json: { errors: { base: [I18n.t("api.errors.bad_request")] } }, status: :bad_request
     end
 
     def render_internal_error(exception)
       Rails.logger.error("#{exception.class}: #{exception.message}\n#{exception.backtrace&.first(10)&.join("\n")}")
-      message = Rails.env.local? ? exception.message : "Internal server error"
+      message = Rails.env.local? ? exception.message : I18n.t("api.errors.internal_server_error")
       render json: { errors: { base: [message] } }, status: :internal_server_error
     end
   end

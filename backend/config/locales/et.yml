@@ -1,0 +1,51 @@
+et:
+  api:
+    errors:
+      invalid_credentials: "Vale kasutajanimi või parool"
+      not_authenticated: "Kasutaja ei ole sisse logitud"
+      cooldown: "Tegevust ei saa veel korrata."
+      invalid_csrf_token: "Kehtetu CSRF-tõend"
+      not_found: "Soovitud ressurssi ei leitud."
+      bad_request: "Vigane päring."
+      internal_server_error: "Serveri sisemine viga"
+      already_has_gotchi: "Sul on juba Gotchi."
+      no_gotchi: "Sul ei ole veel Gotchit."
+  activerecord:
+    attributes:
+      user:
+        username: "Kasutajanimi"
+        email: "E-posti aadress"
+        password: "Parool"
+        password_confirmation: "Parooli kinnitus"
+        avatar: "Profiilipilt"
+      pet:
+        name: "Nimi"
+        species: "Liik"
+        owner: "Omanik"
+        health: "Tervis"
+        hunger: "Nälg"
+        energy: "Energia"
+    errors:
+      models:
+        user:
+          attributes:
+            username:
+              invalid: "lubatud on ainult ladina tähed, numbrid ja alakriipsud"
+            avatar:
+              too_large: "faili suurus võib olla kuni %{max_mb} MB"
+              unsupported_type: "vali PNG-, JPEG- või WebP-pilt"
+  errors:
+    format: "%{attribute} – %{message}"
+    messages:
+      blank: "väli ei tohi olla tühi"
+      required: "peab olema määratud"
+      taken: "juba kasutusel"
+      invalid: "vigane väärtus"
+      too_short: "minimaalne tähemärkide arv on %{count}"
+      too_long: "maksimaalne tähemärkide arv on %{count}"
+      password_too_long: "maksimaalne pikkus on %{count} baiti"
+      confirmation: "ei ühti parooliga"
+      inclusion: "vali väärtus loendist"
+      not_a_number: "sisesta arv"
+      greater_than_or_equal_to: "väärtus peab olema vähemalt %{count}"
+      less_than_or_equal_to: "väärtus võib olla kuni %{count}"

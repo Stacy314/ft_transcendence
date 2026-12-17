@@ -1,0 +1,51 @@
+de:
+  api:
+    errors:
+      invalid_credentials: "Benutzername oder Passwort falsch"
+      not_authenticated: "Du bist nicht angemeldet."
+      cooldown: "Bitte warte, bevor du diese Aktion wiederholst."
+      invalid_csrf_token: "Ungültiges CSRF-Token"
+      not_found: "Die angeforderte Ressource wurde nicht gefunden."
+      bad_request: "Ungültige Anfrage."
+      internal_server_error: "Interner Serverfehler"
+      already_has_gotchi: "Du hast bereits ein Gotchi."
+      no_gotchi: "Du hast noch kein Gotchi."
+  activerecord:
+    attributes:
+      user:
+        username: "Benutzername"
+        email: "E-Mail-Adresse"
+        password: "Passwort"
+        password_confirmation: "Passwortbestätigung"
+        avatar: "Profilbild"
+      pet:
+        name: "Name"
+        species: "Art"
+        owner: "Besitzer"
+        health: "Gesundheit"
+        hunger: "Hunger"
+        energy: "Energie"
+    errors:
+      models:
+        user:
+          attributes:
+            username:
+              invalid: "Nur Buchstaben (A–Z, a–z), Ziffern und Unterstriche sind erlaubt."
+            avatar:
+              too_large: "Die Datei darf höchstens %{max_mb} MB groß sein."
+              unsupported_type: "Wähle ein Bild im PNG-, JPEG- oder WebP-Format."
+  errors:
+    format: "%{attribute}: %{message}"
+    messages:
+      blank: "Bitte fülle dieses Feld aus."
+      required: "Angabe erforderlich."
+      taken: "Bereits vergeben."
+      invalid: "Ungültiger Wert."
+      too_short: "Mindestens %{count} Zeichen erforderlich."
+      too_long: "Höchstens %{count} Zeichen erlaubt."
+      password_too_long: "Höchstens %{count} Byte erlaubt."
+      confirmation: "Die Passwörter stimmen nicht überein."
+      inclusion: "Wähle einen Wert aus der Liste."
+      not_a_number: "Gib eine Zahl ein."
+      greater_than_or_equal_to: "Der Wert muss mindestens %{count} betragen."
+      less_than_or_equal_to: "Der Wert darf höchstens %{count} betragen."
