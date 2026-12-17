@@ -27,6 +27,9 @@ export default function HeaderFooter() {
             className="flex flex-wrap items-center gap-3"
             aria-label="Account"
           >
+            <Link className="ui-button-secondary no-underline" to="/friends">
+              Friends
+            </Link>
             <Link className="ui-button-secondary no-underline" to="/profile">
               Profile
             </Link>
