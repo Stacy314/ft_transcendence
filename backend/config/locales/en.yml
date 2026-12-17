@@ -39,8 +39,15 @@ en:
       internal_server_error: "Internal server error"
       already_has_gotchi: "You already have a Gotchi."
       no_gotchi: "You don't have a Gotchi yet."
+      self_conversation: "Cannot start a conversation with yourself"
   activerecord:
     attributes:
+      conversation:
+        kind: "Conversation type"
+      message:
+        sender: "Sender"
+        body: "Message"
+        conversation: "Conversation"
       user:
         username: "Username"
         email: "Email"
@@ -56,6 +63,14 @@ en:
         energy: "Energy"
     errors:
       models:
+        conversation:
+          attributes:
+            base:
+              invalid_participants: "Invalid conversation participants"
+        message:
+          attributes:
+            sender:
+              not_participant: "is not a participant"
         user:
           attributes:
             username:

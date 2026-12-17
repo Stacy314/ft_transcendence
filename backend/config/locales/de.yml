@@ -10,8 +10,15 @@ de:
       internal_server_error: "Interner Serverfehler"
       already_has_gotchi: "Du hast bereits ein Gotchi."
       no_gotchi: "Du hast noch kein Gotchi."
+      self_conversation: "Du kannst keine Unterhaltung mit dir selbst beginnen."
   activerecord:
     attributes:
+      conversation:
+        kind: "Art der Unterhaltung"
+      message:
+        sender: "Absender"
+        body: "Nachricht"
+        conversation: "Unterhaltung"
       user:
         username: "Benutzername"
         email: "E-Mail-Adresse"
@@ -27,6 +34,14 @@ de:
         energy: "Energie"
     errors:
       models:
+        conversation:
+          attributes:
+            base:
+              invalid_participants: "Die Teilnehmer dieser Unterhaltung sind ungültig."
+        message:
+          attributes:
+            sender:
+              not_participant: "Nimmt nicht an dieser Unterhaltung teil."
         user:
           attributes:
             username:

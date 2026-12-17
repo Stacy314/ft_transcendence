@@ -10,8 +10,15 @@ et:
       internal_server_error: "Serveri sisemine viga"
       already_has_gotchi: "Sul on juba Gotchi."
       no_gotchi: "Sul ei ole veel Gotchit."
+      self_conversation: "Sa ei saa iseendaga vestlust alustada."
   activerecord:
     attributes:
+      conversation:
+        kind: "Vestluse tüüp"
+      message:
+        sender: "Saatja"
+        body: "Sõnum"
+        conversation: "Vestlus"
       user:
         username: "Kasutajanimi"
         email: "E-posti aadress"
@@ -27,6 +34,14 @@ et:
         energy: "Energia"
     errors:
       models:
+        conversation:
+          attributes:
+            base:
+              invalid_participants: "Vestluse osalejad ei vasta nõuetele."
+        message:
+          attributes:
+            sender:
+              not_participant: "ei osale selles vestluses"
         user:
           attributes:
             username:

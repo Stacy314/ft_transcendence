@@ -10,8 +10,15 @@ uk:
       internal_server_error: "Внутрішня помилка сервера"
       already_has_gotchi: "У вас уже є Ґотчі."
       no_gotchi: "У вас ще немає Ґотчі."
+      self_conversation: "Ви не можете почати розмову із собою."
   activerecord:
     attributes:
+      conversation:
+        kind: "Тип розмови"
+      message:
+        sender: "Відправник"
+        body: "Повідомлення"
+        conversation: "Розмова"
       user:
         username: "Ім’я користувача"
         email: "Електронна адреса"
@@ -27,6 +34,14 @@ uk:
         energy: "Енергія"
     errors:
       models:
+        conversation:
+          attributes:
+            base:
+              invalid_participants: "Некоректний склад учасників розмови."
+        message:
+          attributes:
+            sender:
+              not_participant: "Не є учасником цієї розмови."
         user:
           attributes:
             username:
