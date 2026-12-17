@@ -11,6 +11,7 @@ import Profile from './pages/profile/profile.jsx';
 import PrivacyPolicy from './pages/privacy_policy/privacy_policy.jsx';
 import TermsOfService from './pages/terms_of_service/terms_of_service.jsx';
 import { useTranslation } from 'react-i18next';
+import Friends from './pages/friends/friends.jsx';
 
 function NotFound() {
   const { t } = useTranslation();
@@ -45,6 +46,7 @@ export default function AppRoutes() {
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/gotchi-selection" element={<GotchiSelection />} />
               <Route path="/profile" element={<Profile />} />
+              <Route path="/friends" element={<Friends />} />
             </Route>
             <Route path="*" element={<NotFound />} />
           </Route>

@@ -33,6 +33,9 @@ export default function HeaderFooter() {
             className="flex flex-wrap items-center gap-3"
             aria-label={t('headerFooter.account')}
           >
+            <Link className="ui-button-secondary no-underline" to="/friends">
+              Friends
+            </Link>
             <Link className="ui-button-secondary no-underline" to="/profile">
               {t('navigation.profile')}
             </Link>
