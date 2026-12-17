@@ -5,8 +5,11 @@ import { useMe, switchUser } from '../hooks/useMe';
 import { usePresence } from '../hooks/usePresence';
 import { PUBLIC_PATHS, setUnauthorizedHandler } from '../services/api';
 
-// Wraps the routes and checks the session on startup. It also registers the
-// router handler for expired sessions, so the redirect does not reload the page.
+// Wraps the routes. On app start it:
+//   1. asks the backend who is logged in (useMe), showing a loader meanwhile,
+//      so pages never flash "logged out" for a logged-in user;
+//   2. tells the API client how to react to an expired session (401):
+//      forget the user and go to /login without reloading the page.
 // Must be rendered inside the router (it uses useNavigate).
 export default function AuthBootstrap({ children }) {
   const { data: user, isPending } = useMe();

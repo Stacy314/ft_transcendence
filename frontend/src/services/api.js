@@ -49,6 +49,10 @@ api.interceptors.request.use(async (config) => {
 });
 
 // ---------- 401 handling ----------
+
+// What to do when the session has expired. Defaults to a full page redirect;
+// the router can replace it with a soft navigate():
+//   setUnauthorizedHandler(() => navigate('/login', { replace: true }))
 export const PUBLIC_PATHS = ['/', '/login', '/signup', '/privacy', '/terms'];
 const AUTH_ENDPOINTS = ['/auth/login', '/auth/signup', '/auth/logout', '/auth/me', '/csrf'];
 
@@ -104,7 +108,9 @@ api.interceptors.response.use(
 );
 
 // ---------- Errors for the UI ----------
-// Turns an API error into { message, fields } for forms.
+
+// Turns any API error into something a form can show:
+//   { message: 'Invalid username or password', fields: { email: ['...'] } }
 export function getApiError(error) {
   const data = error?.response?.data;
   if (!error?.response) {
