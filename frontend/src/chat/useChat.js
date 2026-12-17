@@ -286,8 +286,8 @@ export function useChat(account) {
 
   const searchUsers = useCallback(
     async (query, signal) => {
-      const { data } = await api.get('/chat/users', {
-        params: { q: query },
+      const { data } = await api.get('/users', {
+        params: { q: query.trim() },
         signal,
       });
       if (signal?.aborted || !mounted.current) return [];
