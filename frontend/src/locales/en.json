@@ -26,7 +26,8 @@
     "navigation": {
         "dashboard": "Dashboard",
         "profile": "Profile",
-        "signOut": "Log out"
+        "signOut": "Log out",
+        "loggingOut": "Logging out"
     },
     "notFound": {
         "title": "404 – Page not found",
@@ -66,6 +67,7 @@
         "message": "Message",
         "send": "Send",
         "unread": "unread",
+        "statusUnavailable": "Status unavailable",
         "online": "Online",
         "offline": "Offline",
         "searchByUsername": "Search by username",
@@ -84,7 +86,17 @@
         "threadMessages": "Messages in {{name}}",
         "noMessagesYet": "No messages yet.",
         "startConversation": "Start your conversation with {{name}}.",
-        "newMessages": "New messages"
+        "newMessages": "New messages",
+        "unknownUser": "Unknown user",
+        "loadingMessages": "Loading messages…",
+        "loadOlderMessages": "Load older messages",
+        "searching": "Searching…",
+        "loadingChat": "Loading chat...",
+        "retryChat": "Retry chat",
+        "connected": "Live chat connected",
+        "connecting": "Connecting live chat…",
+        "privateConversation": "Private conversation",
+        "subscriptionRejected": "Chat subscription was rejected. Please sign in again."
     },
     "profile": {
         "loginRequired": "Please log in to view your profile.",

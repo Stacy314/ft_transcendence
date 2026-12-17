@@ -40,8 +40,25 @@ export default function HeaderFooter() {
               variant="secondary"
               busy={logout.isPending}
               onClick={() => logout.mutate()}
+              aria-label={logout.isPending ? t('navigation.loggingOut') : t('navigation.signOut')}
+              title={logout.isPending ? t('navigation.loggingOut') : t('navigation.signOut')}
+              className="flex items-center gap-2"
             >
-              {t('navigation.signOut')}
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M10 17l5-5-5-5M15 12H3" />
+                <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" />
+              </svg>
+              {logout.isPending ? t('navigation.loggingOut') : t('navigation.signOut')}
             </Button>
           </nav>
         )}

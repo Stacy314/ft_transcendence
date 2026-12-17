@@ -26,7 +26,8 @@
     "navigation": {
         "dashboard": "Dashboard",
         "profile": "Profiil",
-        "signOut": "Logi välja"
+        "signOut": "Logi välja",
+        "loggingOut": "Väljalogimine"
     },
     "notFound": {
         "title": "404 – Lehte ei leitud",
@@ -66,6 +67,7 @@
         "message": "Sõnum",
         "send": "Saada",
         "unread": "lugemata",
+        "statusUnavailable": "Olek pole saadaval",
         "online": "Võrgus",
         "offline": "Pole võrgus",
         "searchByUsername": "Otsi kasutajanime järgi",
@@ -84,7 +86,17 @@
         "threadMessages": "Sõnumid vestluses {{name}}",
         "noMessagesYet": "Sõnumeid pole veel.",
         "startConversation": "Alusta vestlust kasutajaga {{name}}.",
-        "newMessages": "Uued sõnumid"
+        "newMessages": "Uued sõnumid",
+        "unknownUser": "Tundmatu kasutaja",
+        "loadingMessages": "Sõnumite laadimine…",
+        "loadOlderMessages": "Laadi vanemad sõnumid",
+        "searching": "Otsimine...",
+        "loadingChat": "Vestluse laadimine…",
+        "retryChat": "Proovi uuesti",
+        "connected": "Vestlus on ühendatud",
+        "connecting": "Vestluse ühendamine…",
+        "privateConversation": "Privaatvestlus",
+        "subscriptionRejected": "Vestlusega liitumine ebaõnnestus. Palun logi uuesti sisse."
     },
     "profile": {
         "loginRequired": "Palun logige sisse, et oma profiili näha.",

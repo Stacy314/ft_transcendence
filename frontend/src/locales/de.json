@@ -26,7 +26,8 @@
     "navigation": {
         "dashboard": "Dashboard",
         "profile": "Profil",
-        "signOut": "Abmelden"
+        "signOut": "Abmelden",
+        "loggingOut": "Abmeldung läuft"
     },
     "notFound": {
         "title": "404 – Seite nicht gefunden",
@@ -66,6 +67,7 @@
         "message": "Nachricht",
         "send": "Senden",
         "unread": "Ungelesen",
+        "statusUnavailable": "Status nicht verfügbar",
         "online": "Online",
         "offline": "Offline",
         "searchByUsername": "Nach Benutzernamen suchen",
@@ -84,7 +86,17 @@
         "threadMessages": "Nachrichten in {{name}}",
         "noMessagesYet": "Noch keine Nachrichten.",
         "startConversation": "Beginne eine Unterhaltung mit {{name}}.",
-        "newMessages": "Neue Nachrichten"
+        "newMessages": "Neue Nachrichten",
+        "unknownUser": "Unbekannter Benutzer",
+        "loadingMessages": "Nachrichten werden geladen…",
+        "loadOlderMessages": "Ältere Nachrichten laden",
+        "searching": "Suche läuft…",
+        "loadingChat": "Chat wird geladen…",
+        "retryChat": "Erneut versuchen",
+        "connected": "Live-Chat verbunden",
+        "connecting": "Verbindung zum Live-Chat wird hergestellt…",
+        "privateConversation": "Private Unterhaltung",
+        "subscriptionRejected": "Die Verbindung zum Chat wurde abgelehnt. Bitte melde dich erneut an."
     },
     "profile": {
         "loginRequired": "Bitte melden Sie sich an, um Ihr Profil anzusehen.",

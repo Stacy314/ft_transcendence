@@ -120,14 +120,16 @@ function useUnreadMessages(open, thread, messageListRef, markRead) {
 }
 
 function ChatMessage({ message, sender, messageTimeFormatter }) {
+  const { t } = useTranslation();
+
   return (
     <article
       data-unread={message.unread ? message.id : undefined}
       className={message.senderId === 'self' ? 'chat-own' : ''}
     >
-      <img src={sender.avatar} alt="" />
+      <img src={sender?.avatar} alt="" />
       <div>
-        <strong>{sender.username}</strong>{' '}
+        <strong>{sender?.username ?? t('chat.unknownUser')}</strong>{' '}
         <time dateTime={new Date(message.time).toISOString()}>
           {messageTimeFormatter.format(message.time)}
         </time>
@@ -143,6 +145,7 @@ export default function ChatThread({
   users,
   positions,
   markRead,
+  onLoadOlder,
 }) {
   const { t, i18n } = useTranslation();
   const messageTimeFormatter = useMemo(
@@ -175,7 +178,11 @@ export default function ChatThread({
         tabIndex={0}
         onScroll={rememberScrollPosition}
       >
-        {!thread.messages.length && (
+        {thread.loading && <p role="status">{t('chat.loadingMessages')}</p>}
+        {thread.nextBeforeId && (
+          <button onClick={onLoadOlder}>{t('chat.loadOlderMessages')}</button>
+        )}
+        {!thread.loading && !thread.messages.length && (
           <p>
             {thread.type === 'channel'
               ? t('chat.noMessagesYet')

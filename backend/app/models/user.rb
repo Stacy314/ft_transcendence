@@ -5,8 +5,10 @@ class User < ApplicationRecord
   has_secure_password
 
   has_many :pets, foreign_key: :owner_id, dependent: :destroy
+  has_many :presence_connections, dependent: :delete_all
   has_one_attached :avatar
 
+  after_update_commit :broadcast_presence, if: :saved_change_to_online?
   normalizes :email, with: ->(email) { email.strip.downcase }
 
   validates :username, presence: true,
@@ -28,6 +30,12 @@ class User < ApplicationRecord
   end
 
   private
+
+  def broadcast_presence
+    ActionCable.server.broadcast("presence", {
+      type: "presence.changed", user_id: id, online: online, version: presence_version
+    })
+  end
 
   # Only a new upload is checked. Clearing the avatar (user[avatar] = null, or
   # an empty file field) records a delete instead

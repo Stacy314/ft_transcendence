@@ -26,7 +26,8 @@
     "navigation": {
         "dashboard": "Панель керування",
         "profile": "Профіль",
-        "signOut": "Вийти"
+        "signOut": "Вийти",
+        "loggingOut": "Вихід із системи"
     },
     "notFound": {
         "title": "404 – Сторінку не знайдено",
@@ -66,6 +67,7 @@
         "message": "Повідомлення",
         "send": "Надіслати",
         "unread": "Непрочитане",
+        "statusUnavailable": "Статус недоступний",
         "online": "У мережі",
         "offline": "Поза мережею",
         "searchByUsername": "Пошук за іменем користувача",
@@ -86,7 +88,17 @@
         "threadMessages": "Повідомлення в чаті {{name}}",
         "noMessagesYet": "Повідомлень поки немає.",
         "startConversation": "Почніть розмову з користувачем {{name}}.",
-        "newMessages": "Нові повідомлення"
+        "newMessages": "Нові повідомлення",
+        "unknownUser": "Невідомий користувач",
+        "loadingMessages": "Завантаження повідомлень…",
+        "loadOlderMessages": "Завантажити старіші повідомлення",
+        "searching": "Пошук…",
+        "loadingChat": "Завантаження чату…",
+        "retryChat": "Спробувати ще раз",
+        "connected": "Чат підключено",
+        "connecting": "Підключення до чату…",
+        "privateConversation": "Приватна розмова",
+        "subscriptionRejected": "Запит на підключення до чату відхилено. Увійдіть знову."
     },
     "profile": {
         "loginRequired": "Будь ласка, увійдіть, щоб переглянути свій профіль.",

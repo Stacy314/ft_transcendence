@@ -2,14 +2,17 @@ import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { useMe, switchUser } from '../hooks/useMe';
+import { usePresence } from '../hooks/usePresence';
 import { PUBLIC_PATHS, setUnauthorizedHandler } from '../services/api';
 import { useTranslation } from 'react-i18next';
 // Wraps the routes and checks the session on startup. It also registers the
 // router handler for expired sessions, so the redirect does not reload the page.
 // Must be rendered inside the router (it uses useNavigate).
 export default function AuthBootstrap({ children }) {
+
   const { t } = useTranslation();
-  const { isPending } = useMe();
+  const { data: user, isPending } = useMe();
+  usePresence(user?.id);
   const navigate = useNavigate();
   const location = useLocation();
   const queryClient = useQueryClient();
