@@ -8,7 +8,6 @@ Rails.application.routes.draw do
     get "auth/me", to: "sessions#show"
     get "profile", to: "profiles#show"
     patch "profile", to: "profiles#update"
-    get "chat/users", to: "chat_users#index"
     resources :conversations, only: %i[index create] do
       resources :messages, only: %i[index create]
     end
