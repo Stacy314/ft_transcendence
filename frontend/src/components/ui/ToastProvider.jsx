@@ -1,0 +1,69 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Toast from './Toast.jsx';
+import { ToastContext } from '../../hooks/toastContext.js';
+
+const TOAST_DURATION = 5000;
+
+export default function ToastProvider({ children }) {
+  const [toasts, setToasts] = useState([]);
+  const nextId = useRef(0);
+  const timers = useRef(new Map());
+
+  const dismiss = useCallback((id) => {
+    window.clearTimeout(timers.current.get(id));
+    timers.current.delete(id);
+    setToasts((current) => current.filter((toast) => toast.id !== id));
+  }, []);
+
+  const notify = useCallback((message, type = 'info') => {
+    const id = ++nextId.current;
+    setToasts((current) => [...current, { id, message, type }]);
+    timers.current.set(
+      id,
+      window.setTimeout(() => {
+        timers.current.delete(id);
+        setToasts((current) => current.filter((toast) => toast.id !== id));
+      }, TOAST_DURATION),
+    );
+    return id;
+  }, []);
+
+  const notifyFriendRequest = useCallback(
+    (username) => notify(`New friend request from ${username || 'someone'}.`),
+    [notify],
+  );
+  const notifyNewMessage = useCallback(
+    (username) => notify(`New message from ${username || 'someone'}.`),
+    [notify],
+  );
+
+  useEffect(
+    () => () => {
+      timers.current.forEach((timer) => window.clearTimeout(timer));
+      timers.current.clear();
+    },
+    [],
+  );
+
+  return (
+    <ToastContext.Provider value={{ notify, notifyFriendRequest, notifyNewMessage }}>
+      {children}
+      <div
+        className="fixed bottom-4 right-4 z-50 flex w-[min(24rem,calc(100vw-2rem))] flex-col items-end gap-2"
+        aria-live="polite"
+        aria-relevant="additions"
+      >
+        {toasts.map((toast) => (
+          <Toast
+            key={toast.id}
+            stacked
+            type={toast.type}
+            onDismiss={() => dismiss(toast.id)}
+          >
+            {toast.message}
+          </Toast>
+        ))}
+      </div>
+    </ToastContext.Provider>
+  );
+}
