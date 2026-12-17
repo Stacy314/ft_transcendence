@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCurrentUser } from '../../hooks/useMe';
-import { api, getApiError } from '../../services/api';
+import { apiRequest } from '../../api/client';
 import './style.css';
 
 const USERNAME_PATTERN = /^[a-zA-Z0-9_]{3,20}$/;
@@ -11,13 +11,8 @@ const TABS = [
   { id: 'outgoing', label: 'Outgoing' },
 ];
 
-function errorMessage(error) {
-  const { fields, message } = getApiError(error);
-  return Object.values(fields).flat().join(' ') || message;
-}
-
 function personName(person) {
-  return person.username ?? person.user?.username ?? person.sender?.username ?? person.recipient?.username ?? 'Unknown user';
+  return person.username ?? person.user?.username ?? person.sender?.username ?? 'Unknown user';
 }
 
 function PersonRow({ person, children }) {
@@ -42,13 +37,15 @@ export default function Friends() {
 
   const friendsQuery = useQuery({
     queryKey: friendsKey,
-    queryFn: async ({ signal }) => (await api.get('/friends', { signal })).data,
-    retry: false,
+    queryFn: () => apiRequest('/friends'),
     enabled: Boolean(user),
   });
 
   const addFriend = useMutation({
-    mutationFn: (username) => api.post('/friends', { username }),
+    mutationFn: (nextUsername) => apiRequest('/friends', {
+      method: 'POST',
+      body: { username: nextUsername },
+    }),
     onSuccess: () => {
       setUsername('');
       setFormError('');
@@ -57,14 +54,15 @@ export default function Friends() {
     },
     onError: (error) => {
       setFormMessage('');
-      setFormError(errorMessage(error));
+      setFormError(error.message);
     },
   });
 
   const requestAction = useMutation({
-    mutationFn: ({ id, status }) => status
-      ? api.patch(`/friend_requests/${id}`, { status })
-      : api.delete(`/friend_requests/${id}`),
+    mutationFn: ({ id, status }) => apiRequest(`/friend_requests/${id}`, {
+      method: status ? 'PATCH' : 'DELETE',
+      ...(status && { body: { status } }),
+    }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: friendsKey }),
   });
 
@@ -103,7 +101,6 @@ export default function Friends() {
           <input
             id="friend-username"
             name="username"
-            disabled={addFriend.isPending || !friendsQuery.isSuccess}
             autoComplete="off"
             placeholder="Enter a username"
             value={username}
@@ -114,7 +111,7 @@ export default function Friends() {
             }}
             aria-describedby={formError ? 'friends-form-error' : undefined}
           />
-          <button type="submit" disabled={addFriend.isPending || !friendsQuery.isSuccess}>
+          <button type="submit" disabled={addFriend.isPending}>
             {addFriend.isPending ? 'Sending…' : 'Send request'}
           </button>
         </div>
@@ -147,9 +144,7 @@ export default function Friends() {
         {friendsQuery.isPending && <p className="friends-message" role="status">Loading friends…</p>}
         {friendsQuery.isError && (
           <div className="friends-message" role="alert">
-            <p>{friendsQuery.error.response?.status === 404
-              ? 'The friends feature is not available on this server yet.'
-              : errorMessage(friendsQuery.error)}</p>
+            <p>{friendsQuery.error.message}</p>
             <button type="button" onClick={() => friendsQuery.refetch()}>Try again</button>
           </div>
         )}
@@ -190,7 +185,7 @@ export default function Friends() {
             ))}
           </ul>
         )}
-        {requestAction.isError && <p className="friends-error" role="alert">{errorMessage(requestAction.error)}</p>}
+        {requestAction.isError && <p className="friends-error" role="alert">{requestAction.error.message}</p>}
       </section>
     </main>
   );
