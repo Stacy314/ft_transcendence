@@ -6,6 +6,14 @@ class User < ApplicationRecord
 
   has_many :pets, foreign_key: :owner_id, dependent: :destroy
   has_many :presence_connections, dependent: :delete_all
+
+  # Both directions of the same table: a friendship is stored once, under the
+  # person who asked.
+  has_many :sent_friend_requests, class_name: "Friendship", foreign_key: :requester_id,
+                                  dependent: :destroy, inverse_of: :requester
+  has_many :received_friend_requests, class_name: "Friendship", foreign_key: :addressee_id,
+                                      dependent: :destroy, inverse_of: :addressee
+
   has_one_attached :avatar
 
   after_update_commit :broadcast_presence, if: :saved_change_to_online?

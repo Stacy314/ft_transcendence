@@ -18,6 +18,10 @@ Rails.application.routes.draw do
     # Last, and constrained to the username format, so it cannot swallow the
     # avatar route above or any future /api/users/... path.
     get "users/:username", to: "users#show", as: :user, constraints: { username: /[a-zA-Z0-9_]+/ }
+    # The client thinks in two nouns: a friend and a friend request,
+    #while both are the same row seen at a different stage.
+    resources :friends, only: %i[index create destroy]
+    resources :friend_requests, only: %i[update destroy]
     resource :pet, only: %i[show create] do
       patch :feed
       patch :play
