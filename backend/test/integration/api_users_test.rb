@@ -70,6 +70,18 @@ class ApiUsersTest < ActionDispatch::IntegrationTest
     assert_equal 2, response.parsed_body.dig("meta", "total")
   end
 
+  test "index can return prefix matches for username suggestions" do
+    sign_in(create_user(username: "searcher"))
+    create_user(username: "alice")
+    create_user(username: "alex")
+    create_user(username: "malice")
+
+    get "/api/users", params: { q: "AL", prefix: true, per_page: 5 }, as: :json
+
+    assert_response :ok
+    assert_equal %w[alex alice], response.parsed_body.fetch("users").map { |user| user.fetch("username") }
+  end
+
   test "the signed in user is never part of the list or the search results" do
     me = create_user(username: "alice_me")
     create_user(username: "alice_other")
