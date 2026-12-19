@@ -29,6 +29,16 @@ class Pet < ApplicationRecord
   validates :hunger, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: STAT_MAX }
   validates :energy, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: STAT_MAX }
 
+  # Publish only committed data, including updates from outside HTTP controllers.
+  after_save_commit :broadcast_update, if: :saved_changes?
+
+  # Shared by HTTP responses and PetChannel so clients receive the same shape.
+  # Cooldowns are seconds remaining because client clocks may differ.
+  def client_json
+    as_json(only: %i[id name species owner_id health hunger energy created_at])
+      .merge("cooldowns" => ACTION_COOLDOWNS.keys.index_with { |action| cooldown_remaining(action) })
+  end
+
   # Updates the stats in memory: decay is derivable from the stored row, so a read need not save it.
   def apply_decay
     reference_time = last_updated_at || created_at
@@ -75,6 +85,10 @@ class Pet < ApplicationRecord
   end
 
   private
+
+  def broadcast_update
+    PetChannel.broadcast_to(self, { type: "pet.updated", pet: client_json })
+  end
 
   def clamp_stat(value)
     value.clamp(0, STAT_MAX)
