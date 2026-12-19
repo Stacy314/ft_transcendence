@@ -2,6 +2,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import logo from '../../assets/transcendochi-logo.svg';
 import Button from '../../components/ui/Button.jsx';
 import { useLogout } from '../../hooks/useAuthActions';
+import { useFriendRequestNotifications } from '../../hooks/useFriendRequestNotifications';
 import { useCurrentUser } from '../../hooks/useMe';
 import { useMessageNotifications } from '../../hooks/useMessageNotifications';
 import { getApiError } from '../../services/api';
@@ -10,6 +11,7 @@ import { getApiError } from '../../services/api';
 export default function HeaderFooter() {
   const { user, isLoggedIn } = useCurrentUser();
   const location = useLocation();
+  useFriendRequestNotifications(user?.id);
   useMessageNotifications(user?.id, location.pathname !== '/dashboard');
   const logout = useLogout();
 

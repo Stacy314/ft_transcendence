@@ -51,8 +51,6 @@ export default function Friends() {
     queryKey: friendsKey,
     queryFn: () => apiRequest('/friends'),
     enabled: Boolean(user),
-    refetchInterval: 5000,
-    refetchIntervalInBackground: false,
   });
 
   const suggestionsQuery = useQuery({
