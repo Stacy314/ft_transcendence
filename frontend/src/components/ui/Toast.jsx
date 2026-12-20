@@ -16,14 +16,16 @@ export default function Toast({ children, onDismiss, stacked = false, type = 'in
             : ""
         }
       >
-        <div role="status">{children}</div>
+        <div className="min-w-0 flex-1" role="status">
+          {children}
+        </div>
 
         {hasMessage && (
           <button
             type="button"
             onClick={onDismiss}
             aria-label="Dismiss notification"
-            className="rounded px-2 focus-visible:outline-2 focus-visible:outline-focus"
+            className="shrink-0 rounded px-2 focus-visible:outline-2 focus-visible:outline-focus"
           >
             ×
           </button>
