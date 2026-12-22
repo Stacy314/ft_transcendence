@@ -10,7 +10,11 @@ module Api
     def index
       # Yourself is never a search result: the list exists to find other people.
       scope = User.where.not(id: current_user.id).order(:username)
-      scope = scope.where("username ILIKE ?", "%#{escape_like(params[:q])}%") if params[:q].present?
+      if params[:q].present?
+        term = escape_like(params[:q])
+        pattern = ActiveModel::Type::Boolean.new.cast(params[:prefix]) ? "#{term}%" : "%#{term}%"
+        scope = scope.where("username ILIKE ?", pattern)
+      end
 
       total = scope.count
       users = scope.limit(per_page).offset((page - 1) * per_page)
