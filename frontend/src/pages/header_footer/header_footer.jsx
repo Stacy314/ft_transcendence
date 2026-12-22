@@ -1,13 +1,18 @@
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import logo from '../../assets/transcendochi-logo.svg';
 import Button from '../../components/ui/Button.jsx';
 import { useLogout } from '../../hooks/useAuthActions';
+import { useFriendRequestNotifications } from '../../hooks/useFriendRequestNotifications';
 import { useCurrentUser } from '../../hooks/useMe';
+import { useMessageNotifications } from '../../hooks/useMessageNotifications';
 import { getApiError } from '../../services/api';
 
 // Nested routes render here inside the shared header and footer.
 export default function HeaderFooter() {
-  const { isLoggedIn } = useCurrentUser();
+  const { user, isLoggedIn } = useCurrentUser();
+  const location = useLocation();
+  useFriendRequestNotifications(user?.id);
+  useMessageNotifications(user?.id, location.pathname !== '/dashboard');
   const logout = useLogout();
 
   return (

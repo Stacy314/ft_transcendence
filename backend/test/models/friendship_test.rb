@@ -3,6 +3,8 @@ require "test_helper"
 # The guarantees the table itself carries, independent of any endpoint: one row
 # per pair, two different people, a known status.
 class FriendshipTest < ActiveSupport::TestCase
+  include ActionCable::TestHelper
+
   test "status starts as pending" do
     alice, bob = pair
     assert_predicate Friendship.create!(requester: alice, addressee: bob), :pending?
@@ -22,6 +24,13 @@ class FriendshipTest < ActiveSupport::TestCase
 
     assert_not friendship.valid?
     assert_equal [ "You cannot add yourself as a friend." ], friendship.errors[:base]
+  end
+
+  test "creating a friend request notifies only the recipient stream" do
+    alice, bob = pair
+    assert_broadcasts("friendships:#{bob.id}", 1) do
+      Friendship.create!(requester: alice, addressee: bob)
+    end
   end
 
   test "an unknown status is invalid" do
