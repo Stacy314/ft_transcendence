@@ -28,4 +28,68 @@
 #       enabled: "ON"
 
 en:
-  hello: "Hello world"
+  api:
+    errors:
+      invalid_credentials: "Invalid username or password"
+      not_authenticated: "Not authenticated"
+      cooldown: "On cooldown."
+      invalid_csrf_token: "Invalid CSRF token"
+      not_found: "Resource not found."
+      bad_request: "Invalid request."
+      internal_server_error: "Internal server error"
+      already_has_gotchi: "You already have a Gotchi."
+      no_gotchi: "You don't have a Gotchi yet."
+      self_conversation: "Cannot start a conversation with yourself"
+  activerecord:
+    attributes:
+      conversation:
+        kind: "Conversation type"
+      message:
+        sender: "Sender"
+        body: "Message"
+        conversation: "Conversation"
+      user:
+        username: "Username"
+        email: "Email"
+        password: "Password"
+        password_confirmation: "Password confirmation"
+        avatar: "Avatar"
+      pet:
+        name: "Name"
+        species: "Species"
+        owner: "Owner"
+        health: "Health"
+        hunger: "Hunger"
+        energy: "Energy"
+    errors:
+      models:
+        conversation:
+          attributes:
+            base:
+              invalid_participants: "Invalid conversation participants"
+        message:
+          attributes:
+            sender:
+              not_participant: "is not a participant"
+        user:
+          attributes:
+            username:
+              invalid: "may contain only letters, numbers and underscores"
+            avatar:
+              too_large: "must be at most %{max_mb} MB"
+              unsupported_type: "must be a PNG, JPEG or WebP image"
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "can't be blank"
+      required: "must exist"
+      taken: "has already been taken"
+      invalid: "is invalid"
+      too_short: "is too short (minimum is %{count} characters)"
+      too_long: "is too long (maximum is %{count} characters)"
+      password_too_long: "is too long (maximum is %{count} bytes)"
+      confirmation: "doesn't match %{attribute}"
+      inclusion: "is not included in the list"
+      not_a_number: "is not a number"
+      greater_than_or_equal_to: "must be greater than or equal to %{count}"
+      less_than_or_equal_to: "must be less than or equal to %{count}"

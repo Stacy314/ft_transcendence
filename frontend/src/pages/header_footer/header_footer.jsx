@@ -1,44 +1,50 @@
+
 import { Link, Outlet } from 'react-router-dom';
 import logo from '../../assets/transcendochi-logo.svg';
 import Button from '../../components/ui/Button.jsx';
 import { useLogout } from '../../hooks/useAuthActions';
 import { useCurrentUser } from '../../hooks/useMe';
 import { getApiError } from '../../services/api';
+import { useTranslation } from 'react-i18next';
+import LanguageSelector from '../../components/LanguageSelector.jsx';
 
 // Nested routes render here inside the shared header and footer.
 export default function HeaderFooter() {
+
+  const { t } = useTranslation();
   const { isLoggedIn } = useCurrentUser();
   const logout = useLogout();
 
   return (
     <div className="flex min-h-screen flex-col">
       <header className="flex w-full flex-wrap items-center justify-between gap-4 bg-(--panel-background) px-8 py-4">
-        <Link to="/" className="max-w-full" aria-label="Transcengochi – Home">
+        <Link to="/" className="max-w-full" aria-label={t('headerFooter.home')}>
           <img
-            className="block h-auto w-[300px] max-w-full"
+            className="block h-auto w-75 max-w-full"
             src={logo}
             alt="Transcengochi"
             width="390"
             height="76"
           />
         </Link>
+
         {isLoggedIn && (
           <nav
             className="flex flex-wrap items-center gap-3"
-            aria-label="Account"
+            aria-label={t('headerFooter.account')}
           >
             <Link className="ui-button-secondary no-underline" to="/friends">
               Friends
             </Link>
             <Link className="ui-button-secondary no-underline" to="/profile">
-              Profile
+              {t('navigation.profile')}
             </Link>
             <Button
               variant="secondary"
               busy={logout.isPending}
               onClick={() => logout.mutate()}
-              aria-label={logout.isPending ? 'Logging out' : 'Log out'}
-              title={logout.isPending ? 'Logging out' : 'Log out'}
+              aria-label={logout.isPending ? t('navigation.loggingOut') : t('navigation.signOut')}
+              title={logout.isPending ? t('navigation.loggingOut') : t('navigation.signOut')}
               className="flex items-center gap-2"
             >
               <svg
@@ -55,14 +61,14 @@ export default function HeaderFooter() {
                 <path d="M10 17l5-5-5-5M15 12H3" />
                 <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" />
               </svg>
-              {logout.isPending ? 'Logging out...' : 'Logout'}
+              {logout.isPending ? t('navigation.loggingOut') : t('navigation.signOut')}
             </Button>
           </nav>
         )}
       </header>
       {logout.isError && (
         <p className="m-0 px-8 py-3 text-[#842e22]" role="alert">
-          {getApiError(logout.error).message}
+          {t(getApiError(logout.error).message)}
         </p>
       )}
 
@@ -70,15 +76,19 @@ export default function HeaderFooter() {
         <Outlet />
       </div>
 
-      <footer className="flex items-center justify-between gap-4 bg-(--panel-background) px-8 py-4">
-        <span>© Transcengotchi</span>
-        <nav className="flex gap-4" aria-label="Legal">
+      <footer className="flex flex-wrap items-center justify-between gap-4 bg-(--panel-background) px-4 py-4 sm:px-8">
+        <div className="flex flex-wrap items-center gap-4">
+          <span>© Transcengotchi</span>
+          <LanguageSelector />
+        </div>
+        <nav className="flex flex-wrap gap-4" aria-label={t('headerFooter.legal')}>
           <Link to="/privacy" className="underline">
-            Privacy Policy
+            {t('privacy.title')}
           </Link>
           <Link to="/terms" className="underline">
-            Terms of Service
+            {t('terms.title')}
           </Link>
+
         </nav>
       </footer>
     </div>

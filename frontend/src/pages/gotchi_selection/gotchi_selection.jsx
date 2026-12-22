@@ -11,11 +11,13 @@ import { GOTCHIS } from '../../constants/gotchis';
 import { useCreatePet, usePet } from '../../hooks/usePet';
 import { getApiError } from '../../services/api';
 import './style.css';
+import { useTranslation } from 'react-i18next';
 
 export default function GotchiSelection() {
+  const { t } = useTranslation();
   const petQuery = usePet();
 
-  if (petQuery.isPending) return <p role="status">Loading…</p>;
+  if (petQuery.isPending) return <p role="status">{t('common.loading')}</p>;
   if (petQuery.isLoadingError) {
     return (
       <Panel as="main" variant="arched" className="gotchi-page">
@@ -35,13 +37,14 @@ export default function GotchiSelection() {
 }
 
 function GotchiSelectionForm() {
+  const { t } = useTranslation();
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [name, setName] = useState('');
   const { mutate: createPet, error, isPending: isSaving } = useCreatePet();
   const selectedGotchi = GOTCHIS[selectedIndex];
   const trimmedName = name.trim();
   const canSubmit = Boolean(trimmedName) && !isSaving;
-  const errorMessage = error && getCreationErrorMessage(error);
+  const errorMessage = error && getCreationErrorMessage(error, t);
 
   // Add the list length before taking the remainder so moving left from the first item wraps to the last.
   function moveSelection(step) {
@@ -65,7 +68,7 @@ function GotchiSelectionForm() {
       aria-labelledby="gotchi-selection-title"
     >
       <PanelTitle id="gotchi-selection-title" className="gotchi-title">
-        Choose your Gotchi
+        {t('gotchiSelection.chooseYourGotchi')}
       </PanelTitle>
       <form className="gotchi-form" onSubmit={handleSubmit}>
         <GotchiCarousel
@@ -76,7 +79,7 @@ function GotchiSelectionForm() {
         />
         <FormField
           id="gotchi-name"
-          label="Name:"
+          label={t('gotchiSelection.name')}
           maxLength={20}
           disabled={isSaving}
           value={name}
@@ -88,7 +91,7 @@ function GotchiSelectionForm() {
           <FormError className="rounded-2xl">{errorMessage}</FormError>
         )}
         <Button type="submit" className="px-0" disabled={!canSubmit}>
-          {isSaving ? 'Saving…' : 'Confirm'}
+          {isSaving ? t('common.saving') : t('gotchiSelection.confirm')}
         </Button>
       </form>
     </Panel>
@@ -96,12 +99,16 @@ function GotchiSelectionForm() {
 }
 
 function GotchiCarousel({ gotchi, position, disabled, onStep }) {
+  const { t } = useTranslation();
+  const gotchiLabel = t(`gotchis.${gotchi.id}`, {
+    defaultValue: gotchi.label,
+  })
   return (
-    <div className="gotchi-carousel" role="group" aria-label="Gotchi selection">
+    <div className="gotchi-carousel" role="group" aria-label={t('gotchiSelection.carousel')}>
       <Button
         variant="round"
         className="gotchi-arrow"
-        aria-label="Previous gotchi"
+        aria-label={t('gotchiSelection.previous')}
         disabled={disabled}
         onClick={() => onStep(-1)}
       >
@@ -112,14 +119,14 @@ function GotchiCarousel({ gotchi, position, disabled, onStep }) {
           {gotchi.image ? (
             <CatSprite
               image={gotchi.image}
-              label={gotchi.label}
+              label={gotchiLabel}
               species={gotchi.id}
             />
           ) : (
             <span className="gotchi-placeholder">?</span>
           )}
         </span>
-        <span>{gotchi.label}</span>
+        <span>{gotchiLabel}</span>
         <span className="gotchi-count">
           {position} / {GOTCHIS.length}
         </span>
@@ -127,7 +134,7 @@ function GotchiCarousel({ gotchi, position, disabled, onStep }) {
       <Button
         variant="round"
         className="gotchi-arrow"
-        aria-label="Next gotchi"
+        aria-label={t('gotchiSelection.next')}
         disabled={disabled}
         onClick={() => onStep(1)}
       >
@@ -138,7 +145,7 @@ function GotchiCarousel({ gotchi, position, disabled, onStep }) {
 }
 
 // Collect specific field validation messages when the API provides them.
-function getCreationErrorMessage(error) {
+function getCreationErrorMessage(error, t) {
   const { fields, message } = getApiError(error);
-  return Object.values(fields).flat().join('. ') || message;
+  return Object.values(fields).flat().join('. ') || t(message);
 }

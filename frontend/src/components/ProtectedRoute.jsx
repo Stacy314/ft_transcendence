@@ -1,19 +1,21 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useMe } from '../hooks/useMe';
+import { useTranslation } from 'react-i18next';
 
 export default function ProtectedRoute() {
+  const { t } = useTranslation();
   const { data: user, isPending, isError, isFetching, refetch } = useMe();
   const location = useLocation();
 
-  if (isPending) return <p role="status">Checking session…</p>;
+  if (isPending) return <p role="status">{t('auth.checkingSession')}</p>;
 
   // A failed session check can be retried here. Redirect only if the check succeeds without finding a user.
   if (isError) {
     return (
       <div role="alert">
-        <p>Could not verify your session. Please try again.</p>
+        <p>{t('auth.sessionVerificationFailed')}</p>
         <button type="button" disabled={isFetching} onClick={() => refetch()}>
-          {isFetching ? 'Checking…' : 'Try again'}
+          {isFetching ? t('auth.checking') : t('common.tryAgain')}
         </button>
       </div>
     );

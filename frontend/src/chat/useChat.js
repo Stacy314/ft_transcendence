@@ -203,9 +203,7 @@ export function useChat(account) {
             },
             rejected() {
               if (active)
-                setError(
-                  'Chat subscription was rejected. Please sign in again.',
-                );
+                setError('chat.subscriptionRejected');
             },
           },
         ),

@@ -4,14 +4,11 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useMe, switchUser } from '../hooks/useMe';
 import { usePresence } from '../hooks/usePresence';
 import { PUBLIC_PATHS, setUnauthorizedHandler } from '../services/api';
-
-// Wraps the routes. On app start it:
-//   1. asks the backend who is logged in (useMe), showing a loader meanwhile,
-//      so pages never flash "logged out" for a logged-in user;
-//   2. tells the API client how to react to an expired session (401):
-//      forget the user and go to /login without reloading the page.
+import { useTranslation } from 'react-i18next';
 // Must be rendered inside the router (it uses useNavigate).
 export default function AuthBootstrap({ children }) {
+
+  const { t } = useTranslation();
   const { data: user, isPending } = useMe();
   usePresence(user?.id);
   const navigate = useNavigate();
@@ -35,7 +32,7 @@ export default function AuthBootstrap({ children }) {
         role="status"
         className="flex min-h-screen items-center justify-center"
       >
-        <p className="text-lg">Loading…</p>
+        <p className="text-lg">{t('common.loading')}</p>
       </div>
     );
   }
