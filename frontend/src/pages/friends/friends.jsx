@@ -64,15 +64,6 @@ export default function Friends() {
     staleTime: 30_000,
   });
 
-  const suggestionsQuery = useQuery({
-    queryKey: ['user-suggestions', user?.id, searchUsername.toLowerCase()],
-    queryFn: () => apiRequest(
-      `/users?q=${encodeURIComponent(searchUsername)}&prefix=true&per_page=50`,
-    ),
-    enabled: Boolean(user && searchUsername),
-    staleTime: 30_000,
-  });
-
   const addFriend = useMutation({
     mutationFn: (nextUsername) => apiRequest('/friends', {
       method: 'POST',
