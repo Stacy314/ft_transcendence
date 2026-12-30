@@ -15,6 +15,29 @@ class ApiI18nTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "missing profile parameters identify the field in the requested language" do
+    sign_up
+    patch "/api/profile", params: {}, headers: { "Accept-Language" => "de" }, as: :json
+
+    assert_response :bad_request
+    assert_equal ["Der erforderliche Parameter „user“ fehlt."], response.parsed_body.dig("errors", "base")
+  end
+
+  test "friendship errors follow the language of each request in the same session" do
+    sign_up
+    post "/api/friends", params: { username: "missing" }, headers: { "Accept-Language" => "de" }, as: :json
+    assert_response :not_found
+    assert_equal ["Kein Benutzer mit diesem Namen gefunden."], response.parsed_body.dig("errors", "base")
+
+    post "/api/friends", params: { username: "alice" }, headers: { "Accept-Language" => "et" }, as: :json
+    assert_response :unprocessable_entity
+    assert_equal ["Sa ei saa ennast sõbraks lisada."], response.parsed_body.dig("errors", "base")
+
+    delete "/api/friend_requests/0", headers: { "Accept-Language" => "uk" }, as: :json
+    assert_response :not_found
+    assert_equal ["Такого запиту на дружбу немає."], response.parsed_body.dig("errors", "base")
+  end
+
   test "unsupported language falls back to English" do
     get "/api/profile", headers: { "Accept-Language" => "fr" }, as: :json
 
@@ -56,5 +79,13 @@ class ApiI18nTest < ActionDispatch::IntegrationTest
     assert_equal "invalid_csrf_token", response.parsed_body["code"]
   ensure
     ActionController::Base.allow_forgery_protection = previous_setting
+  end
+
+  private
+
+  def sign_up
+    post "/api/auth/signup",
+         params: { user: { username: "alice", email: "alice@example.com", password: "secure-password" } }, as: :json
+    assert_response :created
   end
 end

@@ -11,6 +11,13 @@ uk:
       already_has_gotchi: "У вас уже є Ґотчі."
       no_gotchi: "У вас ще немає Ґотчі."
       self_conversation: "Ви не можете почати розмову із собою."
+      missing_parameter: "Відсутній обов’язковий параметр «%{parameter}»."
+      user_not_found: "Користувача з таким іменем не знайдено."
+      request_pending: "Запит на дружбу вже очікує на відповідь."
+      not_friends: "Ви не друзі."
+      already_friends: "Ви вже друзі."
+      request_not_found: "Такого запиту на дружбу немає."
+      invalid_request_status: "Запит потрібно прийняти або відхилити."
   activerecord:
     attributes:
       conversation:
@@ -34,6 +41,10 @@ uk:
         energy: "Енергія"
     errors:
       models:
+        friendship:
+          attributes:
+            base:
+              cannot_befriend_self: "Ви не можете додати себе в друзі."
         conversation:
           attributes:
             base:

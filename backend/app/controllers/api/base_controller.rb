@@ -28,7 +28,12 @@ module Api
     end
 
     def render_bad_request(exception)
-      render json: { errors: { base: [I18n.t("api.errors.bad_request")] } }, status: :bad_request
+      message = if exception.is_a?(ActionController::ParameterMissing)
+                  I18n.t("api.errors.missing_parameter", parameter: exception.param)
+                else
+                  I18n.t("api.errors.bad_request")
+                end
+      render json: { errors: { base: [message] } }, status: :bad_request
     end
 
     def render_internal_error(exception)

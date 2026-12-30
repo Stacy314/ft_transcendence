@@ -40,6 +40,13 @@ en:
       already_has_gotchi: "You already have a Gotchi."
       no_gotchi: "You don't have a Gotchi yet."
       self_conversation: "Cannot start a conversation with yourself"
+      missing_parameter: "Missing required parameter %{parameter}."
+      user_not_found: "No user with that nickname."
+      request_pending: "A friend request is already pending."
+      not_friends: "You are not friends with them."
+      already_friends: "You are already friends."
+      request_not_found: "No such friend request."
+      invalid_request_status: "must be accepted or rejected"
   activerecord:
     attributes:
       conversation:
@@ -63,6 +70,10 @@ en:
         energy: "Energy"
     errors:
       models:
+        friendship:
+          attributes:
+            base:
+              cannot_befriend_self: "You cannot add yourself as a friend."
         conversation:
           attributes:
             base:

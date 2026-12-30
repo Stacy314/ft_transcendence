@@ -11,6 +11,13 @@ et:
       already_has_gotchi: "Sul on juba Gotchi."
       no_gotchi: "Sul ei ole veel Gotchit."
       self_conversation: "Sa ei saa iseendaga vestlust alustada."
+      missing_parameter: "Kohustuslik parameeter „%{parameter}“ puudub."
+      user_not_found: "Sellise kasutajanimega kasutajat ei leitud."
+      request_pending: "Sõbrakutse on juba ootel."
+      not_friends: "Te ei ole sõbrad."
+      already_friends: "Olete juba sõbrad."
+      request_not_found: "Sellist sõbrakutset ei ole."
+      invalid_request_status: "Sõbrakutse tuleb vastu võtta või tagasi lükata."
   activerecord:
     attributes:
       conversation:
@@ -34,6 +41,10 @@ et:
         energy: "Energia"
     errors:
       models:
+        friendship:
+          attributes:
+            base:
+              cannot_befriend_self: "Sa ei saa ennast sõbraks lisada."
         conversation:
           attributes:
             base:
