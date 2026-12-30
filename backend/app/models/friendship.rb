@@ -4,6 +4,8 @@ class Friendship < ApplicationRecord
 
   enum :status, { pending: "pending", accepted: "accepted" }, validate: true
 
+  after_create_commit :broadcast_friend_request, if: :pending?
+
   validate :cannot_befriend_self
 
   scope :involving, ->(user) { where(requester: user).or(where(addressee: user)) }
@@ -16,6 +18,14 @@ class Friendship < ApplicationRecord
   end
 
   private
+
+  def broadcast_friend_request
+    ActionCable.server.broadcast("friendships:#{addressee_id}", {
+      type: "friend_request.created",
+      request_id: id,
+      username: requester.username
+    })
+  end
 
   def cannot_befriend_self
     errors.add(:base, "You cannot add yourself as a friend.") if requester_id.present? && requester_id == addressee_id
