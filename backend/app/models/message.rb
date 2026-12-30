@@ -30,7 +30,7 @@ class Message < ApplicationRecord
   end
 
   def sender_is_participant
-    errors.add(:sender, "is not a participant") unless conversation&.accessible_by?(sender)
+    errors.add(:sender, :not_participant) unless conversation&.accessible_by?(sender)
   end
 
   def broadcast_message

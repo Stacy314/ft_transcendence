@@ -9,7 +9,7 @@ module Api
         session[:user_id] = user.id
         render json: { user: user_json(user) }, status: :ok
       else
-        render json: { errors: { base: ["Invalid username or password"] } }, status: :unauthorized
+        render json: { errors: { base: [I18n.t("api.errors.invalid_credentials")] } }, status: :unauthorized
       end
     end
 

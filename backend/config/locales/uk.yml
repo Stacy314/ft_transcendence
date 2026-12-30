@@ -1,0 +1,66 @@
+uk:
+  api:
+    errors:
+      invalid_credentials: "Неправильне ім’я користувача або пароль"
+      not_authenticated: "Ви не ввійшли в систему."
+      cooldown: "Зачекайте, перш ніж повторити цю дію."
+      invalid_csrf_token: "Недійсний CSRF-токен"
+      not_found: "Запитаний ресурс не знайдено."
+      bad_request: "Некоректний запит."
+      internal_server_error: "Внутрішня помилка сервера"
+      already_has_gotchi: "У вас уже є Ґотчі."
+      no_gotchi: "У вас ще немає Ґотчі."
+      self_conversation: "Ви не можете почати розмову із собою."
+  activerecord:
+    attributes:
+      conversation:
+        kind: "Тип розмови"
+      message:
+        sender: "Відправник"
+        body: "Повідомлення"
+        conversation: "Розмова"
+      user:
+        username: "Ім’я користувача"
+        email: "Електронна адреса"
+        password: "Пароль"
+        password_confirmation: "Підтвердження пароля"
+        avatar: "Аватар"
+      pet:
+        name: "Ім’я"
+        species: "Вид"
+        owner: "Власник"
+        health: "Здоров’я"
+        hunger: "Голод"
+        energy: "Енергія"
+    errors:
+      models:
+        conversation:
+          attributes:
+            base:
+              invalid_participants: "Некоректний склад учасників розмови."
+        message:
+          attributes:
+            sender:
+              not_participant: "Не є учасником цієї розмови."
+        user:
+          attributes:
+            username:
+              invalid: "Використовуйте лише латинські літери, цифри та підкреслення."
+            avatar:
+              too_large: "Максимальний розмір файлу — %{max_mb} МБ."
+              unsupported_type: "Виберіть зображення у форматі PNG, JPEG або WebP."
+  errors:
+    format: "%{attribute}: %{message}"
+    messages:
+      blank: "Заповніть це поле."
+      required: "Обов’язкове поле."
+      taken: "Це значення вже використовується."
+      invalid: "Некоректне значення."
+      too_short: "Мінімальна кількість символів — %{count}."
+      too_long: "Максимальна кількість символів — %{count}."
+      password_too_long: "Максимальна довжина — %{count} байт."
+      confirmation: "Паролі не збігаються."
+      inclusion: "Виберіть значення зі списку."
+      not_a_number: "Введіть число."
+      greater_than_or_equal_to: "Мінімальне значення — %{count}."
+      less_than_or_equal_to: "Максимальне значення — %{count}."

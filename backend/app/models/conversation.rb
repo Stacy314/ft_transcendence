@@ -36,6 +36,6 @@ class Conversation < ApplicationRecord
     else
       first_user_id.present? && second_user_id.present? && first_user_id < second_user_id
     end
-    errors.add(:base, "Invalid conversation participants") unless valid
+    errors.add(:base, :invalid_participants) unless valid
   end
 end

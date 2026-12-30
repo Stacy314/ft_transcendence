@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { apiRequest } from '../api/client';
 import { AuthContext } from './AuthContext';
+import { useTranslation } from 'react-i18next';
 
 export default function AuthProvider({ children }) {
+  const { t } = useTranslation();
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -34,12 +36,12 @@ export default function AuthProvider({ children }) {
     setUser(null);
   }
 
-  if (loading) return <p role="status">Checking session…</p>;
+  if (loading) return <p role="status">{t('auth.checkingSession')}</p>;
   if (error) return (
     <div role="alert">
       <p>{error}</p>
       <button onClick={() => { setError(''); setLoading(true); setAttempt(value => value + 1); }}>
-        Try again
+        {t('common.tryAgain')}
       </button>
     </div>
   );
