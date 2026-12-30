@@ -60,9 +60,7 @@ module Api
     def pet_json(pet)
       return nil unless pet
 
-      # Seconds remaining rather than last_*_at: the client cannot trust its own clock.
-      pet.as_json(only: %i[id name species owner_id health hunger energy created_at])
-         .merge("cooldowns" => Pet::ACTION_COOLDOWNS.keys.index_with { |action| pet.cooldown_remaining(action) })
+      pet.client_json
     end
   end
 end

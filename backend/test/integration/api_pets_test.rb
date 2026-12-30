@@ -1,6 +1,7 @@
 require "test_helper"
 
 class ApiPetsTest < ActionDispatch::IntegrationTest
+  include ActionCable::TestHelper
   setup do
     @owner = User.create!(username: "pet_owner", email: "pet_owner@example.com", password: "secure-password")
     @other = User.create!(username: "other_owner", email: "other_owner@example.com", password: "secure-password")
@@ -121,6 +122,27 @@ class ApiPetsTest < ActionDispatch::IntegrationTest
     assert_response :created
   ensure
     ActionController::Base.allow_forgery_protection = previous_setting
+  end
+
+  test "care actions broadcast the same snapshot as the HTTP response and cooldown rejections do not" do
+    pet = @owner.pets.create!(name: "Mochi", species: "cat-1")
+    sign_in(@owner)
+    stream = PetChannel.broadcasting_for(pet)
+
+    freeze_time do
+      %w[feed play clean].each do |action|
+        assert_broadcasts stream, 1 do
+          patch "/api/pet/#{action}"
+        end
+        assert_response :success
+        assert_broadcast_on stream, { type: "pet.updated", pet: response.parsed_body.fetch("pet") }
+
+        assert_no_broadcasts stream do
+          patch "/api/pet/#{action}"
+        end
+        assert_response :too_many_requests
+      end
+    end
   end
 
   private
