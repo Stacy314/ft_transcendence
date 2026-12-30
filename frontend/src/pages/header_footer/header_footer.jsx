@@ -11,8 +11,10 @@ import { getApiError } from '../../services/api';
 export default function HeaderFooter() {
   const { user, isLoggedIn } = useCurrentUser();
   const location = useLocation();
+  
   useFriendRequestNotifications(user?.id);
   useMessageNotifications(user?.id, location.pathname !== '/dashboard');
+  
   const logout = useLogout();
 
   return (

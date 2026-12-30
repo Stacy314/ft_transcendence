@@ -51,6 +51,17 @@ export default function Friends() {
     queryKey: friendsKey,
     queryFn: () => apiRequest('/friends'),
     enabled: Boolean(user),
+    refetchInterval: 5000,
+    refetchIntervalInBackground: false,
+  });
+
+  const suggestionsQuery = useQuery({
+    queryKey: ['user-suggestions', user?.id, searchUsername.toLowerCase()],
+    queryFn: () => apiRequest(
+      `/users?q=${encodeURIComponent(searchUsername)}&prefix=true&per_page=50`,
+    ),
+    enabled: Boolean(user && searchUsername),
+    staleTime: 30_000,
   });
 
   const suggestionsQuery = useQuery({

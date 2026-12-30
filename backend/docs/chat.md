@@ -18,11 +18,13 @@ the token from `GET /api/csrf` in `X-CSRF-Token`.
 
 | Request | Body / query | Response |
 | --- | --- | --- |
-| GET /api/chat/users | optional `q` | `{ users: [{ id, username }] }` (up to 30 matches) |
 | GET /api/conversations | optional `before_id` | `{ conversations: [...], next_before_id }` |
 | POST /api/conversations | `{ conversation: { user_id: 42 } }` | `200 { conversation }` (creates or reuses the pair) |
 | GET /api/conversations/:id/messages | optional `before_id` | `{ messages: [...], next_before_id }` |
 | POST /api/conversations/:id/messages | `{ message: { text: "Hello" } }` | `201 { message }` |
+
+Chat user search uses the shared `GET /api/users?q=...` endpoint. Chat displays
+the first page of up to 30 matches and uses each user's `id` and `username`.
 
 The conversation list includes Global, which is created lazily on the first
 list request. Conversation objects contain `id`, `type` (`global` or `private`),
