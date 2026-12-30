@@ -1,13 +1,18 @@
-export default function Toast({ children, onDismiss }) {
+export default function Toast({ children, onDismiss, stacked = false, type = 'info' }) {
   // Keep the live region mounted so screen readers pick up new messages.
   const hasMessage = Boolean(children);
+  const tone = {
+    info: 'bg-surface-tinted',
+    success: 'bg-green-100',
+    error: 'bg-error-surface',
+  }[type] ?? 'bg-surface-tinted';
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 max-w-sm">
+    <div className={stacked ? 'w-full max-w-sm' : 'fixed bottom-4 right-4 z-50 max-w-sm'}>
       <div
         className={
           hasMessage
-            ? "flex items-start gap-4 rounded-lg bg-surface-tinted p-4 text-foreground shadow-lg"
+            ? `flex items-start gap-4 rounded-lg ${tone} p-4 text-foreground shadow-lg`
             : ""
         }
       >

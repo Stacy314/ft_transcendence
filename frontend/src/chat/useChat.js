@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { acquireCable } from '../services/cable';
+import { useToast } from '../hooks/useToast';
 import { api, getApiError } from '../services/api';
 import {
   createConversation,
@@ -24,10 +25,16 @@ export function useChat(account) {
   const [error, setError] = useState('');
   const [isSending, setSending] = useState(false);
   const [connectionStatus, setConnectionStatus] = useState('connecting');
+  const { notifyNewMessage } = useToast();
   const sending = useRef(false);
   const mounted = useRef(false);
   const positions = useRef(new Map());
   const newestMessageIds = useRef(new Map());
+  const activeThreadIdRef = useRef(activeThreadId);
+
+  useEffect(() => {
+    activeThreadIdRef.current = activeThreadId;
+  }, [activeThreadId]);
 
   const reportError = useCallback((failure) => {
     if (!mounted.current || failure.code === 'ERR_CANCELED') return;
@@ -195,8 +202,16 @@ export function useChat(account) {
               loadHistory(id, undefined, controller.signal);
             },
             received(event) {
-              if (active && event.type === 'message.created')
+              if (active && event.type === 'message.created') {
+                const message = event.message;
+                if (
+                  String(message.senderId) !== String(account.id) &&
+                  id !== activeThreadIdRef.current
+                ) {
+                  notifyNewMessage(message.sender?.username);
+                }
                 addMessages(id, [event.message], true);
+              }
             },
             disconnected() {
               if (active) setConnectionStatus('reconnecting');
@@ -219,7 +234,7 @@ export function useChat(account) {
       subscriptions.forEach((subscription) => subscription.unsubscribe());
       release();
     };
-  }, [account.id, conversationIds, addMessages, loadHistory]);
+  }, [account.id, conversationIds, addMessages, loadHistory, notifyNewMessage]);
 
   const markRead = useCallback((threadId, visibleMessageIds) => {
     setThreads((current) =>

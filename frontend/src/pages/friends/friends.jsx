@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCurrentUser } from '../../hooks/useMe';
 import { apiRequest } from '../../api/client';
@@ -31,14 +31,37 @@ export default function Friends() {
   const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState('friends');
   const [username, setUsername] = useState('');
+  const [searchUsername, setSearchUsername] = useState('');
   const [formError, setFormError] = useState('');
   const [formMessage, setFormMessage] = useState('');
   const friendsKey = ['friends', user?.id];
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSearchUsername(username.trim()), 250);
+    return () => window.clearTimeout(timer);
+  }, [username]);
+
+  useEffect(() => {
+    if (!formMessage) return undefined;
+    const timer = window.setTimeout(() => setFormMessage(''), 2000);
+    return () => window.clearTimeout(timer);
+  }, [formMessage]);
 
   const friendsQuery = useQuery({
     queryKey: friendsKey,
     queryFn: () => apiRequest('/friends'),
     enabled: Boolean(user),
+    refetchInterval: 5000,
+    refetchIntervalInBackground: false,
+  });
+
+  const suggestionsQuery = useQuery({
+    queryKey: ['user-suggestions', user?.id, searchUsername.toLowerCase()],
+    queryFn: () => apiRequest(
+      `/users?q=${encodeURIComponent(searchUsername)}&prefix=true&per_page=50`,
+    ),
+    enabled: Boolean(user && searchUsername),
+    staleTime: 30_000,
   });
 
   const addFriend = useMutation({
@@ -66,6 +89,11 @@ export default function Friends() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: friendsKey }),
   });
 
+  const removeFriend = useMutation({
+    mutationFn: (id) => apiRequest(`/friends/${id}`, { method: 'DELETE' }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: friendsKey }),
+  });
+
   function submitUsername(event) {
     event.preventDefault();
     const trimmedUsername = username.trim();
@@ -84,6 +112,18 @@ export default function Friends() {
     outgoing: data.outgoing_requests ?? [],
   };
   const activeList = lists[activeTab];
+  const existingUserIds = new Set(
+    [...lists.friends, ...lists.incoming, ...lists.outgoing]
+      .map((entry) => entry.user?.id ?? entry.id)
+      .filter((id) => id !== undefined),
+  );
+  const suggestions = (suggestionsQuery.data?.users ?? [])
+    .filter((suggestion) => (
+      !existingUserIds.has(suggestion.id) &&
+      suggestion.username.toLowerCase() !== searchUsername.toLowerCase()
+    ))
+    .slice(0, 5);
+  const showSuggestions = searchUsername.length > 0;
 
   return (
     <main className="friends-page">
@@ -109,14 +149,46 @@ export default function Friends() {
               setFormError('');
               setFormMessage('');
             }}
+            aria-autocomplete="list"
+            aria-expanded={showSuggestions}
+            aria-controls="friend-username-suggestions"
             aria-describedby={formError ? 'friends-form-error' : undefined}
           />
           <button type="submit" disabled={addFriend.isPending}>
             {addFriend.isPending ? 'Sending…' : 'Send request'}
           </button>
+          {showSuggestions && (
+            <div
+              id="friend-username-suggestions"
+              className="friends-suggestions"
+              role="group"
+              aria-label="Username suggestions"
+            >
+              {suggestionsQuery.isPending && <p role="status">Searching…</p>}
+              {suggestionsQuery.isError && (
+                <p className="friends-error" role="alert">{suggestionsQuery.error.message}</p>
+              )}
+              {!suggestionsQuery.isPending && !suggestionsQuery.isError && suggestions.length > 0 && (
+                <ul>
+                  {suggestions.map((suggestion) => (
+                    <li key={suggestion.id}>
+                      <button
+                        type="button"
+                        onClick={() => setUsername(suggestion.username)}
+                      >
+                        {suggestion.username}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
         </div>
-        {formError && <p id="friends-form-error" className="friends-error" role="alert">{formError}</p>}
-        {formMessage && <p className="friends-success" role="status">{formMessage}</p>}
+        <div className="friends-feedback">
+          {formError && <p id="friends-form-error" className="friends-error" role="alert">{formError}</p>}
+          {formMessage && <p className="friends-success" role="status">{formMessage}</p>}
+        </div>
       </form>
 
       <div className="friends-tabs" role="tablist" aria-label="Friend lists">
@@ -156,7 +228,15 @@ export default function Friends() {
         {!friendsQuery.isPending && !friendsQuery.isError && activeList.length > 0 && (
           <ul className="friends-list">
             {activeTab === 'friends' && lists.friends.map((friend) => (
-              <PersonRow key={friend.id ?? personName(friend)} person={friend} />
+              <PersonRow key={friend.id} person={friend}>
+                <button
+                  type="button"
+                  className="friends-secondary-action"
+                  disabled={removeFriend.isPending}
+                  onClick={() => removeFriend.mutate(friend.id)}
+                  aria-label={`Remove ${personName(friend)} from friends`}
+                >Remove</button>
+              </PersonRow>
             ))}
             {activeTab === 'incoming' && lists.incoming.map((request) => (
               <PersonRow key={request.id} person={request}>
@@ -186,6 +266,7 @@ export default function Friends() {
           </ul>
         )}
         {requestAction.isError && <p className="friends-error" role="alert">{requestAction.error.message}</p>}
+        {removeFriend.isError && <p className="friends-error" role="alert">{removeFriend.error.message}</p>}
       </section>
     </main>
   );
