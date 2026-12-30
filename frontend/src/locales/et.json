@@ -14,9 +14,40 @@
         "language": "Keel"
     },
     "errors": {
+        "requestFailed": "Päring ebaõnnestus ({{status}}). Palun proovi uuesti.",
         "connection": "Serveriga ei saa ühendust. Kontrolli oma internetiühendust.",
         "invalidFields": "Palun paranda esiletõstetud väljad.",
         "generic": "Midagi läks valesti. Palun proovi uuesti."
+    },
+    "friends": {
+        "title": "Sõbrad",
+        "community": "SINU KOGUKOND",
+        "connected_one": "{{count}} sõber",
+        "connected_other": "{{count}} sõpra",
+        "tabs": {
+            "incoming": "Saabunud",
+            "outgoing": "Saadetud"
+        },
+        "addByUsername": "Lisa kasutajanime järgi",
+        "placeholder": "Sisesta kasutajanimi",
+        "send": "Saada kutse",
+        "sending": "Saatmine…",
+        "sent": "Sõbrakutse saadetud.",
+        "suggestions": "Kasutajanimede soovitused",
+        "lists": "Sõbrad ja kutsed",
+        "loading": "Sõprade laadimine…",
+        "empty": "Sul pole veel sõpru. Alustuseks saada sõbrakutse.",
+        "noRequests": "Siin pole ühtegi kutset.",
+        "remove": "Eemalda",
+        "removeLabel": "Eemalda {{username}} sõprade hulgast",
+        "accept": "Võta vastu",
+        "decline": "Keeldu",
+        "cancel": "Võta tagasi"
+    },
+    "notifications": {
+        "friendRequest": "Uue sõbrakutse saatis {{username}}.",
+        "newMessage": "Uue sõnumi saatis {{username}}.",
+        "someone": "keegi"
     },
     "headerFooter": {
         "home": "Transcengochi – Avaleht",

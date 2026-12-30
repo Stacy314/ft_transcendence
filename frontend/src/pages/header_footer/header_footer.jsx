@@ -37,7 +37,7 @@ export default function HeaderFooter() {
             aria-label={t('headerFooter.account')}
           >
             <Link className="ui-button-secondary no-underline" to="/friends">
-              Friends
+              {t('friends.title')}
             </Link>
             <Link className="ui-button-secondary no-underline" to="/profile">
               {t('navigation.profile')}

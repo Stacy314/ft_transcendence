@@ -14,9 +14,42 @@
         "language": "Мова"
     },
     "errors": {
+        "requestFailed": "Помилка запиту ({{status}}). Спробуйте ще раз.",
         "connection": "Не вдалося підключитися до сервера. Перевірте підключення до інтернету.",
         "invalidFields": "Будь ласка, виправте виділені поля.",
         "generic": "Щось пішло не так. Спробуйте ще раз."
+    },
+    "friends": {
+        "title": "Друзі",
+        "community": "ВАША СПІЛЬНОТА",
+        "connected_one": "{{count}} друг",
+        "connected_other": "{{count}} друга",
+        "connected_few": "{{count}} друзі",
+        "connected_many": "{{count}} друзів",
+        "tabs": {
+            "incoming": "Вхідні",
+            "outgoing": "Надіслані"
+        },
+        "addByUsername": "Додати за іменем користувача",
+        "placeholder": "Введіть ім’я користувача",
+        "send": "Надіслати запит",
+        "sending": "Надсилання…",
+        "sent": "Запит на дружбу надіслано.",
+        "suggestions": "Підказки імен користувачів",
+        "lists": "Друзі та запити",
+        "loading": "Завантаження друзів…",
+        "empty": "У вас ще немає друзів. Надішліть запит на дружбу.",
+        "noRequests": "Тут немає запитів.",
+        "remove": "Видалити",
+        "removeLabel": "Видалити {{username}} з друзів",
+        "accept": "Прийняти",
+        "decline": "Відхилити",
+        "cancel": "Скасувати"
+    },
+    "notifications": {
+        "friendRequest": "Новий запит на дружбу від {{username}}.",
+        "newMessage": "Нове повідомлення від {{username}}.",
+        "someone": "невідомого користувача"
     },
     "headerFooter": {
         "home": "Transcengochi – Головна сторінка",

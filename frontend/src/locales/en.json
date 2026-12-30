@@ -14,9 +14,40 @@
         "language": "Language"
     },
     "errors": {
+        "requestFailed": "Request failed ({{status}}). Please try again.",
         "connection": "Cannot reach the server. Check your connection.",
         "invalidFields": "Please fix the highlighted fields.",
         "generic": "Something went wrong. Please try again."
+    },
+    "friends": {
+        "title": "Friends",
+        "community": "YOUR COMMUNITY",
+        "connected_one": "{{count}} connected",
+        "connected_other": "{{count}} connected",
+        "tabs": {
+            "incoming": "Incoming",
+            "outgoing": "Outgoing"
+        },
+        "addByUsername": "Add by username",
+        "placeholder": "Enter a username",
+        "send": "Send request",
+        "sending": "Sending…",
+        "sent": "Friend request sent.",
+        "suggestions": "Username suggestions",
+        "lists": "Friend lists",
+        "loading": "Loading friends…",
+        "empty": "No friends yet. Send a request to get started.",
+        "noRequests": "No requests here.",
+        "remove": "Remove",
+        "removeLabel": "Remove {{username}} from friends",
+        "accept": "Accept",
+        "decline": "Decline",
+        "cancel": "Cancel"
+    },
+    "notifications": {
+        "friendRequest": "New friend request from {{username}}.",
+        "newMessage": "New message from {{username}}.",
+        "someone": "someone"
     },
     "headerFooter": {
         "home": "Transcengochi – Home",

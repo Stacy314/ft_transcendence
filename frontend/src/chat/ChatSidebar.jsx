@@ -6,7 +6,7 @@ import { usePresenceStore } from '../store/presenceStore';
 // Keep the sprite as a separate file so each icon can reference its symbol by name.
 import icons from './chat-icons.svg?no-inline';
 import './chat.css';
-import { useTranslation } from 'react-i18next'; 
+import { useTranslation } from 'react-i18next';
 
 function Icon({ name, size = 16 }) {
   return (
@@ -26,7 +26,7 @@ function UnreadCount({ unreadCount }) {
 }
 
 function Status({ userId }) {
-  const { t } = useTranslation(); 
+  const { t } = useTranslation();
   const online = usePresenceStore(
     (state) => state.statuses[String(userId)]?.online,
   );

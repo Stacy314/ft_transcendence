@@ -14,9 +14,40 @@
         "language": "Sprache"
     },
     "errors": {
+        "requestFailed": "Anfrage fehlgeschlagen ({{status}}). Bitte versuche es erneut.",
         "connection": "Der Server ist nicht erreichbar. Überprüfe deine Internetverbindung.",
         "invalidFields": "Bitte korrigiere die markierten Felder.",
         "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+    },
+    "friends": {
+        "title": "Freunde",
+        "community": "DEINE COMMUNITY",
+        "connected_one": "{{count}} Freund",
+        "connected_other": "{{count}} Freunde",
+        "tabs": {
+            "incoming": "Erhalten",
+            "outgoing": "Gesendet"
+        },
+        "addByUsername": "Über Benutzernamen hinzufügen",
+        "placeholder": "Benutzernamen eingeben",
+        "send": "Anfrage senden",
+        "sending": "Wird gesendet…",
+        "sent": "Freundschaftsanfrage gesendet.",
+        "suggestions": "Vorschläge für Benutzernamen",
+        "lists": "Freunde und Anfragen",
+        "loading": "Freunde werden geladen…",
+        "empty": "Du hast noch keine Freunde. Sende eine Freundschaftsanfrage.",
+        "noRequests": "Hier gibt es keine Anfragen.",
+        "remove": "Entfernen",
+        "removeLabel": "{{username}} aus der Freundesliste entfernen",
+        "accept": "Annehmen",
+        "decline": "Ablehnen",
+        "cancel": "Zurückziehen"
+    },
+    "notifications": {
+        "friendRequest": "Neue Freundschaftsanfrage von {{username}}.",
+        "newMessage": "Neue Nachricht von {{username}}.",
+        "someone": "jemandem"
     },
     "headerFooter": {
         "home": "Transcengochi – Startseite",

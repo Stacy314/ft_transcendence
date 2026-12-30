@@ -45,7 +45,6 @@ export function validateRegister({
     errors.password = { key: 'auth.validation.passwordRequired' };
   } else if (password.length < PASSWORD_MIN) {
     errors.password = {
-      
       key: 'auth.validation.passwordLength',
       values: { min: PASSWORD_MIN },
     };

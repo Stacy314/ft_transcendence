@@ -1,8 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Toast from './Toast.jsx';
 import { ToastContext } from '../../hooks/toastContext.js';
 
 const TOAST_DURATION = 5000;
+
+function NotificationMessage({ messageKey, username }) {
+  const { t } = useTranslation();
+  return t(messageKey, { username: username || t('notifications.someone') });
+}
 
 export default function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([]);
@@ -29,11 +35,11 @@ export default function ToastProvider({ children }) {
   }, []);
 
   const notifyFriendRequest = useCallback(
-    (username) => notify(`New friend request from ${username || 'someone'}.`),
+    (username) => notify(<NotificationMessage messageKey="notifications.friendRequest" username={username} />),
     [notify],
   );
   const notifyNewMessage = useCallback(
-    (username) => notify(`New message from ${username || 'someone'}.`),
+    (username) => notify(<NotificationMessage messageKey="notifications.newMessage" username={username} />),
     [notify],
   );
 
