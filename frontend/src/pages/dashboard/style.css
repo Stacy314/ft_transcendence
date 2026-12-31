@@ -1,6 +1,5 @@
 .dashboard-page {
-  font-family: sans-serif;
-  color: #514535;
+  font-family: var(--font-game);
 }
 
 .dashboard-card {

@@ -4,8 +4,8 @@
 .login-page {
   --login-form-width: min(22rem, 85vw);
 
-  @apply grid min-h-[31.4rem] content-start justify-center self-center text-[#514535];
-  font-family: sans-serif;
+  @apply grid min-h-[31.4rem] content-start justify-center self-center;
+  font-family: var(--font-game);
 }
 
 .login-form {
@@ -24,9 +24,4 @@
 .login-forgot {
   @apply mt-4 justify-self-start text-[0.9rem];
   color: inherit;
-}
-
-.login-forgot:focus-visible {
-  outline: 3px solid #0b3b57;
-  outline-offset: 3px;
 }

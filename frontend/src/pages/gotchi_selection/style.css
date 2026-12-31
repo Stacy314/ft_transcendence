@@ -6,8 +6,7 @@
   gap: 1rem;
   margin-block: 1.5rem;
   padding: 1.75rem clamp(1rem, 4vw, 1.5rem) 2rem;
-  font-family: sans-serif;
-  color: #514535;
+  font-family: var(--font-game);
 }
 
 .gotchi-title {
@@ -31,8 +30,8 @@
 }
 
 .gotchi-arrow {
-  width: 2.8rem;
-  height: 2.8rem;
+  width: var(--spacing-control);
+  height: var(--spacing-control);
   font-size: 1.1rem;
 }
 
@@ -74,7 +73,7 @@
   place-items: center;
   width: 100%;
   height: 100%;
-  border: 2px dashed #c89b5a;
+  border: 2px dashed var(--color-panel-edge);
   border-radius: 1rem;
   font-size: 2rem;
 }

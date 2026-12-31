@@ -1,52 +1,93 @@
-
 @import "tailwindcss";
 
-/* Tailwind uses these tokens to generate classes such as bg-primary and text-muted. */
-@theme {
-  /* page and containers */
+/* Tailwind utilities and plain CSS use the same palette. */
+@theme static {
   --color-page: #ecd19c;
-  --color-surface: white;
-  --color-surface-tinted: #ecfccb;
+  --color-panel: #e1b671;
+  --color-panel-edge: #c89b5a;
+  --color-cream: #fff3da;
+  --color-ink: #514535;
+  --color-heading: #59412d;
+  --color-subtle: #69583f;
 
-  /* text */
+  /* Reading surfaces and native menus stay light in dark browser themes. */
+  --color-surface: #fff;
+  --color-surface-tinted: var(--color-cream);
   --color-foreground: #111827;
   --color-muted: #4b5563;
-
-  /* main actions */
-  --color-primary: #d8b4fe;
-  --color-primary-hover: #c084fc;
-  --color-on-primary: #111827;
-
-  /* secondary actions */
-  --color-secondary: #fdba74;
-  --color-secondary-hover: #fb923c;
-  --color-on-secondary: #111827;
-
-  /* Borders and keyboard focus */
   --color-border: #d1d5db;
-  --color-focus: #6b21a8;
 
-  /* Validation */
-  --color-error: #b91c1c;
-  --color-error-surface: #fef2f2;
+  --color-primary: #7ec8f2;
+  --color-primary-hover: #a5dcfa;
+  --color-primary-edge: #6ab0d8;
+  --color-on-primary: #0b3b57;
+  --color-secondary: #dcc29d;
+  --color-secondary-hover: #c9aa7d;
+  --color-secondary-edge: #b99970;
+  --color-on-secondary: var(--color-ink);
 
-  --font-sans: system-ui, sans-serif;
+  /* Dense panels, lists and their actions. */
+  --color-community: #e8c48a;
+  --color-community-edge: #caa366;
+  --color-tray: #efd5a6;
+  --color-well: #f3dfbb;
+  --color-control: #f5dfb7;
+  --color-control-edge: #cfb07c;
+  --color-control-hover: #f6e5c7;
+  --color-badge: #f5e3c3;
+  --color-on-badge: #604f38;
+  --color-action: #aed7e7;
+  --color-action-edge: #91a9a4;
+  --color-on-action: #304d59;
+  --color-selected: #b7daea;
+  --color-selected-edge: #97b6b7;
 
+  --color-focus: var(--color-on-primary);
+  --color-error: #7a1010;
+  --color-error-surface: #fff4f2;
+  --color-success: #305b42;
+  --color-success-surface: #dcfce7;
+  --color-track: #faf3e8;
+  --color-hunger: #f58b68;
+  --color-health: #87c96b;
+  --color-energy: #7b9fed;
+
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-game: sans-serif;
+  --font-compact: system-ui, sans-serif;
+  --text-micro: 0.625rem;
+  --text-caption: 0.75rem;
+  --text-compact: 0.8125rem;
+  --text-control: 0.875rem;
+  --text-title: 1.5rem;
+  --font-weight-label: 750;
+
+  --spacing-control: 2.8rem;
+  --spacing-gutter: 0.7rem;
+  --spacing-dense: 0.375rem;
+  --radius-item: 7px;
+  --radius-field: 9px;
+  --radius-tray: 10px;
   --radius-control: 0.75rem;
   --radius-card: 1rem;
 
   --shadow-card: 0 2px 8px rgb(0 0 0 / 0.08);
   --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.18);
+  --shadow-panel: inset 0 3px #fff5dd99, 0 8px #c69a5c, 0 16px 28px #6e4c2b26;
+  --shadow-cream: 0 3px #b88c5140;
+  --shadow-community: inset 0 2px #f9e0b4, 0 3px #c29c68, 0 4px 12px #83603920;
+  --shadow-well: inset 0 1px 3px #bb976339;
+  --shadow-primary: inset 0 2px #ffffff66, 0 4px #5b98bc;
+  --shadow-pressed: inset 0 2px #ffffff66, 0 2px #5b98bc;
+  --shadow-selected: 0 1px var(--color-selected-edge);
 }
 
 :root {
-  --panel-background: #e1b671;
-
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.5;
   font-weight: 400;
-  color: #ffffff;
-  background: #ffffff;
+  color: var(--color-ink);
+  background: var(--color-surface);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -69,6 +110,11 @@ body {
 @layer base {
   #root {
     @apply min-h-screen w-full;
+  }
+
+  :where(a, button, input, textarea, select):focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: var(--focus-offset, 3px);
   }
 
   button {

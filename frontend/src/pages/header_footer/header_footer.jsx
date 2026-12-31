@@ -20,7 +20,7 @@ export default function HeaderFooter() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="flex w-full flex-wrap items-center justify-between gap-4 bg-(--panel-background) px-8 py-4">
+      <header className="flex w-full flex-wrap items-center justify-between gap-4 bg-panel px-8 py-4">
         <Link to="/" className="max-w-full" aria-label={t('headerFooter.home')}>
           <img
             className="block h-auto w-75 max-w-full"
@@ -79,7 +79,7 @@ export default function HeaderFooter() {
         <Outlet />
       </div>
 
-      <footer className="flex flex-wrap items-center justify-between gap-4 bg-(--panel-background) px-4 py-4 sm:px-8">
+      <footer className="flex flex-wrap items-center justify-between gap-4 bg-panel px-4 py-4 sm:px-8">
         <div className="flex flex-wrap items-center gap-4">
           <span>© Transcengotchi</span>
           <LanguageSelector />
