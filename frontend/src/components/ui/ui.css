@@ -86,6 +86,100 @@
     content: '';
   }
 
+  /* Compact actions and list choices share the blue selection state. */
+  .ui-button-compact,
+  .ui-button-quiet {
+    @apply min-h-10 rounded-tray border px-[0.8rem] py-2 font-bold;
+    box-shadow: 0 2px var(--button-edge);
+    border-color: var(--button-edge);
+  }
+
+  .ui-button-compact {
+    --button-edge: var(--color-action-edge);
+    @apply bg-action text-on-action;
+  }
+
+  .ui-button-compact[data-size='sm'] {
+    @apply min-h-0 px-2 py-dense text-caption;
+  }
+
+  .ui-button-compact:hover:enabled {
+    @apply bg-selected;
+  }
+
+  .ui-button-quiet {
+    --button-edge: var(--color-control-edge);
+    @apply bg-control text-on-badge;
+  }
+
+  .ui-button-compact:active:enabled,
+  .ui-button-quiet:active:enabled {
+    box-shadow: none;
+  }
+
+  .ui-button-filter {
+    @apply flex min-h-[2.4rem] items-center gap-[0.45rem] whitespace-nowrap rounded-field border border-control-edge bg-tray px-3 py-[0.45rem] text-subtle;
+  }
+
+  .ui-button-option {
+    @apply w-full rounded-item px-3 py-[0.65rem] text-left;
+  }
+
+  .ui-button-option[data-size='sm'] {
+    @apply min-h-[26px] px-dense py-[3px] text-caption;
+  }
+
+  .ui-button-quiet:hover:enabled,
+  .ui-button-filter:hover:enabled,
+  .ui-button-option:hover:enabled,
+  .ui-button-search:hover:enabled,
+  .ui-button-icon:hover:enabled {
+    @apply bg-control-hover;
+  }
+
+  .ui-button-filter[aria-selected='true'],
+  .ui-button-option[aria-pressed='true'] {
+    @apply bg-selected text-on-action shadow-selected;
+  }
+
+  .ui-button-filter[aria-selected='true'] {
+    @apply border-selected-edge font-label;
+  }
+
+  .ui-button-plain:hover:enabled {
+    @apply underline;
+  }
+
+  .ui-icon-button {
+    @apply grid shrink-0 place-items-center;
+  }
+
+  .ui-icon-button.ui-button-plain {
+    @apply size-6 rounded;
+  }
+
+  .ui-icon-button.ui-button-plain:hover:enabled {
+    @apply bg-ink/10;
+  }
+
+  .ui-button-icon {
+    @apply rounded-field border border-panel-edge bg-tray;
+    box-shadow: 0 2px var(--color-panel-edge);
+  }
+
+  .ui-button[hidden],
+  .ui-form-field[hidden] {
+    display: none;
+  }
+
+  .ui-card {
+    @apply rounded-card bg-surface p-5 text-foreground shadow-card wrap-anywhere;
+  }
+
+  .ui-modal {
+    @apply relative m-auto max-w-[calc(100vw-2rem)] rounded-lg bg-surface p-4 text-foreground shadow-overlay wrap-anywhere sm:p-8;
+  }
+
   .ui-panel {
     @apply border border-panel-edge bg-panel;
     box-shadow: var(--shadow-panel);
@@ -109,6 +203,18 @@
     box-shadow: var(--shadow-cream);
   }
 
+  .ui-panel-community {
+    @apply rounded-card border-community-edge bg-community font-compact text-ink shadow-community;
+  }
+
+  .ui-panel-well {
+    @apply rounded-tray border-0 bg-well shadow-well;
+  }
+
+  .ui-panel-tray {
+    @apply rounded-field border-0 bg-tray shadow-none;
+  }
+
   .ui-panel-title {
     @apply max-w-full px-5 pt-2 pb-[0.65rem] text-center leading-[1.15] font-extrabold wrap-anywhere;
     border-radius: 50% 50% 42% 42% / 45% 45% 55% 55%;
@@ -121,7 +227,53 @@
     @apply grid min-w-0 gap-[0.4rem];
   }
 
-  .ui-form-field input {
+  .ui-control {
+    @apply min-w-0 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .ui-input-standard,
+  .ui-select-standard {
+    @apply rounded-lg border border-border bg-surface text-foreground;
+  }
+
+  .ui-input-standard {
+    @apply w-full px-3 py-2;
+  }
+
+  .ui-select-standard {
+    @apply cursor-pointer px-2 py-1;
+    color-scheme: light;
+  }
+
+  .ui-select-standard option {
+    @apply bg-surface text-foreground;
+  }
+
+  .ui-select-inline {
+    @apply cursor-pointer font-[650];
+  }
+
+  .ui-input-compact,
+  .ui-input-search,
+  .ui-button-search,
+  .ui-textarea {
+    @apply rounded-field border border-control-edge bg-control text-ink;
+  }
+
+  .ui-input-compact {
+    @apply px-gutter py-[0.6rem];
+  }
+
+  .ui-input-search,
+  .ui-button-search {
+    @apply w-full px-2 py-[5px];
+  }
+
+  .ui-textarea {
+    @apply rounded-tray px-[9px] py-[7px];
+  }
+
+  .ui-input-cream {
     @apply h-control w-full min-w-0 rounded-card border-2 border-cream bg-cream px-gutter;
     color: var(--color-ink);
     box-shadow: var(--shadow-cream);
@@ -129,9 +281,12 @@
   }
 
   /* Field with an error. */
-  .ui-form-field input[aria-invalid='true'] {
-    outline: 2px solid var(--color-error);
-    outline-offset: -2px;
+  .ui-control[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+
+  .ui-inline-error {
+    @apply m-0 text-error;
   }
 
   .ui-field-error,
@@ -147,5 +302,67 @@
   /* General message above the button (e.g. wrong password, server down). */
   .ui-form-error {
     @apply rounded-[8px] bg-error-surface px-[0.8rem] py-[0.6rem];
+  }
+
+  .ui-badge {
+    @apply inline-grid min-w-5 h-5 shrink-0 place-items-center rounded-control bg-badge px-1 text-[0.7rem] font-bold text-on-badge;
+  }
+
+  .ui-button-filter[aria-selected='true'] .ui-badge {
+    @apply bg-[#d7e8e8] text-on-action;
+  }
+
+  .ui-badge-unread {
+    @apply h-[17px] min-w-[17px] bg-[#efbc99] text-micro text-[#604331];
+  }
+
+  .ui-avatar {
+    @apply grid shrink-0 place-items-center rounded-full border-surface object-cover;
+  }
+
+  .ui-avatar-sm { @apply size-16 border-2; }
+  .ui-avatar-md { @apply size-24 border-4; }
+  .ui-avatar-lg { @apply size-42 border-6; }
+  .ui-avatar-chat { @apply size-5 rounded-item; }
+  .ui-avatar-message { @apply size-[23px] rounded-item bg-badge; }
+
+  .ui-avatar-list {
+    @apply size-[2.4rem] rounded-field border border-control-edge bg-badge font-label text-on-badge;
+  }
+
+  .ui-progress {
+    --bar-color: var(--color-primary);
+    min-width: 0;
+  }
+
+  .ui-progress-hunger { --bar-color: var(--color-hunger); }
+  .ui-progress-health { --bar-color: var(--color-health); }
+  .ui-progress-energy { --bar-color: var(--color-energy); }
+
+  .ui-progress-label {
+    @apply mb-[0.35rem] flex flex-col items-center gap-[0.15rem] text-center text-caption wrap-anywhere;
+  }
+
+  .ui-progress-label strong {
+    font-size: 1rem;
+  }
+
+  .ui-progress progress {
+    @apply block h-2 w-full appearance-none overflow-hidden rounded-full border-0 bg-track;
+  }
+
+  /* Browsers expose different pseudo-elements for the native progress bar. */
+  .ui-progress progress::-webkit-progress-bar {
+    @apply rounded-full bg-track;
+  }
+
+  .ui-progress progress::-webkit-progress-value {
+    background: var(--bar-color);
+    border-radius: inherit;
+  }
+
+  .ui-progress progress::-moz-progress-bar {
+    background: var(--bar-color);
+    border-radius: inherit;
   }
 }

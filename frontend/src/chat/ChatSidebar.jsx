@@ -3,18 +3,9 @@ import Button from '../components/ui/Button';
 import ChatThread from './ChatThread';
 import { useChat } from './useChat';
 import { usePresenceStore } from '../store/presenceStore';
-// Keep the sprite as a separate file so each icon can reference its symbol by name.
-import icons from './chat-icons.svg?no-inline';
+import Icon from '../components/ui/Icon.jsx';
 import './chat.css';
 import { useTranslation } from 'react-i18next';
-
-function Icon({ name, size = 16 }) {
-  return (
-    <svg aria-hidden="true" width={size} height={size}>
-      <use href={icons + '#' + name} width={size} height={size} />
-    </svg>
-  );
-}
 
 function UnreadCount({ unreadCount }) {
   const { t } = useTranslation();

@@ -1,3 +1,4 @@
+import IconButton from './IconButton.jsx';
 import { useTranslation } from 'react-i18next';
 
 export default function Toast({ children, onDismiss, stacked = false, type = 'info' }) {
@@ -6,32 +7,30 @@ export default function Toast({ children, onDismiss, stacked = false, type = 'in
   const hasMessage = Boolean(children);
   const tone = {
     info: 'bg-surface-tinted',
-    success: 'bg-green-100',
+    success: 'bg-success-surface',
     error: 'bg-error-surface',
   }[type] ?? 'bg-surface-tinted';
 
   return (
-    <div className={stacked ? 'w-full max-w-sm' : 'fixed bottom-4 right-4 z-50 max-w-sm'}>
+    <div className={stacked ? 'w-full max-w-sm' : 'fixed bottom-4 right-4 z-50 max-w-[min(24rem,calc(100vw-2rem))]'}>
       <div
         className={
           hasMessage
-            ? `flex items-start gap-4 rounded-lg ${tone} p-4 text-foreground shadow-lg`
+            ? `flex items-start gap-4 rounded-lg ${tone} p-4 text-foreground shadow-overlay`
             : ""
         }
       >
-        <div className="min-w-0 flex-1" role="status">
+        <div className="min-w-0 flex-1 wrap-anywhere" role="status">
           {children}
         </div>
 
         {hasMessage && (
-          <button
-            type="button"
+          <IconButton
+            icon="close"
+            variant="plain"
+            label={t('common.dismissNotification')}
             onClick={onDismiss}
-            aria-label={t('common.dismissNotification')}
-            className="shrink-0 rounded px-2 focus-visible:outline-2 focus-visible:outline-focus"
-          >
-            ×
-          </button>
+          />
         )}
       </div>
     </div>

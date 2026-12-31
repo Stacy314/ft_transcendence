@@ -38,4 +38,21 @@
   <symbol id="arrow" viewBox="0 0 9 7" shape-rendering="crispEdges">
     <path fill="#695436" d="M2 0h1v1h-1z M3 0h1v1h-1z M3 1h1v1h-1z M4 1h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M4 4h1v1h-1z M5 4h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M2 6h1v1h-1z M3 6h1v1h-1z"/>
   </symbol>
+  <symbol id="camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.5 4h-5L8 6H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3l-1.5-2Z"/>
+    <circle cx="12" cy="12" r="3"/>
+  </symbol>
+  <symbol id="logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 17l5-5-5-5M15 12H3" />
+    <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" />
+  </symbol>
+  <symbol id="close" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <path d="M4 4l8 8M12 4l-8 8" />
+  </symbol>
+  <symbol id="previous" viewBox="0 0 16 16" fill="currentColor">
+    <path d="M14 1L1 8l13 7z" />
+  </symbol>
+  <symbol id="next" viewBox="0 0 16 16" fill="currentColor">
+    <path d="M2 1l13 7-13 7z" />
+  </symbol>
 </svg>

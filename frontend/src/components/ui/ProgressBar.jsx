@@ -1,26 +1,15 @@
-export default function ProgressBar({ value, label }) {
-    const percentage = Math.min(100, Math.max(0, value));
+import './ui.css';
 
-    return (
-        <div>
-            <div className="mb-1 flex justify-between text-sm">
-                <span>{label}</span>
-                <span>{percentage}</span>
-            </div>
+export default function ProgressBar({ value, label, tone = 'primary', className = '' }) {
+  const percentage = Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : 0;
 
-            <div
-                role="progressbar"
-                aria-label={label}
-                aria-valuenow={percentage}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                className="h-3 overflow-hidden rounded-full bg-surface-tinted"
-                >
-                <div
-                    className="h-full rounded-full bg-primary"
-                    style={{ width: `${percentage}%`}}
-                />
-            </div>
-        </div>
-    );
+  return (
+    <div className={`ui-progress ui-progress-${tone} ${className}`.trim()}>
+      <div className="ui-progress-label">
+        <span>{label}</span>
+        <strong>{percentage}%</strong>
+      </div>
+      <progress aria-label={label} max={100} value={percentage} />
+    </div>
+  );
 }

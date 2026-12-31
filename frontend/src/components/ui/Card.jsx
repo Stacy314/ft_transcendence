@@ -1,9 +1,5 @@
-export default function Card({children}) {
-    return (
-        <div
-            className="text-foreground bg-surface rounded-2xl p-5 shadow-card"
-        >
-        {children}
-        </div>
-    );
+import './ui.css';
+
+export default function Card({ as: Element = 'div', className = '', ...props }) {
+  return <Element className={`ui-card ${className}`.trim()} {...props} />;
 }

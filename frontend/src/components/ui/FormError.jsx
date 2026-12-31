@@ -1,9 +1,9 @@
 import './ui.css';
 
-export default function FormError({ className = '', ...props }) {
+export default function FormError({ variant = 'form', className = '', ...props }) {
   return (
     <p
-      className={`ui-form-error ${className}`.trim()}
+      className={`ui-${variant}-error ${className}`.trim()}
       role="alert"
       {...props}
     />

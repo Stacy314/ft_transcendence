@@ -1,3 +1,5 @@
+import Input from './Input.jsx';
+import FormError from './FormError.jsx';
 import './ui.css';
 
 // One field: label, input, and its error message (linked for screen readers).
@@ -5,6 +7,7 @@ export default function FormField({
   id,
   name = id,
   type = 'text',
+  variant = 'cream',
   label,
   error,
   hidden = false,
@@ -25,7 +28,8 @@ export default function FormField({
       aria-hidden={hidden || undefined}
     >
       <label htmlFor={id}>{label}</label>
-      <input
+      <Input
+        variant={variant}
         id={id}
         name={name}
         type={type}
@@ -35,9 +39,9 @@ export default function FormField({
         {...inputProps}
       />
       {error && (
-        <p id={errorId} className="ui-field-error">
+        <FormError id={errorId} variant="field">
           {error}
-        </p>
+        </FormError>
       )}
     </div>
   );

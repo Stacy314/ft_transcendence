@@ -1,10 +1,10 @@
-export default function Input(props) {
-    return (
-        <input
-        {...props}
-        className="w-full rounded-lg border border-border px-3 py-2
-        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
-        aria-invalid:border-error disabled:opacity-50 disabled:cursor-not-allowed"
-        />
-    );
+import './ui.css';
+
+export default function Input({ variant = 'standard', className = '', ...props }) {
+  return (
+    <input
+      className={`ui-control ui-input-${variant} ${className}`.trim()}
+      {...props}
+    />
+  );
 }
