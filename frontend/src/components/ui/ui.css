@@ -224,7 +224,11 @@
   }
 
   .ui-form-field {
-    @apply grid min-w-0 gap-[0.4rem];
+    @apply grid min-w-0 grid-cols-1 gap-[0.4rem];
+  }
+
+  .ui-form-field .ui-field-error {
+    grid-column: -2 / -1;
   }
 
   .ui-control {

@@ -1,3 +1,4 @@
+import Button from './ui/Button.jsx';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useMe } from '../hooks/useMe';
 import { useTranslation } from 'react-i18next';
@@ -14,9 +15,9 @@ export default function ProtectedRoute() {
     return (
       <div role="alert">
         <p>{t('auth.sessionVerificationFailed')}</p>
-        <button type="button" disabled={isFetching} onClick={() => refetch()}>
+        <Button busy={isFetching} onClick={() => refetch()}>
           {isFetching ? t('auth.checking') : t('common.tryAgain')}
-        </button>
+        </Button>
       </div>
     );
   }

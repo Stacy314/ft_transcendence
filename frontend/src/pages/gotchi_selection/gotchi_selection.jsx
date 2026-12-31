@@ -1,3 +1,4 @@
+import IconButton from '../../components/ui/IconButton.jsx';
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import CatSprite from '../../components/CatSprite.jsx';
@@ -90,7 +91,7 @@ function GotchiSelectionForm() {
         {errorMessage && (
           <FormError className="rounded-2xl">{errorMessage}</FormError>
         )}
-        <Button type="submit" className="px-0" disabled={!canSubmit}>
+        <Button type="submit" className="px-0" busy={isSaving} disabled={!canSubmit}>
           {isSaving ? t('common.saving') : t('gotchiSelection.confirm')}
         </Button>
       </form>
@@ -105,15 +106,14 @@ function GotchiCarousel({ gotchi, position, disabled, onStep }) {
   })
   return (
     <div className="gotchi-carousel" role="group" aria-label={t('gotchiSelection.carousel')}>
-      <Button
+      <IconButton
+        icon="previous"
         variant="round"
         className="gotchi-arrow"
-        aria-label={t('gotchiSelection.previous')}
+        label={t('gotchiSelection.previous')}
         disabled={disabled}
         onClick={() => onStep(-1)}
-      >
-        &#9664;
-      </Button>
+      />
       <Panel variant="inset" className="gotchi-card" aria-live="polite">
         <span className="gotchi-image" aria-hidden="true">
           {gotchi.image ? (
@@ -131,15 +131,14 @@ function GotchiCarousel({ gotchi, position, disabled, onStep }) {
           {position} / {GOTCHIS.length}
         </span>
       </Panel>
-      <Button
+      <IconButton
+        icon="next"
         variant="round"
         className="gotchi-arrow"
-        aria-label={t('gotchiSelection.next')}
+        label={t('gotchiSelection.next')}
         disabled={disabled}
         onClick={() => onStep(1)}
-      >
-        &#9654;
-      </Button>
+      />
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import FormError from '../../components/ui/FormError.jsx';
+import ProgressBar from '../../components/ui/ProgressBar.jsx';
 import { Navigate } from 'react-router-dom';
 import ChatSidebar from '../../chat/ChatSidebar';
 import { useCurrentUser } from '../../hooks/useMe';
@@ -26,9 +28,9 @@ const PAGE_CLASSES =
 const SCENE_ID = 'dashboard-gotchi-scene';
 
 const GOTCHI_STATS = [
-  { key: 'hunger', label: 'dashboard.hunger', color: '#f58b68' },
-  { key: 'health', label: 'dashboard.health', color: '#87c96b' },
-  { key: 'energy', label: 'dashboard.energy', color: '#7b9fed' },
+  { key: 'hunger', label: 'dashboard.hunger' },
+  { key: 'health', label: 'dashboard.health' },
+  { key: 'energy', label: 'dashboard.energy' },
 ];
 
 const CARE_ACTIONS = [
@@ -125,7 +127,7 @@ function DashboardContent({ gotchi }) {
           isPending={isPending}
           readyAt={gotchi.ready_at}
         />
-        {rejected && <p role="alert">{t(getApiError(rejected.error).message)}</p>}
+        {rejected && <FormError>{t(getApiError(rejected.error).message)}</FormError>}
       </Panel>
     </main>
   );
@@ -178,28 +180,10 @@ function GotchiScene({ speciesId, activeAction, onActionComplete }) {
 function GotchiStats({ gotchi }) {
   const { t } = useTranslation();
   return (
-    <div className="mx-2 grid grid-cols-3 gap-3 rounded-3xl bg-[#fff3da80] p-3">
-      {GOTCHI_STATS.map(({ key, label, color }) => (
-        <StatBar key={key} label={t(label)} value={gotchi[key]} color={color} />
+    <div className="mx-2 grid grid-cols-3 gap-3 rounded-3xl bg-cream/50 p-3">
+      {GOTCHI_STATS.map(({ key, label }) => (
+        <ProgressBar key={key} label={t(label)} value={gotchi[key]} tone={key} />
       ))}
-    </div>
-  );
-}
-
-function StatBar({ label, value, color }) {
-  return (
-    <div>
-      <div className="dashboard-stat-label flex flex-col items-center justify-between">
-        <span>{label}</span>
-        <strong className="text-[1rem]">{value}%</strong>
-      </div>
-      <progress
-        className="dashboard-stat-progress block h-2 w-full appearance-none overflow-hidden rounded-full border-0"
-        aria-label={label}
-        max={100}
-        value={value}
-        style={{ '--stat-color': color }}
-      />
     </div>
   );
 }

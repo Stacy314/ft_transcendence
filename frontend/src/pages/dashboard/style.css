@@ -30,32 +30,6 @@
   background: radial-gradient(ellipse, #59412d45, transparent 70%);
 }
 
-.dashboard-stat-label {
-  gap: 0.15rem;
-  margin-bottom: 0.35rem;
-  font-size: 0.75rem;
-}
-
-.dashboard-stat-progress {
-  background: #faf3e8;
-}
-
-/* Browsers expose different pseudo-elements for the native progress bar. */
-.dashboard-stat-progress::-webkit-progress-bar {
-  background: #faf3e8;
-  border-radius: 999px;
-}
-
-.dashboard-stat-progress::-webkit-progress-value {
-  background: var(--stat-color);
-  border-radius: 999px;
-}
-
-.dashboard-stat-progress::-moz-progress-bar {
-  background: var(--stat-color);
-  border-radius: 999px;
-}
-
 .dashboard-care-button {
   width: clamp(3.5rem, 12vw, 4rem);
   font-size: 0.8rem;

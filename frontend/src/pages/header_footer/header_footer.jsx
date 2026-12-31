@@ -1,6 +1,8 @@
+import FormError from '../../components/ui/FormError.jsx';
+import Icon from '../../components/ui/Icon.jsx';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import logo from '../../assets/transcendochi-logo.svg';
-import Button from '../../components/ui/Button.jsx';
+import Button, { ButtonLink } from '../../components/ui/Button.jsx';
 import { useLogout } from '../../hooks/useAuthActions';
 import { useFriendRequestNotifications } from '../../hooks/useFriendRequestNotifications';
 import { useCurrentUser } from '../../hooks/useMe';
@@ -36,12 +38,12 @@ export default function HeaderFooter() {
             className="flex flex-wrap items-center gap-3"
             aria-label={t('headerFooter.account')}
           >
-            <Link className="ui-button-secondary no-underline" to="/friends">
+            <ButtonLink to="/friends">
               {t('friends.title')}
-            </Link>
-            <Link className="ui-button-secondary no-underline" to="/profile">
+            </ButtonLink>
+            <ButtonLink to="/profile">
               {t('navigation.profile')}
-            </Link>
+            </ButtonLink>
             <Button
               variant="secondary"
               busy={logout.isPending}
@@ -50,29 +52,16 @@ export default function HeaderFooter() {
               title={logout.isPending ? t('navigation.loggingOut') : t('navigation.signOut')}
               className="flex items-center gap-2"
             >
-              <svg
-                aria-hidden="true"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M10 17l5-5-5-5M15 12H3" />
-                <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" />
-              </svg>
+              <Icon name="logout" size={20} />
               {logout.isPending ? t('navigation.loggingOut') : t('navigation.signOut')}
             </Button>
           </nav>
         )}
       </header>
       {logout.isError && (
-        <p className="m-0 px-8 py-3 text-[#842e22]" role="alert">
+        <FormError variant="inline" className="px-8 py-3">
           {t(getApiError(logout.error).message)}
-        </p>
+        </FormError>
       )}
 
       <div className="grid w-full flex-1 place-items-center">

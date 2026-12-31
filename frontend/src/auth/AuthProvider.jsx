@@ -1,3 +1,4 @@
+import Button from '../components/ui/Button.jsx';
 import { useEffect, useState } from 'react';
 import { apiRequest } from '../api/client';
 import { AuthContext } from './AuthContext';
@@ -40,9 +41,9 @@ export default function AuthProvider({ children }) {
   if (error) return (
     <div role="alert">
       <p>{error}</p>
-      <button onClick={() => { setError(''); setLoading(true); setAttempt(value => value + 1); }}>
+      <Button onClick={() => { setError(''); setLoading(true); setAttempt(value => value + 1); }}>
         {t('common.tryAgain')}
-      </button>
+      </Button>
     </div>
   );
 
