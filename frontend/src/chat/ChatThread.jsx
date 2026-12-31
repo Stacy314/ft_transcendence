@@ -1,5 +1,8 @@
 import { useLayoutEffect, useRef, useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import Avatar from '../components/ui/Avatar.jsx';
+import Button from '../components/ui/Button.jsx';
+import Panel from '../components/ui/Panel.jsx';
 
 function isScrolledToBottom(messageList) {
   const distanceFromBottom =
@@ -127,7 +130,7 @@ function ChatMessage({ message, sender, messageTimeFormatter }) {
       data-unread={message.unread ? message.id : undefined}
       className={message.senderId === 'self' ? 'chat-own' : ''}
     >
-      <img src={sender?.avatar} alt="" />
+      <Avatar size="message" src={sender?.avatar} />
       <div>
         <strong>{sender?.username ?? t('chat.unknownUser')}</strong>{' '}
         <time dateTime={new Date(message.time).toISOString()}>
@@ -170,7 +173,8 @@ export default function ChatThread({
 
   return (
     <div className="chat-history">
-      <div
+      <Panel
+        variant="well"
         className="chat-log"
         ref={messageListRef}
         role="region"
@@ -180,7 +184,7 @@ export default function ChatThread({
       >
         {thread.loading && <p role="status">{t('chat.loadingMessages')}</p>}
         {thread.nextBeforeId && (
-          <button onClick={onLoadOlder}>{t('chat.loadOlderMessages')}</button>
+          <Button variant="plain" onClick={onLoadOlder}>{t('chat.loadOlderMessages')}</Button>
         )}
         {!thread.loading && !thread.messages.length && (
           <p>
@@ -198,12 +202,12 @@ export default function ChatThread({
             messageTimeFormatter={messageTimeFormatter}
           />
         ))}
-      </div>
+      </Panel>
 
       {hasUnreadBelow && (
-        <button className="chat-jump" onClick={scrollToLatestMessage}>
+        <Button variant="compact" size="sm" className="chat-jump" onClick={scrollToLatestMessage}>
           {t('chat.newMessages')} ↓
-        </button>
+        </Button>
       )}
     </div>
   );

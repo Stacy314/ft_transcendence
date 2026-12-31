@@ -3,6 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCurrentUser } from '../../hooks/useMe';
 import { apiRequest } from '../../api/client';
+import Avatar from '../../components/ui/Avatar.jsx';
+import Badge from '../../components/ui/Badge.jsx';
+import Button from '../../components/ui/Button.jsx';
+import FormError from '../../components/ui/FormError.jsx';
+import Input from '../../components/ui/Input.jsx';
+import Panel from '../../components/ui/Panel.jsx';
 import './style.css';
 
 const USERNAME_PATTERN = /^[a-zA-Z0-9_]{3,20}$/;
@@ -21,7 +27,7 @@ function PersonRow({ person, children }) {
   const username = personName(person, t);
   return (
     <li className="friends-row">
-      <span className="friends-avatar" aria-hidden="true">{username.slice(0, 1).toUpperCase()}</span>
+      <Avatar size="list" fallback={username.slice(0, 1).toUpperCase()} />
       <span className="friends-username">{username}</span>
       {children && <div className="friends-row-actions">{children}</div>}
     </li>
@@ -97,6 +103,21 @@ export default function Friends() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: friendsKey }),
   });
 
+  function navigateTabs(event) {
+    const current = TABS.findIndex((tab) => tab.id === activeTab);
+    const last = TABS.length - 1;
+    const next = {
+      ArrowRight: current === last ? 0 : current + 1,
+      ArrowLeft: current === 0 ? last : current - 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    setActiveTab(TABS[next].id);
+    event.currentTarget.querySelectorAll('[role="tab"]')[next].focus();
+  }
+
   function submitUsername(event) {
     event.preventDefault();
     const trimmedUsername = username.trim();
@@ -129,7 +150,7 @@ export default function Friends() {
   const showSuggestions = searchUsername.length > 0;
 
   return (
-    <main className="friends-page">
+    <Panel as="main" variant="community" className="friends-page">
       <header className="friends-heading">
         <div>
           <p className="friends-eyebrow">{t('friends.community')}</p>
@@ -138,10 +159,13 @@ export default function Friends() {
         <p className="friends-total">{t('friends.connected', { count: lists.friends.length })}</p>
       </header>
 
-      <form className="friends-add" onSubmit={submitUsername}>
+      <Panel as="form" variant="tray" className="friends-add" onSubmit={submitUsername}>
         <label htmlFor="friend-username">{t('friends.addByUsername')}</label>
         <div className="friends-add-controls">
-          <input
+          <Input
+            variant="compact"
+            className="flex-1"
+            aria-invalid={Boolean(formError)}
             id="friend-username"
             name="username"
             autoComplete="off"
@@ -153,13 +177,12 @@ export default function Friends() {
               setFormMessage('');
             }}
             aria-autocomplete="list"
-            aria-expanded={showSuggestions}
-            aria-controls="friend-username-suggestions"
+            aria-controls={showSuggestions ? 'friend-username-suggestions' : undefined}
             aria-describedby={formError ? 'friends-form-error' : undefined}
           />
-          <button type="submit" disabled={addFriend.isPending}>
+          <Button variant="compact" type="submit" busy={addFriend.isPending}>
             {addFriend.isPending ? t('friends.sending') : t('friends.send')}
-          </button>
+          </Button>
           {showSuggestions && (
             <div
               id="friend-username-suggestions"
@@ -169,18 +192,18 @@ export default function Friends() {
             >
               {suggestionsQuery.isPending && <p role="status">{t('chat.searching')}</p>}
               {suggestionsQuery.isError && (
-                <p className="friends-error" role="alert">{suggestionsQuery.error.message}</p>
+                <FormError variant="inline">{suggestionsQuery.error.message}</FormError>
               )}
               {!suggestionsQuery.isPending && !suggestionsQuery.isError && suggestions.length > 0 && (
                 <ul>
                   {suggestions.map((suggestion) => (
                     <li key={suggestion.id}>
-                      <button
-                        type="button"
+                      <Button
+                        variant="option"
                         onClick={() => setUsername(suggestion.username)}
                       >
                         {suggestion.username}
-                      </button>
+                      </Button>
                     </li>
                   ))}
                 </ul>
@@ -190,31 +213,40 @@ export default function Friends() {
         </div>
         <div className="friends-feedback">
           {formError && (
-            <p id="friends-form-error" className="friends-error" role="alert">
+            <FormError variant="inline" id="friends-form-error">
               {formError.key ? t(formError.key) : formError}
-            </p>
+            </FormError>
           )}
           {formMessage && <p className="friends-success" role="status">{t(formMessage)}</p>}
         </div>
-      </form>
+      </Panel>
 
-      <div className="friends-tabs" role="tablist" aria-label={t('friends.lists')}>
+      <div
+        className="friends-tabs"
+        role="tablist"
+        aria-label={t('friends.lists')}
+        onKeyDown={navigateTabs}
+      >
         {TABS.map((tab) => (
-          <button
+          <Button
             key={tab.id}
             id={`friends-tab-${tab.id}`}
-            type="button"
+            variant="filter"
             role="tab"
+            tabIndex={activeTab === tab.id ? 0 : -1}
             aria-selected={activeTab === tab.id}
             aria-controls="friends-panel"
             onClick={() => setActiveTab(tab.id)}
           >
-            {t(tab.label)}<span>{lists[tab.id].length}</span>
-          </button>
+            {t(tab.label)}<Badge>{lists[tab.id].length}</Badge>
+          </Button>
         ))}
       </div>
 
-      <section
+      <Panel
+        as="section"
+        variant="well"
+        tabIndex={0}
         id="friends-panel"
         className="friends-list-panel"
         role="tabpanel"
@@ -224,7 +256,7 @@ export default function Friends() {
         {friendsQuery.isError && (
           <div className="friends-message" role="alert">
             <p>{friendsQuery.error.message}</p>
-            <button type="button" onClick={() => friendsQuery.refetch()}>{t('common.tryAgain')}</button>
+            <Button variant="compact" busy={friendsQuery.isFetching} onClick={() => friendsQuery.refetch()}>{t('common.tryAgain')}</Button>
           </div>
         )}
         {!friendsQuery.isPending && !friendsQuery.isError && activeList.length === 0 && (
@@ -236,45 +268,42 @@ export default function Friends() {
           <ul className="friends-list">
             {activeTab === 'friends' && lists.friends.map((friend) => (
               <PersonRow key={friend.id} person={friend}>
-                <button
-                  type="button"
-                  className="friends-secondary-action"
+                <Button
+                  variant="quiet"
                   disabled={removeFriend.isPending}
                   onClick={() => removeFriend.mutate(friend.id)}
                   aria-label={t('friends.removeLabel', { username: personName(friend, t) })}
-                >{t('friends.remove')}</button>
+                >{t('friends.remove')}</Button>
               </PersonRow>
             ))}
             {activeTab === 'incoming' && lists.incoming.map((request) => (
               <PersonRow key={request.id} person={request}>
-                <button
-                  type="button"
+                <Button
+                  variant="compact"
                   disabled={requestAction.isPending}
                   onClick={() => requestAction.mutate({ id: request.id, status: 'accepted' })}
-                >{t('friends.accept')}</button>
-                <button
-                  type="button"
-                  className="friends-secondary-action"
+                >{t('friends.accept')}</Button>
+                <Button
+                  variant="quiet"
                   disabled={requestAction.isPending}
                   onClick={() => requestAction.mutate({ id: request.id, status: 'rejected' })}
-                >{t('friends.decline')}</button>
+                >{t('friends.decline')}</Button>
               </PersonRow>
             ))}
             {activeTab === 'outgoing' && lists.outgoing.map((request) => (
               <PersonRow key={request.id} person={request}>
-                <button
-                  type="button"
-                  className="friends-secondary-action"
+                <Button
+                  variant="quiet"
                   disabled={requestAction.isPending}
                   onClick={() => requestAction.mutate({ id: request.id })}
-                >{t('friends.cancel')}</button>
+                >{t('friends.cancel')}</Button>
               </PersonRow>
             ))}
           </ul>
         )}
-        {requestAction.isError && <p className="friends-error" role="alert">{requestAction.error.message}</p>}
-        {removeFriend.isError && <p className="friends-error" role="alert">{removeFriend.error.message}</p>}
-      </section>
-    </main>
+        {requestAction.isError && <FormError variant="inline">{requestAction.error.message}</FormError>}
+        {removeFriend.isError && <FormError variant="inline">{removeFriend.error.message}</FormError>}
+      </Panel>
+    </Panel>
   );
 }

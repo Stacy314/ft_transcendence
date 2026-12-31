@@ -3,15 +3,8 @@
   align-self: start;
   margin: 2rem auto;
   padding: 1.25rem;
-  border: 1px solid #caa366;
-  border-radius: 16px;
-  background: #e8c48a;
-  box-shadow:
-    inset 0 2px #f9e0b4,
-    0 3px #c29c68,
-    0 4px 12px #83603920;
-  color: #514535;
-  font: 14px/1.45 system-ui, sans-serif;
+  font-size: var(--text-control);
+  line-height: 1.45;
 }
 
 .friends-heading {
@@ -24,22 +17,22 @@
 
 .friends-heading h1 {
   margin: 0;
-  color: #493c2d;
-  font-size: 1.5rem;
+  color: var(--color-heading);
+  font-size: var(--text-title);
   line-height: 1.1;
 }
 
 .friends-eyebrow {
   margin: 0 0 0.35rem;
-  color: #705c40;
+  color: var(--color-subtle);
   font-size: 0.68rem;
-  font-weight: 750;
+  font-weight: var(--font-weight-label);
   letter-spacing: 0.08em;
 }
 
 .friends-total {
   margin: 0 0 0.15rem;
-  color: #69583f;
+  color: var(--color-subtle);
   font-size: 0.8rem;
 }
 
@@ -47,58 +40,20 @@
   display: grid;
   gap: 0.55rem;
   padding: 0.8rem;
-  border: 1px solid #cfb07c;
-  border-radius: 10px;
-  background: #efd5a6;
+  border: 1px solid var(--color-control-edge);
+  border-radius: var(--radius-tray);
 }
 
 .friends-add label {
-  color: #5b4b36;
-  font-size: 0.75rem;
-  font-weight: 750;
+  color: var(--color-ink);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-label);
 }
 
 .friends-add-controls {
   position: relative;
   display: flex;
   gap: 0.5rem;
-}
-
-.friends-add-controls input {
-  min-width: 0;
-  flex: 1;
-  padding: 0.6rem 0.7rem;
-  border: 1px solid #cfb07c;
-  border-radius: 9px;
-  background: #f5dfb7;
-  color: #514535;
-  font: inherit;
-}
-
-.friends-add-controls button,
-.friends-row-actions button,
-.friends-message button {
-  min-height: 2.5rem;
-  padding: 0.5rem 0.8rem;
-  border: 1px solid #91a9a4;
-  border-radius: 10px;
-  background: #aed7e7;
-  box-shadow: 0 2px #91a9a4;
-  color: #304d59;
-  font: inherit;
-  font-weight: 700;
-}
-
-.friends-add-controls button:hover,
-.friends-row-actions button:hover,
-.friends-message button:hover {
-  background: #b7daea;
-}
-
-.friends-add-controls button:disabled,
-.friends-row-actions button:disabled {
-  cursor: wait;
-  opacity: 0.6;
 }
 
 .friends-suggestions {
@@ -108,16 +63,16 @@
   left: 0;
   width: min(100%, 28rem);
   overflow: hidden;
-  border: 1px solid #cfb07c;
-  border-radius: 9px;
-  background: #f5dfb7;
+  --focus-offset: -3px;
+  border: 1px solid var(--color-control-edge);
+  border-radius: var(--radius-field);
+  background: var(--color-control);
   box-shadow: 0 4px 12px #83603930;
 }
 
 .friends-suggestions p {
   margin: 0;
   padding: 0.65rem 0.75rem;
-  color: #69583f;
 }
 
 .friends-suggestions ul {
@@ -130,81 +85,19 @@
   margin-top: 0.2rem;
 }
 
-.friends-suggestions button {
-  width: 100%;
-  padding: 0.65rem 0.75rem;
-  border: 0;
-  border-radius: 7px;
-  background: transparent;
-  color: #514535;
-  font: inherit;
-  text-align: left;
-}
-
-.friends-suggestions button:hover,
-.friends-suggestions button:focus-visible {
-  background: #f6e5c7;
-  outline: none;
-}
-
 .friends-tabs {
   display: flex;
   gap: 0.35rem;
   overflow-x: auto;
+  --focus-offset: -3px;
   padding: 0.9rem 0 0.7rem;
-}
-
-.friends-tabs button {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 2.4rem;
-  padding: 0.45rem 0.75rem;
-  border: 1px solid #cfb07c;
-  border-radius: 9px;
-  background: #efd5a6;
-  color: #69583f;
-  font: inherit;
-  white-space: nowrap;
-}
-
-.friends-tabs button:hover {
-  background: #f6e5c7;
-}
-
-.friends-tabs button[aria-selected="true"] {
-  border-color: #97b6b7;
-  background: #b7daea;
-  box-shadow: 0 1px #97b6b7;
-  color: #304d59;
-  font-weight: 750;
-}
-
-.friends-tabs button span {
-  display: inline-grid;
-  min-width: 1.25rem;
-  height: 1.25rem;
-  place-items: center;
-  padding: 0 0.25rem;
-  border-radius: 12px;
-  background: #f5e3c3;
-  color: #604f38;
-  font-size: 0.7rem;
-  font-weight: 700;
-}
-
-.friends-tabs button[aria-selected="true"] span {
-  background: #d7e8e8;
-  color: #304d59;
 }
 
 .friends-list-panel {
   min-height: 12rem;
   overflow: hidden;
-  border: 1px solid #caa66f;
-  border-radius: 10px;
-  background: #f3dfbb;
-  box-shadow: inset 0 1px 3px #bb976339;
+  border: 1px solid var(--color-control-edge);
+  --focus-offset: -3px;
 }
 
 .friends-list {
@@ -219,7 +112,7 @@
   gap: 0.7rem;
   min-height: 4rem;
   padding: 0.45rem;
-  border-radius: 9px;
+  border-radius: var(--radius-field);
 }
 
 .friends-row + .friends-row {
@@ -227,27 +120,13 @@
 }
 
 .friends-row:hover {
-  background: #f6e5c7;
-}
-
-.friends-avatar {
-  display: grid;
-  flex: 0 0 2.4rem;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  border: 1px solid #cfb07c;
-  border-radius: 9px;
-  background: #f5e3c3;
-  color: #604f38;
-  font-weight: 750;
+  background: var(--color-control-hover);
 }
 
 .friends-username {
   min-width: 0;
   flex: 1;
   overflow-wrap: anywhere;
-  color: #514535;
   font-weight: 700;
 }
 
@@ -258,46 +137,21 @@
   gap: 0.4rem;
 }
 
-.friends-row-actions .friends-secondary-action {
-  border-color: #cfb07c;
-  background: #f5dfb7;
-  box-shadow: 0 2px #cfb07c;
-  color: #604f38;
-}
-
-.friends-row-actions .friends-secondary-action:hover {
-  background: #f6e5c7;
-}
-
 .friends-message {
   margin: 0;
   padding: 1.5rem 1rem;
-  color: #69583f;
-}
-
-.friends-error {
-  margin: 0;
-  color: #842e22;
+  color: var(--color-subtle);
 }
 
 .friends-success {
   margin: 0;
-  color: #305b42;
+  color: var(--color-success);
 }
 
 .friends-feedback {
   display: flex;
   min-height: 1.45rem;
   align-items: center;
-}
-
-.friends-add :focus-visible,
-.friends-tabs :focus-visible,
-.friends-row-actions :focus-visible,
-.friends-suggestions :focus-visible,
-.friends-message :focus-visible {
-  outline: 2px solid #356681;
-  outline-offset: 2px;
 }
 
 @media (max-width: 36rem) {

@@ -1,18 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
-import Button from '../components/ui/Button';
+import Avatar from '../components/ui/Avatar.jsx';
+import Badge from '../components/ui/Badge.jsx';
+import Button from '../components/ui/Button.jsx';
+import FormError from '../components/ui/FormError.jsx';
+import Icon from '../components/ui/Icon.jsx';
+import IconButton from '../components/ui/IconButton.jsx';
+import Input from '../components/ui/Input.jsx';
+import Panel from '../components/ui/Panel.jsx';
+import Select from '../components/ui/Select.jsx';
+import Textarea from '../components/ui/Textarea.jsx';
 import ChatThread from './ChatThread';
 import { useChat } from './useChat';
 import { usePresenceStore } from '../store/presenceStore';
-import Icon from '../components/ui/Icon.jsx';
 import './chat.css';
 import { useTranslation } from 'react-i18next';
 
 function UnreadCount({ unreadCount }) {
   const { t } = useTranslation();
   return unreadCount > 0 ? (
-    <span className="chat-count" aria-label={t('chat.unreadCount', { count: unreadCount })}>
+    <Badge variant="unread" className="chat-count" aria-label={t('chat.unreadCount', { count: unreadCount })}>
       {unreadCount}
-    </span>
+    </Badge>
   ) : null;
 }
 
@@ -32,12 +40,12 @@ function Person({ user, selected, unreadCount, onClick }) {
   // Search results and private conversations share this row. Only a conversation
   // has a selected state and an unread count.
   return (
-    <button className="chat-person" onClick={onClick} aria-pressed={selected}>
-      <img src={user.avatar} alt="" />
+    <Button variant="option" size="sm" className="chat-person" onClick={onClick} aria-pressed={selected}>
+      <Avatar size="chat" src={user.avatar} />
       <b>{user.username}</b>
       <Status userId={user.id} />
       <UnreadCount unreadCount={unreadCount} />
-    </button>
+    </Button>
   );
 }
 
@@ -81,7 +89,8 @@ function UserSearch({ searchUsers, reportError, onOpenPrivate }) {
 
   return (
     <>
-      <button
+      <Button
+        variant="search"
         ref={searchButtonRef}
         className="chat-search-toggle"
         aria-expanded={isSearchOpen}
@@ -89,11 +98,12 @@ function UserSearch({ searchUsers, reportError, onOpenPrivate }) {
       >
         <Icon name="search" />
         {t('chat.findUser')}
-      </button>
+      </Button>
 
       {isSearchOpen && (
-        <div className="chat-search">
-          <input
+        <Panel variant="tray" className="chat-search">
+          <Input
+            variant="search"
             autoFocus
             type="search"
             value={query}
@@ -120,7 +130,7 @@ function UserSearch({ searchUsers, reportError, onOpenPrivate }) {
           ) : (
             !matchingUsers.length && <p role="status">{t('chat.noUsersFound')}</p>
           )}
-        </div>
+        </Panel>
       )}
     </>
   );
@@ -136,7 +146,7 @@ function ConversationDirectory({ chat, unreadCountsByThread }) {
   );
 
   return (
-    <div className="chat-directory">
+    <Panel variant="tray" className="chat-directory">
       <label htmlFor="chat-channel">
         {t('chat.channels')} <UnreadCount unreadCount={channelUnread} />
       </label>
@@ -147,7 +157,8 @@ function ConversationDirectory({ chat, unreadCountsByThread }) {
       >
         <Icon name="globe" />
         {/* A private conversation leaves the channel picker on its placeholder. */}
-        <select
+        <Select
+          variant="inline"
           id="chat-channel"
           value={chat.active.type === 'channel' ? chat.active.id : ''}
           onChange={(event) => chat.select(event.target.value)}
@@ -163,7 +174,7 @@ function ConversationDirectory({ chat, unreadCountsByThread }) {
                 : ''}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <h3>{t('chat.privateMessages')}</h3>
@@ -178,7 +189,7 @@ function ConversationDirectory({ chat, unreadCountsByThread }) {
             onClick={() => chat.select(thread.id)}
           />
         ))}
-    </div>
+    </Panel>
   );
 }
 
@@ -261,7 +272,7 @@ function MessageComposer({
         onSend();
       }}
     >
-      <textarea
+      <Textarea
         rows={1}
         maxLength={2000}
         readOnly={isSending}
@@ -284,7 +295,7 @@ function MessageComposer({
         }}
       />
 
-      <Button type="submit" disabled={!draftText.trim() || isSending}>
+      <Button variant="compact" size="sm" type="submit" busy={isSending} disabled={!draftText.trim()}>
         <Icon name="plane" size={14} />
         {t('chat.send')}
       </Button>
@@ -307,7 +318,7 @@ export default function ChatSidebar({ account }) {
         <p role={chat.error ? 'alert' : 'status'}>
           {errorMessage || t('chat.loadingChat')}
         </p>
-        {chat.error && <button onClick={chat.retry}>{t('chat.retryChat')}</button>}
+        {chat.error && <Button variant="compact" size="sm" onClick={chat.retry}>{t('chat.retryChat')}</Button>}
       </aside>
     );
   const peer = chat.users[chat.active.peerId];
@@ -315,22 +326,25 @@ export default function ChatSidebar({ account }) {
   // The desktop layout reserves sidebar space only while data-open is true.
   return (
     <div className="chat-dock" data-open={open}>
-      <button
+      <IconButton
+        icon="chat"
+        size={26}
         ref={openButtonRef}
         hidden={open}
         className="chat-launcher"
-        aria-label={t('chat.open') + ', ' + t('chat.unreadCount', { count: totalUnread })}
+        label={t('chat.open') + ', ' + t('chat.unreadCount', { count: totalUnread })}
         aria-expanded={open}
         aria-controls="gotchi-chat"
         onClick={toggle}
       >
-        <Icon name="chat" size={26} />
         <UnreadCount unreadCount={totalUnread} />
-      </button>
+      </IconButton>
 
       {/* Keep the panel mounted when collapsed. The inert attribute keeps its
           hidden controls out of the keyboard tab order. */}
-      <aside
+      <Panel
+        as="aside"
+        variant="community"
         id="gotchi-chat"
         aria-label={t('chat.chat')}
         className="chat-sidebar"
@@ -339,20 +353,20 @@ export default function ChatSidebar({ account }) {
         <header>
           <Icon name="chat" size={24} />
           <h2>{t('chat.chat')}</h2>
-          <button
+          <IconButton
+            icon="arrow"
+            size={13}
             ref={collapseButtonRef}
-            aria-label={t('chat.collapse')}
+            label={t('chat.collapse')}
             aria-expanded={open}
             onClick={toggle}
-          >
-            <Icon name="arrow" size={13} />
-          </button>
+          />
         </header>
 
         {chat.error && (
-          <p role="alert">
-            {errorMessage} <button onClick={chat.retry}>{t('common.tryAgain')}</button>
-          </p>
+          <FormError variant="inline">
+            {errorMessage} <Button variant="compact" size="sm" onClick={chat.retry}>{t('common.tryAgain')}</Button>
+          </FormError>
         )}
         <p role="status">
           {chat.connectionStatus === 'connected'
@@ -372,7 +386,7 @@ export default function ChatSidebar({ account }) {
         </div>
 
         <h3 className="chat-title">
-          {peer ? <img src={peer.avatar} alt="" /> : <Icon name="globe" />}
+          {peer ? <Avatar size="chat" src={peer.avatar} /> : <Icon name="globe" />}
           {peer ? '@' : ''}
           {chat.active.labelKey ? t(chat.active.labelKey) : chat.active.label}
           {peer && <Status userId={peer.id} />}
@@ -400,7 +414,7 @@ export default function ChatSidebar({ account }) {
           onSend={chat.send}
           isSending={chat.isSending}
         />
-      </aside>
+      </Panel>
     </div>
   );
 }
