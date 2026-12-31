@@ -1,9 +1,10 @@
 .friends-page {
+  min-width: 0;
   width: min(52rem, calc(100% - 2rem));
   align-self: start;
   margin: 2rem auto;
   padding: 1.25rem;
-  font-size: var(--text-control);
+  font-size: var(--text-body-small);
   line-height: 1.45;
 }
 

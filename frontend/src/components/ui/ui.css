@@ -69,15 +69,15 @@
   }
 
   .ui-button-tab {
-    @apply min-h-control rounded-t-[1.25rem] border border-b-0 border-panel-edge/60 px-2;
+    @apply min-h-control rounded-t-[1.25rem] border border-b-0 border-panel-edge/60 px-2 max-[23rem]:px-1;
     background: color-mix(in srgb, var(--color-panel) 60%, transparent);
-    box-shadow: inset 0 3px 0 #fff5dd66;
-    font-size: 1rem;
+    box-shadow: var(--shadow-tab);
+    font-size: clamp(0.8125rem, 4.2vw, 1rem);
   }
 
   .ui-button-tab[aria-pressed='true'] {
     @apply relative border-panel-edge bg-panel font-bold;
-    box-shadow: inset 0 3px 0 #fff5dd99;
+    box-shadow: var(--shadow-tab-active);
   }
 
   /* Cover the panel's top border and highlight below the selected tab. */
@@ -313,11 +313,11 @@
   }
 
   .ui-button-filter[aria-selected='true'] .ui-badge {
-    @apply bg-[#d7e8e8] text-on-action;
+    @apply bg-badge-selected text-on-action;
   }
 
   .ui-badge-unread {
-    @apply h-[17px] min-w-[17px] bg-[#efbc99] text-micro text-[#604331];
+    @apply h-[17px] min-w-[17px] bg-unread text-micro text-on-unread;
   }
 
   .ui-avatar {

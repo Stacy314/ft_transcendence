@@ -36,6 +36,9 @@
   --color-control-hover: #f6e5c7;
   --color-badge: #f5e3c3;
   --color-on-badge: #604f38;
+  --color-badge-selected: #d7e8e8;
+  --color-unread: #efbc99;
+  --color-on-unread: #604331;
   --color-action: #aed7e7;
   --color-action-edge: #91a9a4;
   --color-on-action: #304d59;
@@ -58,7 +61,7 @@
   --text-micro: 0.625rem;
   --text-caption: 0.75rem;
   --text-compact: 0.8125rem;
-  --text-control: 0.875rem;
+  --text-body-small: 0.875rem;
   --text-title: 1.5rem;
   --font-weight-label: 750;
 
@@ -73,7 +76,9 @@
 
   --shadow-card: 0 2px 8px rgb(0 0 0 / 0.08);
   --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.18);
-  --shadow-panel: inset 0 3px #fff5dd99, 0 8px #c69a5c, 0 16px 28px #6e4c2b26;
+  --shadow-tab: inset 0 3px #fff5dd66;
+  --shadow-tab-active: inset 0 3px #fff5dd99;
+  --shadow-panel: var(--shadow-tab-active), 0 8px #c69a5c, 0 16px 28px #6e4c2b26;
   --shadow-cream: 0 3px #b88c5140;
   --shadow-community: inset 0 2px #f9e0b4, 0 3px #c29c68, 0 4px 12px #83603920;
   --shadow-well: inset 0 1px 3px #bb976339;
@@ -112,7 +117,7 @@ body {
     @apply min-h-screen w-full;
   }
 
-  :where(a, button, input, textarea, select):focus-visible {
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: var(--focus-offset, 3px);
   }

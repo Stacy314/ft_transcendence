@@ -64,7 +64,7 @@ export default function HeaderFooter() {
         </FormError>
       )}
 
-      <div className="grid w-full flex-1 place-items-center">
+      <div className="grid w-full min-w-0 flex-1 grid-cols-1 place-items-center">
         <Outlet />
       </div>
 

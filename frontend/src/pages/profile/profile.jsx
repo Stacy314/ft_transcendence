@@ -142,7 +142,7 @@ export default function Profile() {
     const saveError = save.isError && profileErrorMessage(save.error, t);
 
     return (
-        <main className="mx-auto w-full max-w-5xl p-6">
+        <main className="mx-auto w-full min-w-0 max-w-5xl p-6">
             <Card>
                 <div className="flex flex-col gap-6 md:flex-row">
                     <section className="flex flex-col items-center gap-3 rounded-xl bg-surface-tinted p-6 md:w-1/3">
@@ -195,13 +195,13 @@ export default function Profile() {
                         <h2 className="mb-6 border-b-2 border-b-gray-400 pb-3 text-2xl font-bold">
                             {t('profile.accountDetails')}
                         </h2>
-                        <dl className="grid gap-x-4 gap-y-1 text-lg sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-y-4">
+                        <dl className="grid grid-cols-1 gap-x-4 gap-y-1 text-lg sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-y-4">
                             <dt className="text-muted">{t('common.username')}</dt>
                             <dd className="font-semibold">{user.username}</dd>
                             <dt className="text-muted">{t('common.name')}</dt>
                             <dd className="font-semibold">{user.name}</dd>
                             <dt className="text-muted">{t('common.email')}</dt>
-                            <dd className="wrap-break-word font-semibold">{user.email}</dd>
+                            <dd className="font-semibold">{user.email}</dd>
                         </dl>
                         <Toast type="success" onDismiss={() => setSuccessMessage('')}>
                             {successMessage ? t(successMessage) : ''}

@@ -226,7 +226,7 @@ function GotchiCareActions({
   )?.message;
 
   return (
-    <div className="flex justify-center gap-[clamp(1rem,5vw,2rem)] pb-1">
+    <div className="grid auto-cols-fr grid-flow-col justify-self-center gap-[clamp(1rem,5vw,2rem)] pb-1">
       {CARE_ACTIONS.map(({ type, label }) => (
         <CareButton
           key={type}
