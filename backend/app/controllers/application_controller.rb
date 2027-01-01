@@ -1,4 +1,5 @@
 class ApplicationController < ActionController::Base
+
   # Protect state-changing requests against CSRF attacks.
   protect_from_forgery with: :exception
 
@@ -9,6 +10,25 @@ class ApplicationController < ActionController::Base
   # stale_when_importmap_changes
 
   private
+
+  def process_action(*args)
+    I18n.with_locale(request_locale) do
+      super
+    end
+  end
+
+  def request_locale
+    language = request.headers["Accept-Language"]
+                      .to_s
+                      .split(/[,;-]/)
+                      .first
+                      &.strip
+                      &.downcase
+
+    I18n.available_locales.find do |supported|
+      supported.to_s == language
+    end || I18n.default_locale
+  end
 
   def current_user
     @current_user ||= User.find_by(id: session[:user_id])

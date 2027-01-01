@@ -22,7 +22,7 @@ module Api
     # typed and what a search result shows.
     def create
       addressee = User.find_by("LOWER(username) = LOWER(?)", params.require(:username))
-      return render_missing("No user with that nickname.") unless addressee
+      return render_missing(I18n.t("api.errors.user_not_found")) unless addressee
 
       existing = Friendship.between(current_user, addressee).first
       return render_existing(existing) if existing
@@ -34,14 +34,14 @@ module Api
         render json: { errors: friendship.errors.to_hash(true) }, status: :unprocessable_entity
       end
     rescue ActiveRecord::RecordNotUnique
-      render_conflict("A friend request is already pending.")
+      render_conflict(I18n.t("api.errors.request_pending"))
     end
 
     # Unfriending. Accepted friendships only, so cancelling a request cannot
     # happen here by accident -- that is what /friend_requests is for.
     def destroy
       friendship = Friendship.accepted.involving(current_user).find_by(id: params[:id])
-      return render_missing("You are not friends.") unless friendship
+      return render_missing(I18n.t("api.errors.not_friends")) unless friendship
 
       friendship.destroy!
       head :no_content
@@ -57,7 +57,8 @@ module Api
         return render json: { friendship: friendship_json(friendship) }, status: :ok
       end
 
-      render_conflict(friendship.accepted? ? "You are already friends." : "A friend request is already pending.")
+      key = friendship.accepted? ? "api.errors.already_friends" : "api.errors.request_pending"
+      render_conflict(I18n.t(key))
     end
   end
 end

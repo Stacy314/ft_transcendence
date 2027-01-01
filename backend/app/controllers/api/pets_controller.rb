@@ -13,7 +13,7 @@ module Api
       # Serialize creation per owner so simultaneous submissions cannot create duplicates.
       current_user.with_lock do
         if current_user.pets.exists?
-          return render json: { errors: { base: ["You already have a Gotchi."] } }, status: :conflict
+          return render json: { errors: { base: [I18n.t("api.errors.already_has_gotchi")] } }, status: :conflict
         end
 
         pet = current_user.pets.new(params.require(:pet).permit(:name, :species))
@@ -40,17 +40,17 @@ module Api
     private
 
     def require_user
-      render json: { errors: { base: ["Not authenticated"] } }, status: :unauthorized unless current_user
+      render json: { errors: { base: [I18n.t("api.errors.not_authenticated")] } }, status: :unauthorized unless current_user
     end
 
     def perform_action(method_name)
       current_user.with_lock do
         pet = current_user.pets.order(:id).first
-        return render json: { errors: { base: ["You don't have a Gotchi yet."] } }, status: :not_found unless pet
+        return render json: { errors: { base: [I18n.t("api.errors.no_gotchi")] } }, status: :not_found unless pet
 
         retry_after = pet.public_send(method_name)
         if retry_after
-          render json: { errors: { base: ["On cooldown."] }, retry_after: retry_after }, status: :too_many_requests
+          render json: { errors: { base: [I18n.t("api.errors.cooldown")] }, retry_after: retry_after }, status: :too_many_requests
         else
           render json: { pet: pet_json(pet) }
         end

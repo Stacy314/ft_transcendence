@@ -14,7 +14,7 @@ module Api
       attributes = params.require(:conversation).permit(:user_id)
       other = User.find(attributes[:user_id])
       if other.id == current_user.id
-        return render json: { errors: { base: ["Cannot start a conversation with yourself"] } },
+        return render json: { errors: { base: [I18n.t("api.errors.self_conversation")] } },
                       status: :unprocessable_entity
       end
       conversation = Conversation.between(current_user, other)

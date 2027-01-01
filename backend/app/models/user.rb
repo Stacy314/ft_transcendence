@@ -22,7 +22,7 @@ class User < ApplicationRecord
   validates :username, presence: true,
                         uniqueness: { case_sensitive: false },
                         length: { minimum: 3, maximum: 20 },
-                        format: { with: /\A[a-zA-Z0-9_]+\z/, message: "only letters, numbers and underscores allowed" }
+                        format: { with: /\A[a-zA-Z0-9_]+\z/ }
 
   validates :email, presence: true,
                      uniqueness: true,
@@ -52,12 +52,12 @@ class User < ApplicationRecord
     return unless change.is_a?(ActiveStorage::Attached::Changes::CreateOne)
 
     if change.blob.byte_size > AVATAR_MAX_BYTES
-      errors.add(:avatar, "must be smaller than #{AVATAR_MAX_BYTES / 1.megabyte} MB")
+      errors.add(:avatar, :too_large, max_mb: AVATAR_MAX_BYTES / 1.megabyte)
       return
     end
 
     unless AVATAR_CONTENT_TYPES.include?(uploaded_avatar_content_type(change))
-      errors.add(:avatar, "must be a PNG, JPEG or WebP image")
+      errors.add(:avatar, :unsupported_type)
     end
   end
 

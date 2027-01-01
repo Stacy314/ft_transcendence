@@ -28,6 +28,6 @@ class Friendship < ApplicationRecord
   end
 
   def cannot_befriend_self
-    errors.add(:base, "You cannot add yourself as a friend.") if requester_id.present? && requester_id == addressee_id
+    errors.add(:base, :cannot_befriend_self) if requester_id.present? && requester_id == addressee_id
   end
 end

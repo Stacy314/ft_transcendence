@@ -5,7 +5,7 @@ module Api
     private
 
     def require_chat_user
-      render json: { errors: { base: ["Not authenticated"] } }, status: :unauthorized unless current_user
+      render json: { errors: { base: [I18n.t("api.errors.not_authenticated")] } }, status: :unauthorized unless current_user
     end
 
     def cursor

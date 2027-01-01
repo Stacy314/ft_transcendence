@@ -1,4 +1,7 @@
+import { useTranslation } from 'react-i18next';
+
 export default function Toast({ children, onDismiss, stacked = false, type = 'info' }) {
+  const { t } = useTranslation();
   // Keep the live region mounted so screen readers pick up new messages.
   const hasMessage = Boolean(children);
   const tone = {
@@ -24,7 +27,7 @@ export default function Toast({ children, onDismiss, stacked = false, type = 'in
           <button
             type="button"
             onClick={onDismiss}
-            aria-label="Dismiss notification"
+            aria-label={t('common.dismissNotification')}
             className="shrink-0 rounded px-2 focus-visible:outline-2 focus-visible:outline-focus"
           >
             ×
